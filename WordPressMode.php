@@ -11,10 +11,10 @@ use Piwik\Piwik;
 use Piwik\Version;
 
 /**
- * WordPress mode (Peter, 2026-11-17: "1-5 umsetzen"; docs/dev/wordpress-mode-plan.md). In Matomo for WordPress the
+ * WordPress mode. In Matomo for WordPress the
  * plugins the store offers as WordPress plugins (`wordpress.available`, never Auth SAML) are installed and updated with
  * WordPress's own installer from the store's signed package, and their updates go into WordPress's update list
- * (WordPress\Hooks). Not on a multisite (Peter: no multisite for now). Everything else keeps the guard
+ * (WordPress\Hooks). Not on a multisite. Everything else keeps the guard
  * (MatomoForWordPress).
  */
 final class WordPressMode
@@ -69,12 +69,12 @@ final class WordPressMode
     public static function refusal(string $slug): ?string
     {
         $name = PluginOperations::displayName($slug);
-        // Two copies are what broke Matomo there (guard check 2026-11-17): a copy in Matomo's own plugin folder goes first.
+        // Two copies are what broke Matomo there: a copy in Matomo's own plugin folder goes first.
         if (defined('PIWIK_INCLUDE_PATH') && is_dir(PIWIK_INCLUDE_PATH.'/plugins/'.$slug)) {
             return Piwik::translate('FeinwerkMarketplaceConnector_WordPressCopy', [$name]);
         }
         $platform = self::platform();
-        if ($platform->isDevCheckout($slug)) {   // HARD RULE 7
+        if ($platform->isDevCheckout($slug)) {   // development checkouts are never overwritten
             return Piwik::translate('FeinwerkMarketplaceConnector_DevCheckoutRefused', [$name]);
         }
         $why = $platform->cannotInstall();
@@ -87,7 +87,7 @@ final class WordPressMode
 
     /**
      * Installs or updates one plugin through WordPress (a click), exactly at $version. The shape of
-     * PluginOperations::installOne; never throws, whatever WordPress does (review 2026-11-17).
+     * PluginOperations::installOne; never throws, whatever WordPress does.
      *
      * @return array{kind: string, installed: string, message: string}
      */
@@ -109,7 +109,7 @@ final class WordPressMode
         $platform = self::platform();
         $file = $slug.'/'.$slug.'.php';
         $current = $platform->installedPlugins()[$slug] ?? null;
-        // A second click or an older page: nothing to download (review 2026-11-17); an Install click still switches it on.
+        // A second click or an older page: nothing to download; an Install click still switches it on.
         if ($current !== null && $version !== '' && version_compare($current, $version, '>=')) {
             if ($activate === true && ! $platform->isActive($file)) {
                 $error = $platform->activate($file);
@@ -132,9 +132,9 @@ final class WordPressMode
         } catch (MarketplaceLicenseException $e) {
             return ['kind' => 'refused', 'installed' => $slug, 'message' => Piwik::translate('FeinwerkMarketplaceConnector_InstallRefused', [$name])];
         }
-        // HARD RULE 8: only the version the admin saw (and its database changes), never a newer build in between.
+        // Only the version the admin saw (and its database changes), never a newer build in between.
         if ($version !== '' && $details['version'] !== $version) {
-            PluginOperations::refresh();   // so that reloading shows what the store offers now (review 2026-11-17)
+            PluginOperations::refresh();   // so that reloading shows what the store offers now
 
             return ['kind' => 'failed', 'installed' => $slug, 'message' => Piwik::translate('FeinwerkMarketplaceConnector_WordPressVersionMoved', [$name, $details['version']])];
         }
@@ -171,7 +171,7 @@ final class WordPressMode
 
     /**
      * Where the browser goes after an install through WordPress: Matomo for WordPress runs its installer for a new
-     * plugin only on a wp-admin page and sends Matomo pages to WordPress's dashboard until then (E2E 2026-11-17), so the
+     * plugin only on a wp-admin page and sends Matomo pages to WordPress's dashboard until then, so the
      * way back to $target leads through wp-admin (WordPress\Hooks::onReturn).
      */
     public static function backUrl(string $target): string
@@ -198,7 +198,7 @@ final class WordPressMode
             foreach (array_keys($installed) as $slug) {
                 $columns[$slug] = InstalledMarketplacePlugins::logColumns((string) $slug);
             }
-            // Current plugins too: WordPress gives them the auto-update toggle and "View details" (E2E 2026-11-17).
+            // Current plugins too: WordPress gives them the auto-update toggle and "View details".
             $platform->saveUpdates(WordPressUpdates::withCurrent(WordPressUpdates::map($data, $installed, $columns), $installed,
                 self::availableSlugs(PendingUpdates::cachedPlugins())));
         } catch (\Throwable $e) {
@@ -245,7 +245,7 @@ final class WordPressMode
         if (self::platform()->isDevCheckout($slug)) {
             throw new \RuntimeException(Piwik::translate('FeinwerkMarketplaceConnector_DevCheckoutRefused', [PluginOperations::displayName($slug)]));
         }
-        if ($details['version'] !== $version) {   // HARD RULE 8: a newer build may change the database
+        if ($details['version'] !== $version) {   // a newer build may change the database
             PluginOperations::refresh();   // WordPress's list then names the version the store offers now
             throw new \RuntimeException(Piwik::translate('FeinwerkMarketplaceConnector_WordPressVersionMoved', [PluginOperations::displayName($slug), $details['version']]));
         }

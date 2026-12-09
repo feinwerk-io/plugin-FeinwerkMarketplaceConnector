@@ -316,6 +316,7 @@
         "TrialReasonNoAccount": "Connectez ce Matomo à votre compte Feinwerk pour tester ce plugin gratuitement.",
         "TrialReasonUsed": "L’essai gratuit de ce plugin a déjà été utilisé pour ce Matomo.",
         "PriceFromNet": "à partir de %1$s € / %2$s HT",
-        "PlanGross": "HT · %1$s € TTC (TVA %2$s)"
+        "PlanGross": "HT · %1$s € TTC (TVA %2$s)",
+        "DbChangeOwnTables": "Seules les tables propres au plugin changent, pas les tables de données brutes de Matomo. Cela ne prend en général qu’un instant."
     }
 }

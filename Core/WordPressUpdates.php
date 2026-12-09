@@ -3,7 +3,7 @@
 namespace Piwik\Plugins\FeinwerkMarketplaceConnector\Core;
 
 /**
- * WordPress mode (Peter, 2026-11-17: "1-5 umsetzen"; docs/dev/wordpress-mode-plan.md): in Matomo for WordPress each
+ * WordPress mode: in Matomo for WordPress each
  * Feinwerk plugin is a WordPress plugin `<Plugin>/<Plugin>.php`, and its updates belong in WordPress's own update list.
  * The store answers POST /api/v1/wordpress/updates; this turns that answer into WordPress's update entries. The signed
  * download URL lives about 10 minutes, so the entry carries a marker instead and the connector asks the store for a
@@ -13,7 +13,7 @@ final class WordPressUpdates
 {
     public const PACKAGE_PREFIX = 'feinwerk-package://';
 
-    /** Never offered for WordPress: the login belongs to WordPress there (Peter, 2026-11-17). */
+    /** Never offered for WordPress: the login belongs to WordPress there. */
     private const NEVER = ['FeinwerkAuthSaml'];
 
     /**
@@ -53,7 +53,7 @@ final class WordPressUpdates
 
     /**
      * Adds an entry without a package for every installed plugin the store offers for WordPress that has no update: in
-     * WordPress's no_update list it gets the auto-update toggle and "View details" (E2E 2026-11-17). Plugins from the
+     * WordPress's no_update list it gets the auto-update toggle and "View details". Plugins from the
      * Matomo Marketplace (not in $available) stay with Matomo Marketplace for WordPress.
      *
      * @param  array<string, array<string, mixed>>  $updates  map()
@@ -121,7 +121,7 @@ final class WordPressUpdates
     }
 
     /**
-     * Whether the update changes the database here (HARD RULE 8): update files after the installed version or log table
+     * Whether the update changes the database here: update files after the installed version or log table
      * columns the installed build lacks, as on the Manage tab (DbChangePlan). An answer without that shape counts as a
      * change (fail closed): WordPress then leaves the update to a click.
      *

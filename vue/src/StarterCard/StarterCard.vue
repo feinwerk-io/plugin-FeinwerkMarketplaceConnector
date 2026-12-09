@@ -1,5 +1,5 @@
 <template>
-  <!-- First step right after Connect (StarterCard, Peter 2026-11-16): the plugin the store's
+  <!-- First step right after Connect (StarterCard): the plugin the store's
        `starter` names, installed with one click. Super users only, every off switch, closed for
        good with ×. Nothing is sent: the data comes from the cached store list. -->
   <aside v-if="!closed" class="fwmc-promo fwmc-starter" :aria-label="tr('StarterLabel')">

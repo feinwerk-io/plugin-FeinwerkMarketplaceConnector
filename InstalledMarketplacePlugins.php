@@ -35,7 +35,7 @@ final class InstalledMarketplacePlugins
     /**
      * The installed version, null when the plugin's files are not here. Installed means the files are here: Matomo's
      * installer only copies them, and Matomo lists a plugin as installed once it is activated, so a plugin installed
-     * without activation used to show "Install" again (Peter, 2026-10-29).
+     * without activation used to show "Install" again.
      */
     public static function versionOf(string $slug): ?string
     {
@@ -52,7 +52,7 @@ final class InstalledMarketplacePlugins
             $info = $manager->loadPlugin($slug);
 
             // The files decide, not Matomo's plugin information: that comes from its eager cache, which can still hold the
-            // version from before an update (backlog 16: the list kept updated plugins until a reload).
+            // version from before an update (the list used to keep updated plugins until a reload).
             return $onDisk ?? ($info ? $info->getVersion() : '0.0.0');
         }
 

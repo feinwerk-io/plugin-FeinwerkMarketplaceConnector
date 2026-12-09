@@ -1,6 +1,6 @@
 <template>
   <!-- Feinwerk Plugins logo: the markup of templates/_feinwerkLogo.twig (copied byte-identical
-       from the promo kit, Page Filter Report 089a320), one tag per line; styles in
+       from the promo kit of Page Filter Report), one tag per line; styles in
        stylesheets/feinwerklogo.css. HarnessTest keeps both equal. -->
   <span class="fwlogo" aria-hidden="true">
     <svg class="fwlogo__mark" viewBox="0 0 48 48" width="18" height="18" focusable="false">

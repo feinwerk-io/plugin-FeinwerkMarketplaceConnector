@@ -9,7 +9,7 @@ namespace Piwik\Plugins\FeinwerkMarketplaceConnector\Core;
 final class PurchaseLink
 {
     /**
-     * @param  int|null  $plan  the plan the admin clicked (Peter, 2026-11-24: straight to that plan's checkout): then the
+     * @param  int|null  $plan  the plan the admin clicked (straight to that plan's checkout): then the
      *                          store's checkout of exactly this plan, /buy/<intent>/plan/<plan>, is accepted as well as the
      *                          plain /buy/<intent> of a store that ignores the plan; without a plan only the plain one.
      */

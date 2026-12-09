@@ -43,7 +43,7 @@ final class MarketplaceApiClient
     }
 
     /**
-     * The plugin list and what the store sends next to it: `starter`, the first-step suggestion (store 2026-11-16).
+     * The plugin list and what the store sends next to it: `starter`, the first-step suggestion.
      *
      * @return array{plugins: list<array<mixed>>, starter: mixed}
      */
@@ -203,7 +203,7 @@ final class MarketplaceApiClient
     }
 
     /**
-     * Starts a free trial of a paid plugin for this instance (store contract 2026-11-16). The store answers in the admin's
+     * Starts a free trial of a paid plugin for this instance. The store answers in the admin's
      * language ($lang de or en). A refusal throws MarketplaceTrialRefusedException with the store's own sentence.
      *
      * @return array{valid_until: string}
@@ -235,7 +235,7 @@ final class MarketplaceApiClient
     }
 
     /**
-     * WordPress mode: the updates of the Feinwerk plugins installed as WordPress plugins (store 1acee2b), raw `data`.
+     * WordPress mode: the updates of the Feinwerk plugins installed as WordPress plugins, raw `data`.
      *
      * @param  array<string, string>  $env  wordpress_version, mfw_version, matomo_version, php_version
      * @param  list<array{slug: string, version: string}>  $installed
@@ -247,7 +247,7 @@ final class MarketplaceApiClient
         $this->ensureOk($response);
         $data = $response->jsonBody()['data'] ?? null;
         if (! is_array($data) || ! array_is_list($data)) {
-            // A proxy or maintenance page must not empty WordPress's update list (review 2026-11-17).
+            // A proxy or maintenance page must not empty WordPress's update list.
             throw new MarketplaceException('The marketplace sent no WordPress update list (HTTP '.$response->status.').');
         }
 
@@ -273,7 +273,7 @@ final class MarketplaceApiClient
         }
         $this->ensureOk($response);
         $body = $response->jsonBody();
-        // The store sends the details inside `data` (WordPressController::show, E2E 2026-11-17); a bare object is read too.
+        // The store sends the details inside `data` (its WordPressController::show); a bare object is read too.
         if (is_array($body) && is_array($body['data'] ?? null)) {
             $body = $body['data'];
         }

@@ -1,5 +1,12 @@
 # Changelog
 
+## 5.12.0
+
+- A lighter note for small database updates: when an update changes only the plugin's own tables, the connector says
+  so and installs with one click, also on large instances. The warning with the console step stays for updates that
+  change Matomo's raw data tables (new columns there, or an update the plugin marks as major), and Matomo's database
+  update is sent to the console page only for those.
+
 ## 5.11.0
 
 - Prices show the net amount first, as on the Feinwerk store: "from 59.00 € / month plus VAT" on the cards, and each

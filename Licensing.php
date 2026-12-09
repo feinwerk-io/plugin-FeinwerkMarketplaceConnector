@@ -6,12 +6,13 @@ use Piwik\Option;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\TrialClock;
 
 /**
- * Shared interface for paid Feinwerk plugins (since 5.6.0; contract docs/dev/trials.md, pinned in
- * tests/contract/consumers.php): whether a trial of a plugin has ended (Peter, 2026-11-16, rule b: "features off, data
- * kept"). Read from the cached store list only, never a request: a licence flagged `trial` with its `valid_until`.
+ * Shared interface for paid Feinwerk plugins (since 5.6.0; pinned in
+ * tests/contract/consumers.php): whether a trial of a plugin has ended (then its features go off, its data is
+ * kept). Read from the cached store list only, never a request: a licence flagged `trial` with its `valid_until`.
  * The store lists only active licences, so the connector remembers each trial end it saw (option fwmc.trials) and
  * forgets it as soon as the list shows a licence that is no trial. Doubt (nothing cached, unreadable data) means no
- * trial: false and null. Never fwmc.license.<Plugin> (HARD RULE 9). Static, never throws, one read per request.
+ * trial: false and null. Never writes fwmc.license.<Plugin> (a plugin skips its own licence check while that option
+ * exists). Static, never throws, one read per request.
  */
 final class Licensing
 {
@@ -19,7 +20,7 @@ final class Licensing
 
     /**
      * Posted (no parameters) when the licence picture of the store list changed: a trial started or ended, a licence was
-     * bought, claimed or is gone (Tracking Router, 2026-11-17: plugins refresh their own licence state at once). Shared
+     * bought, claimed or is gone (so plugins refresh their own licence state at once). Shared
      * interface since 5.6.0. Listeners must not throw and must not call the store.
      */
     public const EVENT_CHANGED = 'FeinwerkMarketplaceConnector.licensesChanged';
@@ -49,7 +50,7 @@ final class Licensing
     }
 
     /**
-     * For a plugin without its own licence check (TrackingRouter, 2026-11-17), to clear its trial memory only on proof:
+     * For a plugin without its own licence check (Tracking Router), to clear its trial memory only on proof:
      * true = the cached list shows an active licence that is no trial (bought); false = a trial is known (running or
      * ended); null = doubt (not listed, nothing cached, no licence and no trial known).
      */
@@ -209,8 +210,8 @@ final class Licensing
                 continue;   // no licence listed: keep what was seen (an ended trial leaves the list)
             }
             $trial = ($license['trial'] ?? null) === true;
-            // Only an explicit `trial: false` on an active licence proves a bought one and wins for good (Conversions
-            // API, 2026-11-17: a store without the field says nothing); an expired one proves nothing either.
+            // Only an explicit `trial: false` on an active licence proves a bought one and wins for good (a store
+            // without the field says nothing); an expired one proves nothing either.
             if (($license['trial'] ?? null) === false && ($license['status'] ?? 'active') === 'active') {
                 unset($ends[$slug]);
                 continue;
@@ -229,7 +230,7 @@ final class Licensing
     }
 
     /**
-     * Shared interface (2026-11-17, docs/dev/license-end.md): when the bought licence of $plugin ended, as a Unix time;
+     * Shared interface: when the bought licence of $plugin ended, as a Unix time;
      * null when a licence covers this Matomo, there never was one, it was a trial or the store does not say. From the
      * cached list only; never throws.
      */
@@ -241,13 +242,13 @@ final class Licensing
     }
 
     /**
-     * Shared interface (2026-11-17): true when this connector shows the central lapsed-licence notice for $plugin
+     * Shared interface: true when this connector shows the central lapsed-licence notice for $plugin
      * (connected, and the store's answer carries license_ended_at); a plugin then drops its own lapsed notice. Never throws.
      */
     public static function handlesLicenseEnd(string $plugin): bool
     {
         try {
-            // Switched off, the connector raises nothing (review 2026-11-17): then the plugin keeps its own notice.
+            // Switched off, the connector raises nothing: then the plugin keeps its own notice.
             if (! \Piwik\Plugin\Manager::getInstance()->isPluginActivated('FeinwerkMarketplaceConnector')) {
                 return false;
             }

@@ -1,6 +1,6 @@
 import { translate, Matomo } from 'CoreHome';
 
-// Store codes shown to people (UI review 2026-11-23, F3): the tier, category and release channel
+// Store codes shown to people: the tier, category and release channel
 // arrive as codes ("paid", "seo", "beta") and are translated here, never shown raw.
 
 // Only keys in Matomo's table are translated: translate() answers an unknown key with "The
@@ -31,10 +31,10 @@ export function channelLabel(channel: string|null|undefined): string {
     ? 'FeinwerkMarketplaceConnector_Beta' : 'FeinwerkMarketplaceConnector_ChannelStable');
 }
 
-// A day (YYYY-MM-DD, or the date part of an ISO timestamp) in the user's language (F5): the
-// page names it since the review, so Intl no longer falls back to the browser's language.
+// A day (YYYY-MM-DD, or the date part of an ISO timestamp) in the user's language: the
+// page names it, so Intl does not fall back to the browser's language.
 // "2026-11-24 00:36" from the server as date and time in the user's Matomo language, the same
-// wall-clock time (UI review 2026-11-23, W4: the list time was shown raw).
+// wall-clock time (the list time used to be shown raw).
 export function formatMoment(value: string|null|undefined): string {
   const m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/.exec(String(value || ''));
   if (!m) {
@@ -51,7 +51,7 @@ export function formatMoment(value: string|null|undefined): string {
 }
 
 // A store text in the admin's language: the German field in a German Matomo when the store
-// sends one, else the English one (UI review 2026-11-23, W1).
+// sends one, else the English one.
 export function inAdminLanguage<T>(english: T, german: T|null|undefined): T {
   return (Matomo.language || '').slice(0, 2) === 'de' && german ? german : english;
 }

@@ -3,8 +3,8 @@
 namespace Piwik\Plugins\FeinwerkMarketplaceConnector\Core;
 
 /**
- * Keeps Matomo's database update out of the browser on large instances while a Feinwerk component is pending (B1,
- * Peter 2026-10-21). Matomo runs all pending updates in one browser request, the GET form on its update page
+ * Keeps Matomo's database update out of the browser on large instances while a Feinwerk component is pending.
+ * Matomo runs all pending updates in one browser request, the GET form on its update page
  * (module CoreUpdater, updateCorePlugins=1, no nonce, no login), and on a large database that request outlasts the web
  * server's time limit ("Bad Gateway") while MySQL keeps working. Only that request is stopped; the update page itself,
  * Matomo's Marketplace, the one-click update and `console core:update` stay as they are.
@@ -45,5 +45,38 @@ final class BrowserUpdateGuard
         }
 
         return $components;
+    }
+
+    /**
+     * The Feinwerk components whose pending update changes raw data tables: a new log table column, or a plugin with at
+     * least one major update file (MajorUpdate). An update of a plugin's own tables is left to Matomo's browser run.
+     *
+     * @param  array<string, mixed>  $pending  Updater::getComponentUpdates(): component => [update file => version]
+     * @param  list<string>  $feinwerkColumns  "<table>.<column>" of the activated Feinwerk plugins
+     * @param  callable(string): ?string  $read  the source of an update file, null when it cannot be read
+     * @param  null|callable(string): list<string>  $logTables  the tables a plugin registers as Matomo log tables
+     * @return list<string>
+     */
+    public static function heavyComponents(array $pending, array $feinwerkColumns, callable $read, ?callable $logTables = null): array
+    {
+        $heavy = [];
+        foreach (self::feinwerkComponents($pending, $feinwerkColumns) as $component) {
+            $files = $pending[$component] ?? null;
+            if (in_array($component, $feinwerkColumns, true) || ! is_array($files)) {
+                $heavy[] = $component;
+
+                continue;
+            }
+            $tables = $logTables !== null ? $logTables($component) : [];
+            foreach (array_keys($files) as $file) {
+                if (MajorUpdate::isMajor($read((string) $file), $tables)) {
+                    $heavy[] = $component;
+
+                    break;
+                }
+            }
+        }
+
+        return $heavy;
     }
 }

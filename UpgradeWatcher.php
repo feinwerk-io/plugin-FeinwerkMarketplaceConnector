@@ -99,8 +99,8 @@ final class UpgradeWatcher
     /**
      * The plugins the daily auto-update leaves alone while a swap is pending: the outgrown builds and the plugins to
      * reactivate, given-up ones included. Empty without a pending swap. Shared by Tasks and PendingUpdates, so a plugin
-     * the auto-update skips still shows in the "Updates available" notice (re-review 0.8.2 N2). Never throws: null when
-     * the list cannot be built, so the daily task can skip its automatic updates instead (fail closed, review 5.1.0).
+     * the auto-update skips still shows in the "Updates available" notice. Never throws: null when
+     * the list cannot be built, so the daily task can skip its automatic updates instead (fail closed).
      *
      * @param  list<string>  $installedSlugs
      * @return list<string>|null

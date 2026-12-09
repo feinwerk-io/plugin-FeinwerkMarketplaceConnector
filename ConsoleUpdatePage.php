@@ -5,8 +5,8 @@ namespace Piwik\Plugins\FeinwerkMarketplaceConnector;
 use Piwik\Piwik;
 
 /**
- * The data of the page that replaces Matomo's browser run of the database update on a large instance (B1,
- * Controller::consoleUpdate, templates/consoleUpdate.twig), and a plain fallback if the template cannot render.
+ * The data of the page that replaces Matomo's browser run of the database update on a large instance
+ * (Controller::consoleUpdate, templates/consoleUpdate.twig), and a plain fallback if the template cannot render.
  */
 final class ConsoleUpdatePage
 {

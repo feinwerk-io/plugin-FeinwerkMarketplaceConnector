@@ -4,10 +4,9 @@ namespace Piwik\Plugins\FeinwerkMarketplaceConnector;
 
 /**
  * Matomo for WordPress (the "Matomo" plugin for WordPress, which runs Matomo inside wp-content/plugins/matomo/app).
- * There the connector never installs or updates a plugin (Peter, 2026-11-17, relayed by PluginLead: "ja,
- * WordPress-Modus als Entwurf, Schutz-Release ohne Abschalten"): an update through Matomo's own installer put a second
- * copy next to the one WordPress installed, and every report page and the tracking endpoint answered HTTP 500 (test
- * report /root/fw-docs/matomo-for-wordpress-test/report.md). WordPress installs and updates the plugins there. Never
+ * There the connector never installs or updates a plugin: an update through Matomo's own installer put a second
+ * copy next to the one WordPress installed, and every report page and the tracking endpoint answered HTTP 500.
+ * WordPress installs and updates the plugins there. Never
  * throws.
  */
 final class MatomoForWordPress

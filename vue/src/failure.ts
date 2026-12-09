@@ -1,6 +1,6 @@
 import { translate } from 'CoreHome';
 
-// One readable sentence for a request that failed in the browser (UI review 2026-11-23, F10),
+// One readable sentence for a request that failed in the browser,
 // instead of the browser's own exception text: a timeout, an answer that is no JSON (logged
 // out, or the page is outdated) or a broken connection.
 export default function failureText(error: unknown, status?: number): string {

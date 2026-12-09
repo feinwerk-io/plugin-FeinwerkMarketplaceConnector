@@ -1,6 +1,6 @@
 <template>
-  <!-- "Update several at once" (backlog 4): one request per plugin to batchUpdate, a failed one
-       does not stop the rest (Peter, 2026-10-27), then batchFinish shows one summary. -->
+  <!-- "Update several at once": one request per plugin to batchUpdate, a failed one
+       does not stop the rest, then batchFinish shows one summary. -->
   <div v-if="!wordpress" class="fwmc-batch">
     <div v-if="!running" class="fwmc-batch-buttons">
       <button
@@ -54,9 +54,9 @@
         :aria-label="translate('FeinwerkMarketplaceConnector_BatchDbTitle')"
         @click.self="confirming = false"
       >
-        <div class="fwmc-dbdialog-box">
+        <div class="fwmc-dbdialog-box" :class="{ 'fwmc-dbdialog-box--light': !serious }">
           <div class="fwmc-dbdialog-head">
-            <span aria-hidden="true">⚠</span>
+            <span v-if="serious" aria-hidden="true">⚠</span>
             {{ translate('FeinwerkMarketplaceConnector_BatchDbTitle') }}
           </div>
           <div class="fwmc-dbdialog-body">
@@ -67,7 +67,9 @@
               </li>
             </ul>
             <p class="fwmc-dbdialog-duration">
-              {{ translate('FeinwerkMarketplaceConnector_DbChangeDuration') }}
+              {{ translate(serious
+                ? 'FeinwerkMarketplaceConnector_DbChangeDuration'
+                : 'FeinwerkMarketplaceConnector_DbChangeOwnTables') }}
             </p>
             <div v-if="large" class="fwmc-dbdialog-large">
               <p><strong>{{ largeIntro }}</strong></p>
@@ -114,9 +116,19 @@ interface Step {
   message: string;
 }
 
+interface Change {
+  migrations?: string[]; columns?: string[]; heavy?: boolean; note?: string|null;
+}
+
 function changesDatabase(row: PluginRow): boolean {
-  const change = row.dbChange as { migrations?: string[], columns?: string[] }|null|undefined;
+  const change = row.dbChange as Change|null|undefined;
   return !!change && ((change.migrations || []).length > 0 || (change.columns || []).length > 0);
+}
+
+// Raw data tables change (a new log table column or a major update file), not only the
+// plugin's own tables; a plan without the flag counts as heavy.
+function changesRawData(row: PluginRow): boolean {
+  return changesDatabase(row) && (row.dbChange as Change).heavy !== false;
 }
 
 interface InstanceInfo {
@@ -159,8 +171,15 @@ export default defineComponent({
     dbRows(): PluginRow[] {
       return this.pending.filter(changesDatabase);
     },
+    heavy(): boolean {
+      return this.dbRows.some(changesRawData);
+    },
+    // With an author's warning note on one of them the dialog keeps its serious wording.
+    serious(): boolean {
+      return this.heavy || this.dbRows.some((r) => !!(r.dbChange as Change).note);
+    },
     large(): boolean {
-      return !!this.info?.large && this.dbRows.length > 0;
+      return !!this.info?.large && this.heavy;
     },
     largeIntro(): string {
       const visits = this.info?.visits;
@@ -187,7 +206,7 @@ export default defineComponent({
     if (trap) trap.release(false);
   },
   watch: {
-    // Focus into the dialog, Tab inside, Escape closes, focus back to the button (F9).
+    // Focus into the dialog, Tab inside, Escape closes, focus back to the button.
     confirming(open: boolean) {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const self = this as any;

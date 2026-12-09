@@ -12,9 +12,8 @@ use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\LicenseEnd;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\PluginName;
 
 /**
- * Lapsed licences (Peter, 2026-11-17, written in the store session: "warum sollten die Plugins teilweise ohne Hinweis
- * weiterlaufen? Alle Plugins, deren Lizenz mehr als 7 Tage abgelaufen sind, sollen allen Superadmins und Admins
- * Warnhinweise anzeigen"). One combined warning for every switched-on paid Feinwerk plugin whose bought licence ended
+ * Lapsed licences: no paid plugin keeps running without a note once its licence has ended. One combined warning for
+ * every switched-on paid Feinwerk plugin whose bought licence ended
  * more than 7 days ago (Core/LicenseEnd), to super users and admins of a site, never to view-only users. It is a
  * persistent Matomo notification with a close button, on every full page until the user closes it: the × (Matomo's
  * CoreHome.markNotificationAsRead with this id, counted after Matomo's own token check) marks the day for that user, so it

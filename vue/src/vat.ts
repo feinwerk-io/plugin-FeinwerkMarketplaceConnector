@@ -2,8 +2,8 @@ import { translate } from 'CoreHome';
 import amount from './amount';
 import intervalLabel from './intervals';
 
-// The store's prices are German gross; with its VAT rate it also sends the net amount (Peter,
-// 2026-11-26: "Netto und brutto"). Without a rate (an older store) the texts stay as before.
+// The store's prices are German gross; with its VAT rate it also sends the net amount.
+// Without a rate (an older store) the texts stay as before.
 
 interface Price {
   amount_eur?: unknown;
@@ -40,7 +40,7 @@ export function percent(rate: number): string {
 }
 
 // "from 59,00 € / month plus VAT" with the store's VAT rate and net amount, as the store shows it
-// (Peter, 2026-11-27: "Netto groß, brutto klein"); a rate without a net amount: the gross "incl.
+// (net large, gross small); a rate without a net amount: the gross "incl.
 // VAT"; no rate (an older store): the plain amount.
 export function priceFromText(price: Price|null|undefined): string {
   if (!price) {

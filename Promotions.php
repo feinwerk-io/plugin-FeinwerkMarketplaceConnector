@@ -8,7 +8,7 @@ use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\PromotionSwitch;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\UpdateMapper;
 
 /**
- * Shared interface for the other Feinwerk plugins (house rule docs/promotions.md, Peter 2026-11-10): may they show
+ * Shared interface for the other Feinwerk plugins: may they show
  * their notes on other Feinwerk offers (admin home banner, context boxes, tip line)? Their promo kit calls areEnabled()
  * behind class_exists, method_exists and the connector's activation, inside catch (\Throwable). Released plugins call
  * it: never rename it or change its meaning (tests/Glue/PluginContractTest, tests/contract/consumers.php). The
@@ -37,7 +37,7 @@ final class Promotions
     }
 
     /**
-     * Shared interface (2026-11-13) for the promotion placements Peter defines per plugin (PageFilterReport, CampaignScore):
+     * Shared interface for the promotion placements of the other Feinwerk plugins (PageFilterReport, CampaignScore):
      * up to $max paid Feinwerk plugins this Matomo does not have, in the store's order, from the cached plugin list only
      * (no request). Each entry: slug, name (the store's display name), description and price ("from 59,00 € / month") in
      * the admin's language ('' without), image (the connector's image proxy for the artwork, '' without one), url (the
@@ -68,8 +68,8 @@ final class Promotions
     }
 
     /**
-     * Shared interface (2026-11-16, Peter: admins see the recommendations too, "Oft ist es so, dass der Superuser der IT
-     * Admin / Verwalter ist, der nicht mit den Zahlen arbeitet"): the same plugins as paidPluginsNotInstalled() for every
+     * Shared interface: admins see the recommendations too (the super user is often the IT administrator, who does not
+     * work with the numbers): the same plugins as paidPluginsNotInstalled() for every
      * user with admin access to at least one site. Each entry: slug, name, description, price, image (the image proxy,
      * super users only, else ''), storeUrl (the plugin's public store page in the user's language), installUrl (the
      * plugin's window on the Feinwerk Plugins screen, super users only, else ''). Empty for users without admin access,
@@ -92,8 +92,8 @@ final class Promotions
     }
 
     /**
-     * Shared interface (2026-11-25, asked by Page Filter Report for the kit's Campaign Manager tip, Peter's decision 8 of
-     * 2026-11-23): the address of one Feinwerk plugin's window on the Feinwerk Plugins screen, where a super user installs
+     * Shared interface (used by the promo kit's Campaign Manager tip):
+     * the address of one Feinwerk plugin's window on the Feinwerk Plugins screen, where a super user installs
      * it, free or paid. '' unless the current user is a super user, promotions are on, the connector is connected, this
      * is no Matomo for WordPress, and the cached store list names the plugin with a build for this Matomo while it is not
      * installed here (demo mode: any listed plugin). Never the connector itself. From the cached list only, no request,
@@ -178,7 +178,7 @@ final class Promotions
         }
         $intervals = ['monthly' => 'IntervalMonthly', 'yearly' => 'IntervalYearly', 'two_years' => 'IntervalTwoYears', 'once' => 'IntervalOnce'];
         // The store's amount_eur is gross. With its VAT rate the store also sends the net amount, which it shows large
-        // (Peter, 2026-11-27: "Netto groß, brutto klein"): the net price plus VAT; a rate without a net amount keeps the
+        // (the gross small): the net price plus VAT; a rate without a net amount keeps the
         // gross with "incl. VAT"; no rate (an older store) keeps the plain amount.
         $vat = is_numeric($price['vat_rate'] ?? null) && (float) $price['vat_rate'] > 0;
         $net = $vat && is_numeric($price['amount_net_eur'] ?? null);
@@ -197,8 +197,8 @@ final class Promotions
     }
 
     /**
-     * Demo mode for the test instances (Peter, 2026-11-16: "kannst du einen demo modus einführen, damit stats6 auch wieder
-     * die werbung zeigt?"; docs/promotions.md): `promotions_demo = 1` in [FeinwerkMarketplaceConnector] of config.ini.php.
+     * Demo mode for test instances, so that one where everything is installed still shows the promotions:
+     * `promotions_demo = 1` in [FeinwerkMarketplaceConnector] of config.ini.php.
      * Config only, default off, never at customers. Then the recommendations show the whole paid catalog (installed
      * plugins and ones without a build too) and the admin-home banner shows even when everything is installed. Every off
      * switch still wins, the audience stays the same. Read once per request, never throws.

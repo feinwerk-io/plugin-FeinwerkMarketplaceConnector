@@ -18,8 +18,8 @@
       {{ busy ? translate('FeinwerkMarketplaceConnector_Working') : label }}
     </button>
   </form>
-  <!-- Matomo for WordPress, no WordPress version: say why instead of an empty cell (E2E run 3,
-       2026-11-17). Once per row, in place of the buy button. -->
+  <!-- Matomo for WordPress, no WordPress version: say why instead of an empty cell.
+       Once per row, in place of the buy button. -->
   <span
     v-else-if="kind === 'buy'"
     class="fwmc-badge fwmc-status--not_installed fwmc-wp-action"

@@ -11,7 +11,7 @@ use Piwik\Plugins\FeinwerkMarketplaceConnector\PluginOperations;
 /**
  * Updates Feinwerk plugins like a click on Update: development checkouts are never overwritten, an update keeps the
  * plugin switched on or off, a refused download is reported. --all leaves out the connector itself (self-update only
- * when asked for, HARD RULE 5); named, it goes last.
+ * when asked for); named, it goes last.
  */
 class Update extends ConsoleCommand
 {
@@ -31,7 +31,7 @@ class Update extends ConsoleCommand
     {
         $out = $this->getOutput();
         $input = $this->getInput();
-        // Matomo for WordPress first: there nothing is installed from here, connected or not (guard check 2026-11-17).
+        // Matomo for WordPress first: there nothing is installed from here, connected or not.
         if (MatomoForWordPress::detected()) {
             $out->writeln('<error>'.ConsoleSupport::wordpress().'</error>');
 

@@ -5,7 +5,7 @@ namespace Piwik\Plugins\FeinwerkMarketplaceConnector\Core;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\Dto\PluginStatusRow;
 
 /**
- * The "Aufgaben" list of the Feinwerk Plugins screen (Peter, 2026-10-23): everything the admin can or should act on, from
+ * The "Aufgaben" list of the Feinwerk Plugins screen: everything the admin can or should act on, from
  * what the connector already knows (cached plugin list, held updates, a pending switch or database update). Warnings
  * first, then updates, then hints. The screen renders each kind with its own text and button.
  */

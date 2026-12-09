@@ -112,7 +112,7 @@ final class PluginOperations
      * command). Never throws.
      *
      * @param  bool|null  $activate  true: activate; false: leave it for plugin:activate on the console; null: an update
-     *     keeps the plugin switched on or off as it was (review 5.1.0: an update switched on what the admin had turned off)
+     *     keeps the plugin switched on or off as it was (an update used to switch on what the admin had turned off)
      * @return array{kind: string, installed: string, message: string} kind: done, db (a database update is pending now),
      *     activate (left for plugin:activate on the console), dev (development checkout, refused), refused (403), failed
      */
@@ -144,7 +144,7 @@ final class PluginOperations
             if ($activate === false && ! $alreadyActive) {
                 return ['kind' => 'activate', 'installed' => $installed, 'message' => $done];
             }
-            // Active before the Matomo update, but the swap had to give up on it (license, failed installs): on again (RC-F1).
+            // Active before the Matomo update, but the swap had to give up on it (license, failed installs): on again.
             ActivateLater::afterInstall($slug);
 
             return ['kind' => self::hasPendingDbUpdates() ? 'db' : 'done', 'installed' => $installed, 'message' => $done];
@@ -158,14 +158,14 @@ final class PluginOperations
     }
 
     /**
-     * Installed at this version or newer: a "done" result without a download (backlog 16: a stale page's second "update
-     * all" ended as an error). Null otherwise.
+     * Installed at this version or newer: a "done" result without a download (a stale page's second "update
+     * all" used to end as an error). Null otherwise.
      *
      * @return array{kind: string, installed: string, message: string}|null
      */
     public static function alreadyInstalled(string $slug, string $version): ?array
     {
-        $installed = self::installedVersionOf($slug);   // guarded: installOne never throws (review 5.2.2)
+        $installed = self::installedVersionOf($slug);   // guarded: installOne never throws
         if ($installed === null || $version === '' || version_compare($installed, $version, '<')) {
             return null;
         }
@@ -210,7 +210,7 @@ final class PluginOperations
 
     /**
      * Matomo's pending component updates as Matomo itself runs them: core, the activated plugins and log table columns.
-     * An installed but inactive plugin is left out (Auth SAML on demo, 2026-11-17): Matomo's browser and console updater
+     * An installed but inactive plugin is left out: Matomo's browser and console updater
      * load only activated plugins, so core:update never runs it and a notice about it could not clear; its updates run
      * when it is activated. May throw.
      *

@@ -7,7 +7,7 @@ use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\MarketplaceCache;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Http\OptionCacheStore;
 
 /**
- * What the Feinwerk Plugins screen shows that can change while a page stays open (backlog 13, Peter 2026-10-28: the
+ * What the Feinwerk Plugins screen shows that can change while a page stays open (before, the
  * connector kept suggesting a database update that had already run, e.g. on the console): installed versions and their
  * on/off state, pending Feinwerk database updates, held automatic updates, a pending swap and the cached store list.
  * The page compares it with Controller::state when the admin comes back to it and loads itself again when it changed.

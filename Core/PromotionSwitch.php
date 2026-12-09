@@ -3,7 +3,7 @@
 namespace Piwik\Plugins\FeinwerkMarketplaceConnector\Core;
 
 /**
- * The config switch of the Feinwerk promotions (house rule docs/promotions.md, Peter 2026-11-10):
+ * The config switch of the Feinwerk promotions:
  * `promotions = 0` in [FeinwerkMarketplaceConnector] of config.ini.php switches the notes on other Feinwerk offers off
  * for all Feinwerk plugins. The same reading as the promo kit's PromoLine::switchOn (FeinwerkTrackingSpamScore), so a
  * value means the same to the connector and to every plugin that reads the section itself.
@@ -33,7 +33,7 @@ final class PromotionSwitch
     }
 
     /**
-     * The demo mode of the test instances (Peter, 2026-11-16, docs/promotions.md "Demo mode for test instances"):
+     * The demo mode of the test instances:
      * `promotions_demo = 1` shows the whole paid catalog. Only an explicit on value counts (1, on, yes, true in any case);
      * no key, anything else: off. Every off switch still wins (the callers check those first).
      *

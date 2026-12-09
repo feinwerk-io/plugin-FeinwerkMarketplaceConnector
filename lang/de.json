@@ -316,6 +316,7 @@
         "TrialReasonNoAccount": "Verbinden Sie dieses Matomo mit Ihrem Feinwerk-Konto, dann können Sie dieses Plugin kostenlos testen.",
         "TrialReasonUsed": "Die kostenlose Testphase dieses Plugins wurde für dieses Matomo schon genutzt.",
         "PriceFromNet": "ab %1$s € / %2$s zzgl. MwSt.",
-        "PlanGross": "zzgl. MwSt. · %1$s € inkl. %2$s MwSt."
+        "PlanGross": "zzgl. MwSt. · %1$s € inkl. %2$s MwSt.",
+        "DbChangeOwnTables": "Es ändern sich nur die eigenen Tabellen des Plugins, nicht Matomos Rohdaten-Tabellen. Das dauert in der Regel nur einen Moment."
     }
 }

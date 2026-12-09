@@ -2,10 +2,10 @@
   <MatomoDialog v-model="opened" @close="$emit('close')">
     <div class="fwmc fwmc-modal uiControl">
       <!-- What the last action here answered (e.g. the store refused a purchase), at the top of the
-           window instead of behind it (Peter, 2026-11-26). -->
+           window instead of behind it. -->
       <div v-if="notice && notice.message" class="alert fwmc-window-notice" :class="noticeClass">
         <p>{{ notice.message }}</p>
-        <!-- Buying and the free trial both need the customer account (store, 2026-11-26). -->
+        <!-- Buying and the free trial both need the customer account. -->
         <p v-if="notice.connect">
           {{ translate('FeinwerkMarketplaceConnector_NoAccountNext') }}
         </p>
@@ -28,7 +28,7 @@
 
       <div v-else-if="errorMessage !== null" class="alert alert-warning">
         {{ translate('FeinwerkMarketplaceConnector_DetailError') }} {{ errorMessage }}
-        <!-- A way out (UI review 2026-11-23, F10). -->
+        <!-- A way out. -->
         <button v-if="slug" type="button" class="btn btn-outline fwmc-retry" @click="open(slug)">
           {{ translate('FeinwerkMarketplaceConnector_TryAgain') }}
         </button>
@@ -92,7 +92,7 @@
                 :slug="slug"
               />
               <!-- One filled action: the free trial when there is one, buying as the quiet second
-                   button (the plan cards buy directly; Peter, 2026-11-26: "2. ja"). -->
+                   button (the plan cards buy directly). -->
               <template v-else-if="cta === 'buyhere'">
                 <LicenseActions
                   v-if="trialOffered"
@@ -149,13 +149,13 @@
                 :slug="slug"
               />
             </div>
-            <!-- Trying comes before paying (Peter, 2026-11-26: "anstatt 'Lizenz kaufen' sollte der
-                 Marketplace Connector die Testphase bewerben"). -->
+            <!-- Trying comes before paying: the trial is promoted instead of
+                 "Buy a license". -->
             <p v-if="cta === 'buyhere' && trialOffered" class="fwmc-trial-pitch">
               {{ translate('FeinwerkMarketplaceConnector_TrialPitch') }}
             </p>
             <!-- No trial here: why, when the admin can change it (store field
-                 trial_unavailable_reason, 2026-11-26). -->
+                 trial_unavailable_reason). -->
             <p v-else-if="cta === 'buyhere' && trialReasonText" class="fwmc-trial-pitch">
               {{ trialReasonText }}
               <a v-if="trialReasonAccount" :href="trialReasonAccount" target="_blank"
@@ -196,7 +196,7 @@
               <h3>{{ translate('FeinwerkMarketplaceConnector_Plans') }}</h3>
               <template v-for="plan in detail.plans" :key="plan.name_en">
                 <!-- Not bought yet (or in a trial): straight to this plan's checkout, bound to this
-                     Matomo, back here afterwards (Peter, 2026-11-24). -->
+                     Matomo, back here afterwards. -->
                 <form
                   v-if="planCheckout(plan)"
                   method="post"
@@ -307,7 +307,7 @@
               :slug="slug"
             />
             <!-- One filled action: the free trial when there is one, buying as the quiet second
-                 button (the plan cards buy directly; Peter, 2026-11-26: "2. ja"). -->
+                 button (the plan cards buy directly). -->
             <template v-else-if="cta === 'buyhere'">
               <LicenseActions
                 v-if="trialOffered"
@@ -474,7 +474,7 @@ export default defineComponent({
     window.removeEventListener('keydown', this.onLightboxKeydown, true);
   },
   computed: {
-    // The store's texts in a German Matomo in German when it sends them (W1): description_de,
+    // The store's texts in a German Matomo in German when it sends them: description_de,
     // listing.long_description_html_de; else the English ones.
     description(): string {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -508,7 +508,7 @@ export default defineComponent({
     trialText(): string {
       return trialLabel(this.row ? this.row.license : null, formatDay);
     },
-    // Peter, 2026-11-17 ("3. ja"): during a free trial "Buy a license" stands next to the action.
+    // During a free trial "Buy a license" stands next to the action.
     // Buying is offered here (the window's own buy button shows) and this Matomo may buy the
     // plugin; then a plan card opens that plan's checkout.
     canBuyPlans(): boolean {
@@ -622,10 +622,10 @@ export default defineComponent({
         if (seq === this.requestSeq) this.loading = false;
       }
     },
-    // The window starts at the plugin's name (UI review 2026-11-23, F2). Matomo focuses every
+    // The window starts at the plugin's name. Matomo focuses every
     // link of the open modal when its opening ends ($('.modal.open a').focus(), the last one
-    // wins), at a moment no fixed delay hits; Matomo 6 scrolls .modal-content, 5.x the .modal
-    // (measured 2026-11-24). The heading is looked up in the page: the window lives in
+    // wins), at a moment no fixed delay hits; Matomo 6 scrolls .modal-content, 5.x the .modal.
+    // The heading is looked up in the page: the window lives in
     // Matomo's modal.
     windowHeading(): HTMLElement|null {
       return document.querySelector('.modal.open .fwmc-modal-title');
@@ -663,7 +663,7 @@ export default defineComponent({
         if (heading && inWindow && target !== heading) {
           this.toTop(heading);
           // Matomo focuses its links in one go: once that has passed, the guard ends, so a
-          // screen reader moving focus without key events is not pulled back (UI review, W9).
+          // screen reader moving focus without key events is not pulled back.
           window.setTimeout(stop, 300);
         }
       };
@@ -691,7 +691,7 @@ export default defineComponent({
         event.preventDefault();
       }
     },
-    // Only with an id from a store that offers the plan checkout (store, 2026-11-24), and not
+    // Only with an id from a store that offers the plan checkout, and not
     // for a plan the store lists but does not sell yet (`buyable: false`; missing = true).
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     planCheckout(plan: any): boolean {

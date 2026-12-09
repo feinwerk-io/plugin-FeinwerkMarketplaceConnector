@@ -13,7 +13,7 @@ class HttpTransportMatomo implements HttpTransport
 
     /**
      * Sent instead of Matomo's default, which is the admin's browser user agent (HTTP_USER_AGENT) in a web request: the
-     * store needs nothing about the browser (Matomo Marketplace listing, 2026-11-11).
+     * store needs nothing about the browser.
      */
     public const USER_AGENT = 'Feinwerk-Connector/1.0';
 

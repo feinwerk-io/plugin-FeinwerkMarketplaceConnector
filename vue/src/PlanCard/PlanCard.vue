@@ -34,7 +34,7 @@ export default defineComponent({
   props: {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     plan: { type: Object as () => any, required: true },
-    // A click opens this plan's checkout (Peter, 2026-11-24): the card says so.
+    // A click opens this plan's checkout: the card says so.
     buy: { type: Boolean, default: false },
     busy: { type: Boolean, default: false },
   },
@@ -46,7 +46,7 @@ export default defineComponent({
       return inAdminLanguage(this.plan.note_en, this.plan.note_de);
     },
     // With the store's rate and net price the card shows the net price large and the gross small,
-    // as the store does (Peter, 2026-11-27: "Netto groß, brutto klein").
+    // as the store does.
     netShown(): boolean {
       const net = this.plan.price_net_eur;
       return vatRate(this.plan) !== null && net !== null && net !== undefined && net !== ''

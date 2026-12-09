@@ -3,8 +3,8 @@
 namespace Piwik\Plugins\FeinwerkMarketplaceConnector\Core;
 
 /**
- * The feedback question under the Feinwerk Plugins screen (Feinwerk feedback kit, docs/feedback-kit.md of
- * FeinwerkEmailReportsPro; required in every plugin's next regular release, Peter 2026-10-23). This builds the body of
+ * The feedback question under the Feinwerk Plugins screen (the Feinwerk feedback kit of
+ * FeinwerkEmailReportsPro). This builds the body of
  * the store contract, POST /api/v1/feedback: plugin, versions, question, vote, browser family and UI language, nothing
  * about the user, the instance or the website (store privacy policy, section 7d).
  */

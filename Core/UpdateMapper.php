@@ -87,7 +87,7 @@ final class UpdateMapper
                 $status = PluginStatusRow::STATUS_INSTALLED;
             }
 
-            // Only an active licence counts. The store lists an ended trial as {status: expired, trial: true} (2026-11-17).
+            // Only an active licence counts. The store lists an ended trial as {status: expired, trial: true}.
             $listed = $plugin['license'] ?? null;
             $active = is_array($listed) && ($listed['status'] ?? 'active') === 'active';
             $license = $active ? $listed : null;
@@ -95,7 +95,7 @@ final class UpdateMapper
                 ? substr($listed['valid_until'], 0, 10)
                 : null;
             $beta = $latestVersion !== null && ($plugin['latest']['channel'] ?? null) === 'beta';
-            // The swap never installs a beta (Peter, 2026-11-16: "2. nein"): such a plugin is offered to a click instead
+            // The swap never installs a beta: such a plugin is offered to a click instead
             // of "Switch pending".
             $switchingRow = $status === PluginStatusRow::STATUS_UPDATE_AVAILABLE && ! $beta && in_array($slug, $switching, true);
             $dbChange = $latestVersion !== null && $status !== PluginStatusRow::STATUS_INSTALLED
@@ -112,7 +112,7 @@ final class UpdateMapper
                 (bool) ($plugin['needs_license'] ?? false),
                 is_array($license) ? $license : null,
                 $this->describe($plugin),
-                // Bound as a link on the screen: only an http(s) address (security review 5.1.0).
+                // Bound as a link on the screen: only an http(s) address.
                 isset($plugin['url']) && is_string($plugin['url']) && preg_match('#^https?://#i', $plugin['url']) === 1 ? $plugin['url'] : null,
                 isset($plugin['category']) && is_scalar($plugin['category']) ? (string) $plugin['category'] : null,
                 isset($plugin['price_from']) && is_array($plugin['price_from']) ? $plugin['price_from'] : null,
@@ -134,7 +134,7 @@ final class UpdateMapper
     }
 
     /**
-     * The plugin's description in the admin's language: the store's `description_de` (since store 3414ac2, the listing's
+     * The plugin's description in the admin's language: the store's `description_de` (the listing's
      * German tagline) in a German Matomo, else the English `description`. Null when there is none.
      */
     public function describe(array $plugin): ?string
@@ -149,7 +149,7 @@ final class UpdateMapper
 
     /**
      * The author's database note (plugin.json feinwerk.db_warning) in the admin's language: the German one the store sends
-     * as db_warning_de since cf01b6f (backlog 15), else the author's own.
+     * as db_warning_de, else the author's own.
      */
     private function dbNote(mixed $latest): mixed
     {

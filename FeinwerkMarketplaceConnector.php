@@ -11,6 +11,7 @@ use Piwik\Notification;
 use Piwik\Notification\Manager as NotificationManager;
 use Piwik\Piwik;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\BrowserUpdateGuard;
+use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\MajorUpdate;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\MatomoMajor;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\PluginName;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\MarketplaceCache;
@@ -26,7 +27,7 @@ class FeinwerkMarketplaceConnector extends \Piwik\Plugin
     /** Admin pages where super users think about plugins — the only places the update notice shows. */
     private const NOTICE_MODULES = ['FeinwerkMarketplaceConnector', 'CorePluginsAdmin', 'Marketplace'];
 
-    /** Set on activation: the welcome notice is still due (Peter, 2026-11-11, Matomo Marketplace listing). */
+    /** Set on activation: the welcome notice is still due. */
     private const WELCOME_OPTION = 'fwmc.welcome';
 
     /** The promo kit's claim of the admin home's top banner (PromoPlacements::CLAIM_KEY + placement). */
@@ -60,8 +61,8 @@ class FeinwerkMarketplaceConnector extends \Piwik\Plugin
     }
 
     /**
-     * Only one Feinwerk banner at the top of the admin home (Peter, 2026-11-13, relayed by PluginLead: "nur ein Banner,
-     * Connector-Empfehlung zuerst"; house doc promotions.md). The promo kit's banners check the same claim in Matomo's
+     * Only one Feinwerk banner at the top of the admin home, the connector's recommendation
+     * first. The promo kit's banners check the same claim in Matomo's
      * per-request transient cache (key `fwpromo.claimed.adminHome`, value the plugin name) and step back. Claimed only
      * when a card is shown; a placement another plugin claimed first is left to it. Without the cache the card shows.
      */
@@ -107,7 +108,7 @@ class FeinwerkMarketplaceConnector extends \Piwik\Plugin
     public function uninstall()
     {
         // Everything the connector stored (caches, swap state, held updates, feedback throttles). Matomo deletes the
-        // plugin's settings itself; deactivating keeps all of it (Peter, 2026-11-11, UninstallTest).
+        // plugin's settings itself; deactivating keeps all of it (UninstallTest).
         try {
             \Piwik\Option::deleteLike('fwmc.%');
         } catch (\Throwable $e) {
@@ -183,7 +184,7 @@ class FeinwerkMarketplaceConnector extends \Piwik\Plugin
     }
 
     /**
-     * B1 (Peter, 2026-10-21): on a large instance the button on Matomo's update page does not run the database update
+     * On a large instance the button on Matomo's update page does not run the database update
      * in the browser while a Feinwerk component is pending; the request goes to Controller::consoleUpdate, which shows
      * the console command. It stops the whole run, a core update in it too (one run updates everything). Off with
      * `[FeinwerkMarketplaceConnector] large_instance = 0`. Never throws: on any error Matomo goes on as usual.
@@ -201,7 +202,8 @@ class FeinwerkMarketplaceConnector extends \Piwik\Plugin
                 return;
             }
             $pending = PluginOperations::componentUpdates();
-            if (BrowserUpdateGuard::feinwerkComponents($pending, self::feinwerkLogColumns()) === [] || self::confirmedBrowserRun()) {
+            // Only a change of the raw data tables: a small update of a plugin's own tables runs in the browser.
+            if (self::heavyComponents($pending) === [] || self::confirmedBrowserRun()) {
                 return;
             }
 
@@ -212,6 +214,52 @@ class FeinwerkMarketplaceConnector extends \Piwik\Plugin
         } catch (\Throwable $e) {
             // Matomo's own update runs as before.
         }
+    }
+
+    /**
+     * The pending Feinwerk components whose update changes raw data tables (BrowserUpdateGuard::heavyComponents): the
+     * one decision for the guard above and for the notice after an install.
+     *
+     * @param  array<string, mixed>  $pending  PluginOperations::componentUpdates()
+     * @return list<string>
+     */
+    public static function heavyComponents(array $pending): array
+    {
+        $read = static fn (string $file): ?string => is_file($file) && is_readable($file) ? ((string) file_get_contents($file) ?: null) : null;
+
+        return BrowserUpdateGuard::heavyComponents($pending, self::feinwerkLogColumns(), $read, [self::class, 'registeredLogTables']);
+    }
+
+    /**
+     * The tables a plugin registers as Matomo log tables (classes extending LogTable), read from its files outside
+     * vendor/. Only asked for a plugin with a pending update file. Never throws.
+     *
+     * @return list<string>
+     */
+    public static function registeredLogTables(string $plugin): array
+    {
+        $tables = [];
+        try {
+            $root = \Piwik\Plugin\Manager::getPluginDirectory($plugin);
+            if (! is_dir($root)) {
+                return [];
+            }
+            $files = new \RecursiveIteratorIterator(new \RecursiveCallbackFilterIterator(
+                new \RecursiveDirectoryIterator($root, \FilesystemIterator::SKIP_DOTS),
+                static fn (\SplFileInfo $file): bool => ! in_array($file->getFilename(), ['vendor', 'node_modules', 'tests', 'vue', '.git'], true)
+            ));
+            foreach ($files as $file) {
+                if ($file->isFile() && $file->getExtension() === 'php' && $file->getSize() < 1048576) {
+                    $table = MajorUpdate::pluginLogTable((string) file_get_contents($file->getPathname()));
+                    if ($table !== null) {
+                        $tables[] = $table;
+                    }
+                }
+            }
+        } catch (\Throwable $e) {
+        }
+
+        return $tables;
     }
 
     /** "<table>.<column>" of the activated Feinwerk plugins' dimensions: how Matomo lists them as pending components. */
@@ -238,11 +286,11 @@ class FeinwerkMarketplaceConnector extends \Piwik\Plugin
     }
 
     /**
-     * "Run in the browser anyway" on the console page (Peter, 2026-10-23: without SSH access the admin was locked out):
+     * "Run in the browser anyway" on the console page (without SSH access the admin would be locked out):
      * a super user's POST with the page's single-use nonce and the ticked confirmation lets this one run through. The
      * nonce alone cannot stop a second run (a double click, a reload after "Bad Gateway"): Matomo saves the session only
      * when the long request ends, so the spent nonce still counts meanwhile, and its updater has no lock. A lock taken at
-     * once does (review 5.0.0). A refused post says why on the console page.
+     * once does. A refused post says why on the console page.
      */
     private static function confirmedBrowserRun(): bool
     {
@@ -288,8 +336,8 @@ class FeinwerkMarketplaceConnector extends \Piwik\Plugin
 
     /**
      * The notices after an install that point to the console (database update, activation) are persistent, so they
-     * survive Matomo's update page, and Matomo keeps a persistent notice until it is closed (Peter, 2026-10-22: the
-     * core:update warning stayed after the update). They go away once done: no component update pending (a short
+     * survive Matomo's update page, and Matomo keeps a persistent notice until it is closed (the
+     * core:update warning used to stay after the update). They go away once done: no component update pending (a short
      * notice then says so and links back to the screen, the way back the old notice gave), or the plugin active or
      * removed. One session read per page; the Updater runs only while the notice is shown. Never throws.
      */
@@ -301,7 +349,7 @@ class FeinwerkMarketplaceConnector extends \Piwik\Plugin
             }
             $shown = NotificationManager::getAllNotificationsToDisplay();
             // Done once no Feinwerk component is pending: a core update or another vendor's plugin update has Matomo's
-            // own notice and used to keep this one alive (backlog 13). A failing check throws and keeps it.
+            // own notice and used to keep this one alive. A failing check throws and keeps it.
             if (isset($shown[self::NOTICE_DB_UPDATE])
                 && BrowserUpdateGuard::feinwerkComponents(PluginOperations::componentUpdates(), self::feinwerkLogColumns()) === []) {
                 NotificationManager::cancel(self::NOTICE_DB_UPDATE);
@@ -370,7 +418,7 @@ class FeinwerkMarketplaceConnector extends \Piwik\Plugin
         }
     }
 
-    /** "Show information notices" under General settings (Peter, 2026-10-23). Never throws: on any error they show. */
+    /** "Show information notices" under General settings. Never throws: on any error they show. */
     private function showsInfoNotices(): bool
     {
         try {
@@ -420,7 +468,7 @@ class FeinwerkMarketplaceConnector extends \Piwik\Plugin
 
     /**
      * The last swap run's waiting plugins minus those a plugin list fetched after the Matomo update already offers a
-     * build for (rehearsal rc1, RC-F4: after a Refresh the notice called them unavailable until the next run). Cache
+     * build for (after a Refresh the notice used to call them unavailable until the next run). Cache
      * only; on any error the run's own list.
      *
      * @param  list<string>  $waiting
@@ -483,7 +531,7 @@ class FeinwerkMarketplaceConnector extends \Piwik\Plugin
                 $major = htmlspecialchars((string) ($pending['to_major'] ?? ''), ENT_QUOTES, 'UTF-8');
                 $message = Piwik::translate('FeinwerkMarketplaceConnector_SwapPendingNotice', [htmlspecialchars(Version::VERSION, ENT_QUOTES, 'UTF-8')]);
                 $waiting = $this->stillWaiting((array) ($result['waiting'] ?? []), (int) ($pending['since'] ?? 0));
-                // The Tasks tab lists the pending switch with its own "Switch now" button (UI review 2026-11-23, W6): the
+                // The Tasks tab lists the pending switch with its own "Switch now" button: the
                 // notice comes there only when it names plugins still waiting for their build.
                 // Not in Matomo for WordPress: its Tasks tab has no switch item (Controller::withoutWordPressItems).
                 if ($waiting === [] && Piwik::getModule() === 'FeinwerkMarketplaceConnector' && Piwik::getAction() === 'tasks'
@@ -608,7 +656,7 @@ class FeinwerkMarketplaceConnector extends \Piwik\Plugin
     }
 }
 
-// Matomo for WordPress (WordPress mode, docs/dev/wordpress-mode-plan.md): WordPress's update list and downloads for the
+// Matomo for WordPress (WordPress mode): WordPress's update list and downloads for the
 // Feinwerk plugins installed as WordPress plugins. Only when WordPress loads this file; nothing in plain Matomo.
 if (defined('ABSPATH') && function_exists('add_filter') && is_file(__DIR__.'/WordPress/Hooks.php')) {
     require_once __DIR__.'/WordPress/Hooks.php';

@@ -13,7 +13,7 @@
       <table class="fwmc-table entityTable">
         <thead>
           <tr>
-            <!-- The selection column only when something can be selected (UI review, F7). -->
+            <!-- The selection column only when something can be selected. -->
             <th v-if="batchCandidates.length" class="fwmc-select">
               <label v-if="batchCandidates.length > 1">
                 <input
@@ -114,7 +114,7 @@
               >{{ translate('FeinwerkMarketplaceConnector_Beta') }}</span>
             </td>
             <td>
-              <!-- The status says it, not only the action cell (rc1 RC-F2). -->
+              <!-- The status says it, not only the action cell. -->
               <span
                 v-if="row.switching"
                 class="fwmc-badge fwmc-status--not_installed"
@@ -271,7 +271,7 @@ export default defineComponent({
     },
     // A paid plugin without a license that the account cannot claim: buy it from the store.
     canBuy(row: Row): boolean {
-      // Without a licence, or during a free trial (Peter, 2026-11-17: "3. ja").
+      // Without a licence, or during a free trial.
       return this.licensingAvailable && !row.licenseClaimable
         && ((row.needsLicense && !row.license) || trialRunning(row.license))
         && !!row.latestVersion && !row.devCheckout;

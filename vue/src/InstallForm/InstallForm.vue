@@ -39,9 +39,9 @@
         :aria-label="title"
         @click.self="confirming = false"
       >
-        <div class="fwmc-dbdialog-box">
+        <div class="fwmc-dbdialog-box" :class="{ 'fwmc-dbdialog-box--light': !serious }">
           <div class="fwmc-dbdialog-head">
-            <span aria-hidden="true">⚠</span> {{ title }}
+            <span v-if="serious" aria-hidden="true">⚠</span> {{ title }}
           </div>
           <div class="fwmc-dbdialog-body">
             <p class="fwmc-dbdialog-plugin">{{ pluginName || slug }} {{ version }}</p>
@@ -51,7 +51,9 @@
               <li v-if="dbChange.note">{{ dbChange.note }}</li>
             </ul>
             <p class="fwmc-dbdialog-duration">
-              {{ translate('FeinwerkMarketplaceConnector_DbChangeDuration') }}
+              {{ translate(serious
+                ? 'FeinwerkMarketplaceConnector_DbChangeDuration'
+                : 'FeinwerkMarketplaceConnector_DbChangeOwnTables') }}
             </p>
 
             <div v-if="large" class="fwmc-dbdialog-large">
@@ -84,7 +86,7 @@
               </label>
               <code v-if="consoleActivate">{{ consoleCmd }} plugin:activate {{ slug }}</code>
             </div>
-            <p v-else class="fwmc-meta">
+            <p v-else-if="serious" class="fwmc-meta">
               {{ translate('FeinwerkMarketplaceConnector_DbChangeCliHint') }}
               <code>{{ consoleCmd }} core:update</code>
             </p>
@@ -109,7 +111,10 @@ import { translate } from 'CoreHome';
 import { addActionContext, claimSubmit } from '../actionContext';
 import DialogFocus from '../dialogFocus';
 
-interface DbChange { migrations: string[]; columns: string[]; note: string|null }
+interface DbChange { migrations: string[]; columns: string[]; note: string|null
+  // false: only the plugin's own tables change (DbChangePlan); missing counts as heavy
+  heavy?: boolean;
+}
 interface InstanceInfo {
   large: boolean; visits: number|null; visitsLabel: string|null; console: string;
 }
@@ -120,7 +125,7 @@ interface InstanceInfo {
 // checkbox. Only the dialog's button installs.
 export default defineComponent({
   props: {
-    // A quiet outline button where many of them stand together (Manage: Install; UI review, W6).
+    // A quiet outline button where many of them stand together (Manage: Install).
     quiet: { type: Boolean, default: false },
     actionUrl: { type: String, required: true },
     nonce: { type: String, required: true },
@@ -153,8 +158,7 @@ export default defineComponent({
     };
   },
   computed: {
-    // Matomo for WordPress, a plugin that does not install from this screen: why not
-    // (E2E 2026-11-17).
+    // Matomo for WordPress, a plugin that does not install from this screen: why not.
     wordpressKind(): 'update'|'never'|'notYet'|'install' {
       if (this.isUpdate) {
         return 'update';
@@ -187,9 +191,22 @@ export default defineComponent({
     },
     // The console way only matters when Matomo really runs something: update files or new
     // log columns (a plan with only the author's note needs no core:update).
+    // Raw data tables change: a new log table column, or an update file the store marks as
+    // major (`heavy` from DbChangePlan; an older plan without it counts as heavy). An update
+    // of the plugin's own tables is a short step and gets a light note.
+    heavy(): boolean {
+      return !!this.dbChange && this.dbChange.heavy !== false;
+    },
+    // The light wording ("only the plugin's own tables, a moment") never stands next to the
+    // author's own warning note: with a note the dialog keeps its serious wording.
+    serious(): boolean {
+      return this.heavy || !!this.dbChange?.note;
+    },
+    // The console way only matters when Matomo really runs something: update files or new
+    // log columns (a plan with only the author's note needs no core:update).
     large(): boolean {
       const change = this.dbChange;
-      return !!this.info?.large && !!change
+      return !!this.info?.large && this.heavy && !!change
         && (change.migrations.length > 0 || change.columns.length > 0);
     },
     // A fresh install whose dimensions add log table columns: on a large instance the
@@ -295,7 +312,7 @@ export default defineComponent({
     if (trap) trap.release(false);
   },
   watch: {
-    // Focus into the dialog, Tab inside, Escape closes, focus back to the button (F9).
+    // Focus into the dialog, Tab inside, Escape closes, focus back to the button.
     confirming(open: boolean) {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const self = this as any;

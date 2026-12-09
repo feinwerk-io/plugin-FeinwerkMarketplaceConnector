@@ -28,7 +28,7 @@
         <span class="fwmc-badge fwmc-status--installed" v-if="row.status === 'installed'">
           {{ translate('FeinwerkMarketplaceConnector_StatusInstalled') }}
         </span>
-        <!-- After a Matomo major update the connector installs this build itself (rc1 RC-F2). -->
+        <!-- After a Matomo major update the connector installs this build itself. -->
         <span
           class="fwmc-badge fwmc-status--not_installed"
           v-else-if="row.switching"

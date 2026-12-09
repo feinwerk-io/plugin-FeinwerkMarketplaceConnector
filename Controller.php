@@ -49,7 +49,7 @@ class Controller extends \Piwik\Plugin\ControllerAdmin
     private const TAB_MANAGE = 'verwaltung';
 
     /**
-     * Since 5.1.0 the screen is its own admin section (Peter, 2026-10-23: "Feinwerk Plugins" with sub entries to keep the
+     * Since 5.1.0 the screen is its own admin section ("Feinwerk Plugins" with sub entries that keep the
      * intentions apart): tab => action of its menu entry. index stays the Discover tab, so old links keep working.
      */
     public const TABS = ['aufgaben' => 'tasks', 'entdecken' => 'index', 'verwaltung' => 'manage', 'lizenzen' => 'licenses'];
@@ -149,7 +149,7 @@ class Controller extends \Piwik\Plugin\ControllerAdmin
         $wordpressLists = $this->wordpressLists($wordpress && $connected ? PendingUpdates::cachedPlugins() : []);
 
         return $this->renderTemplate('index', [
-            // The user's language for piwik.language and <html lang> (ui-standards 7; UI review 2026-11-23 F5): without it
+            // The user's language for piwik.language and <html lang>: without it
             // Intl formats in the browser's language and the plan names stay English.
             'language' => self::userLanguage(),
             // Vue consumes plain objects, not PluginStatusRow instances. availableHere: the store has a build of it for
@@ -184,7 +184,7 @@ class Controller extends \Piwik\Plugin\ControllerAdmin
             'openSlug' => $openSlug,
             'windowNotice' => $openSlug !== '' ? $this->takeResultNotice() : null,
             'initialTab' => $tab,
-            // What the page shows, for the check when it gets the focus again (ScreenState, backlog 13).
+            // What the page shows, for the check when it gets the focus again (ScreenState).
             'screenState' => $connected ? ScreenState::fingerprint() : '',
             // The "Aufgaben" tab (Core/ActionItems) and what its buttons need.
             'actionItems' => $connected ? self::withoutWordPressItems($wordpress, self::withNames(ActionItems::from(
@@ -277,7 +277,7 @@ class Controller extends \Piwik\Plugin\ControllerAdmin
     }
 
     /**
-     * "Switch recommendations off" in the banner (backlog 12): super user, the banner's nonce (verified, kept: nothing is
+     * "Switch recommendations off" in the banner: super user, the banner's nonce (verified, kept: nothing is
      * installed), JSON {"off": bool}. The setting under General settings switches them on again.
      */
     public function switchOffRecommendations(): string
@@ -324,7 +324,7 @@ class Controller extends \Piwik\Plugin\ControllerAdmin
         return (string) json_encode(['closed' => StarterCard::close()]);
     }
 
-    /** The screen's current state for an open page (ScreenState, backlog 13): JSON {"state": fingerprint}. Read only. */
+    /** The screen's current state for an open page (ScreenState): JSON {"state": fingerprint}. Read only. */
     public function state(): string
     {
         Piwik::checkUserHasSuperUserAccess();
@@ -568,7 +568,7 @@ class Controller extends \Piwik\Plugin\ControllerAdmin
         return false;
     }
 
-    /** Multi-request flow: verify WITHOUT discarding (see CLAUDE.md CSRF note). */
+    /** Multi-request flow: verify WITHOUT discarding. */
     private function requireVerifiedNonce(): void
     {
         $nonce = \Piwik\Common::getRequestVar('nonce', '', 'string');
@@ -669,7 +669,7 @@ class Controller extends \Piwik\Plugin\ControllerAdmin
 
         $pending = ConnectFlow::begin(time());
         // "Try it free" on a Matomo that is not connected yet: after the return the trial starts (connectReturn). Kept in
-        // the stored state, bound to it; nothing from the return address is trusted (store contract 2026-11-16).
+        // the stored state, bound to it; nothing from the return address is trusted.
         $intent = \Piwik\Common::getRequestVar('intent', '', 'string', $_POST);
         $plugin = \Piwik\Common::getRequestVar('plugin', '', 'string', $_POST);
         if ($intent === 'trial' && $this->isSlug($plugin)) {
@@ -723,7 +723,7 @@ class Controller extends \Piwik\Plugin\ControllerAdmin
                 if (is_array($then) && ($then['intent'] ?? null) === 'trial' && $this->isSlug($thenSlug)
                     && (! MatomoForWordPress::detected() || WordPressMode::isAvailable($thenSlug))) {
                     // The trial starts now; its window opens with the install button: an install keeps its nonce
-                    // (HARD RULE 3), and this return has none. In WordPress only when WordPress could install it.
+                    // (it installs code), and this return has none. In WordPress only when WordPress could install it.
                     $slug = $thenSlug;
                     $refusal = MatomoForWordPress::detected() ? WordPressMode::refusal($slug) : null;
                     [$sentence, $context] = $refusal !== null ? [$refusal, Notification::CONTEXT_WARNING] : $this->beginTrial($settings, $slug, true);
@@ -744,9 +744,9 @@ class Controller extends \Piwik\Plugin\ControllerAdmin
     }
 
     /**
-     * "Try it free" (store contract 2026-11-16): starts the free trial of a paid plugin the store offers one for, then
-     * installs and activates it in the same click. It installs code, so the page nonce is spent like an install's
-     * (HARD RULE 3). One notice says both. Only for a connected Matomo and a plugin the cached list offers a trial for.
+     * "Try it free": starts the free trial of a paid plugin the store offers one for, then
+     * installs and activates it in the same click. It installs code, so the page nonce is spent like an install's.
+     * One notice says both. Only for a connected Matomo and a plugin the cached list offers a trial for.
      */
     public function startTrial(): string
     {
@@ -891,7 +891,7 @@ class Controller extends \Piwik\Plugin\ControllerAdmin
         try {
             $returnUrl = \Piwik\Url::getCurrentUrlWithoutFileName().'index.php?'
                 .http_build_query(['module' => 'FeinwerkMarketplaceConnector', 'action' => 'buyReturn', 'slug' => $slug]);
-            // A plan card of the window sends its plan (Peter, 2026-11-24): straight to that plan's checkout. Anything but a
+            // A plan card of the window sends its plan: straight to that plan's checkout. Anything but a
             // positive id of at most ten digits is dropped, and the store shows its plan choice.
             $planInput = \Piwik\Common::getRequestVar('plan', '', 'string');
             $plan = preg_match('/^[1-9][0-9]{0,9}$/', $planInput) === 1 && (int) $planInput <= 2147483647 ? (int) $planInput : null;
@@ -899,7 +899,7 @@ class Controller extends \Piwik\Plugin\ControllerAdmin
             try {
                 $url = $client->createPurchaseIntent($slug, $returnUrl, $this->adminLang(), $plan);
             } catch (MarketplaceRefusedException $e) {
-                // A plan the store sells no more (a window open for long): its plan choice instead (store, 2026-11-24).
+                // A plan the store sells no more (a window open for long): its plan choice instead.
                 if ($plan === null || $e->refusal !== 'invalid_plan') {
                     throw $e;
                 }
@@ -975,7 +975,7 @@ class Controller extends \Piwik\Plugin\ControllerAdmin
      * Back to the screen as the admin left it: the forms (InstallForm, LicenseActions, Refresh) send the tab as fwmc_tab
      * and, from a plugin window, its plugin as fwmc_return_open. $open opens that plugin's window in any case (license
      * claimed, back from the store). index() opens only a listed plugin. Read from the POST body only: the action URLs
-     * are built with linkTo() from the current address, which after a return carries fwmc_tab itself (review 1.2.1).
+     * are built with linkTo() from the current address, which after a return carries fwmc_tab itself.
      */
     private function backToScreen(?string $open = null): void
     {
@@ -1081,8 +1081,8 @@ class Controller extends \Piwik\Plugin\ControllerAdmin
     }
 
     /**
-     * Shown instead of Matomo's browser run of the database update on a large instance (B1,
-     * FeinwerkMarketplaceConnector::keepUpdatesOutOfTheBrowser): the console command and "Check again". Reached only
+     * Shown instead of Matomo's browser run of the database update on a large instance
+     * (FeinwerkMarketplaceConnector::keepUpdatesOutOfTheBrowser): the console command and "Check again". Reached only
      * through that handler, also without login (Matomo's update page needs none): then only the command and the hint.
      */
     public function consoleUpdate(): string
@@ -1135,7 +1135,7 @@ class Controller extends \Piwik\Plugin\ControllerAdmin
     /**
      * Which plugins install through WordPress here (`available`), which never run there (`never`: Auth SAML, the login
      * belongs to WordPress) and which have no way into WordPress yet (`notYet`: paid ones, and free ones the store's
-     * `matomo_marketplace` says are not listed there): the labels on the screen (E2E 2026-11-17: they all said "Install
+     * `matomo_marketplace` says are not listed there): the labels on the screen (before, they all said "Install
      * in WordPress").
      *
      * @param  list<array<mixed>>  $plugins
@@ -1154,7 +1154,7 @@ class Controller extends \Piwik\Plugin\ControllerAdmin
             if ($slug === 'FeinwerkAuthSaml') {
                 $never[] = $slug;
             } elseif (is_bool($plugin['matomo_marketplace'] ?? null) && ($plugin['tier'] ?? 'free') === 'free') {
-                // Store field (2026-11-17): a free plugin listed there comes from Matomo Marketplace for WordPress.
+                // Store field `matomo_marketplace`: a free plugin listed there comes from Matomo Marketplace for WordPress.
                 if (! $plugin['matomo_marketplace']) {
                     $notYet[] = $slug;
                 }
@@ -1182,9 +1182,9 @@ class Controller extends \Piwik\Plugin\ControllerAdmin
     }
 
     /**
-     * One plugin of "update several at once" (Manage and Aufgaben tabs, Peter 2026-10-22): the browser sends them one
+     * One plugin of "update several at once" (Manage and Aufgaben tabs): the browser sends them one
      * after the other, so no single request has to outlast several downloads and installs (the Bad Gateway lesson), and a
-     * failed one does not stop the rest (Peter, 2026-10-27). JSON {ok, message, stop}; the results are kept in option
+     * failed one does not stop the rest. JSON {ok, message, stop}; the results are kept in option
      * fwmc.batch for batchFinish(). Its own nonce, verified WITHOUT discard for every step and spent by batchFinish().
      * Once an update leaves a database update pending, Matomo sends every further request to its update page, so the
      * step answers stop: the rest ("rest", the slugs still to come) waits for the database update. The summary notice is
@@ -1197,12 +1197,12 @@ class Controller extends \Piwik\Plugin\ControllerAdmin
 
         $post = fn (string $name) => trim(\Piwik\Common::getRequestVar($name, '', 'string', $_POST));
         if (! Nonce::verifyNonce(self::BATCH_NONCE, $post('nonce'))) {
-            // The browser stops at once and asks to reload (review 5.1.0: an expired page used to fail silently).
+            // The browser stops at once and asks to reload (an expired page used to fail silently).
             return (string) json_encode(['ok' => false, 'expired' => true, 'message' => Piwik::translate('FeinwerkMarketplaceConnector_BatchExpired')]);
         }
         $slug = $post('slug');
         $version = $post('version');
-        // Already at that version (the page showed an older state, backlog 16): done, not "cannot be updated this way".
+        // Already at that version (the page showed an older state): done, not "cannot be updated this way".
         $current = $this->isSlug($slug) && $slug !== $this->pluginName ? $this->alreadyInstalled($slug, $version) : null;
         if ($current === null && ! $this->batchCandidate($slug, $version)) {
             return (string) json_encode(['ok' => false, 'message' => Piwik::translate('FeinwerkMarketplaceConnector_BatchInvalid')]);
@@ -1257,8 +1257,8 @@ class Controller extends \Piwik\Plugin\ControllerAdmin
 
     /**
      * Only what the admin could also update with a click: an installed plugin whose update is offered at exactly this
-     * version, not a development checkout, not switching, licensed, not the connector itself (review 5.1.0: the check
-     * was in the browser only).
+     * version, not a development checkout, not switching, licensed, not the connector itself (checked here,
+     * not only in the browser).
      */
     private function batchCandidate(string $slug, string $version): bool
     {
@@ -1356,6 +1356,16 @@ class Controller extends \Piwik\Plugin\ControllerAdmin
         return PluginOperations::hasPendingDbUpdates();
     }
 
+    /** Whether a pending Feinwerk update changes raw data tables; in doubt yes. */
+    private static function heavyUpdatePending(): bool
+    {
+        try {
+            return FeinwerkMarketplaceConnector::heavyComponents(PluginOperations::componentUpdates()) !== [];
+        } catch (\Throwable $e) {
+            return true;
+        }
+    }
+
     /**
      * Persistent (must be dismissed) so it survives the CoreUpdater detour and
      * hands the user a way back to this screen wherever they land.
@@ -1365,8 +1375,9 @@ class Controller extends \Piwik\Plugin\ControllerAdmin
         $safe = htmlspecialchars($this->displayName($installed), ENT_QUOTES, 'UTF-8');
         $backUrl = 'index.php?module=FeinwerkMarketplaceConnector&action=index';
         $command = '<code>'.htmlspecialchars(ConsoleCommand::of('core:update'), ENT_QUOTES, 'UTF-8').'</code>';
-        // Large instance or no updates in the browser: the database update belongs on the console.
-        $console = ! \Piwik\SettingsPiwik::isAutoUpdateEnabled() || InstanceSizeProbe::measure()['large'];
+        // No updates in the browser, or a large instance with a change of raw data tables pending: the database update
+        // belongs on the console. A small update of a plugin's own tables runs in the browser, as the dialog said.
+        $console = ! \Piwik\SettingsPiwik::isAutoUpdateEnabled() || (InstanceSizeProbe::measure()['large'] && self::heavyUpdatePending());
 
         $notification = new Notification(
             Piwik::translate($console ? 'FeinwerkMarketplaceConnector_DbUpdateConsole' : 'FeinwerkMarketplaceConnector_DbUpdateBrowser', [$safe, $command])
@@ -1419,9 +1430,9 @@ class Controller extends \Piwik\Plugin\ControllerAdmin
     }
 
     /**
-     * The result of the last action, for the plugin window the screen reopens (Peter, 2026-11-26: "der Klick auf Buy a
-     * License lädt einfach nur das Overlay neu"): since 5.9.0 the window waits until Matomo placed the page's notices, so
-     * they stayed behind it and a refused purchase looked like nothing happened. Taken out of Matomo's queue, so it shows
+     * The result of the last action, for the plugin window the screen reopens. Since 5.9.0 the window waits until Matomo
+     * placed the page's notices, so they stayed behind it and a refused purchase looked like nothing happened.
+     * Taken out of Matomo's queue, so it shows
      * once, inside the window: {context, message (plain text), connect (offer the Connect button)}. Null without one.
      *
      * @return array{context: string, message: string, connect: bool}|null

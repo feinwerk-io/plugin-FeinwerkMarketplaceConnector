@@ -3,7 +3,7 @@
 namespace Piwik\Plugins\FeinwerkMarketplaceConnector\Core;
 
 /**
- * Rehearsal rc1, RC-F4: the swap notice names the plugins of the last swap run that had no build for the new Matomo yet
+ * The swap notice names the plugins of the last swap run that had no build for the new Matomo yet
  * ("waiting"). A Refresh in between can already offer their builds while the next run is still to come (hourly, or
  * "Switch now"). A plugin list fetched after the Matomo update was seen (so with the new major's version headers) that
  * offers a newer version than the installed one means its build is out: the notice no longer calls it unavailable.

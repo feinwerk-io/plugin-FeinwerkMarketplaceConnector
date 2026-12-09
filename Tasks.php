@@ -29,7 +29,7 @@ class Tasks extends \Piwik\Plugin\Tasks
     public const ENDED_TRIAL_WINDOW = 30 * 86400;
 
     /**
-     * Peter, 2026-11-23 ("ja, bau das stündliche Nachladen"): while a trial has ended (within ENDED_TRIAL_WINDOW), fetch the
+     * Hourly reload: while a trial has ended (within ENDED_TRIAL_WINDOW), fetch the
      * list every hour, so a purchase on the store website reaches the plugins without a licence check of their own
      * (they read Licensing) within an hour instead of the next day. Only when connected, not when the list is less than
      * an hour old; Licensing::sync then clears the trial and posts the licensesChanged event. Never throws.
@@ -119,7 +119,7 @@ class Tasks extends \Piwik\Plugin\Tasks
             if (($users = $this->countUsers()) !== null) {
                 $env['user_count'] = $users;
             }
-            // Store contract 2026-11-17: `installed` names every plugin of the list just fetched that is here (switched
+            // Store contract: `installed` names every plugin of the list just fetched that is here (switched
             // off, development checkouts and the connector included), so the store may forget the others. Not from a
             // cached list: it may be older than the store's answer.
             if ($refreshed->error === null) {
@@ -176,7 +176,7 @@ class Tasks extends \Piwik\Plugin\Tasks
             if ($slug === '' || ! in_array($slug, $autoApply, true)) {
                 continue;
             }
-            // A beta is installed only by a click (Peter, 2026-11-16: Matomo 6 betas, never by the daily auto-update).
+            // A beta is installed only by a click (Matomo 6 betas), never by the daily auto-update.
             // Without a licence (an ended trial, a lapsed licence) the store refuses the download: no daily refusal.
             if (($update['channel'] ?? null) === 'beta' || ! empty($update['needs_license'])) {
                 continue;
@@ -198,7 +198,7 @@ class Tasks extends \Piwik\Plugin\Tasks
                 // An update keeps the plugin switched on or off as it was, like a click (an off plugin used to be switched on).
                 (new PluginInstallerBridge())->install($artifact, \Piwik\Plugin\Manager::getInstance()->isPluginActivated($slug));
                 HeldDbUpdates::release($slug);
-                ActivateLater::afterInstall($slug);   // the swap gave up on it although it was active (RC-F1)
+                ActivateLater::afterInstall($slug);   // the swap gave up on it although it was active
                 $applied[] = $slug;
             } catch (\Throwable $e) {
                 // Skip this one; it stays listed as an available update in the menu badge and notice.

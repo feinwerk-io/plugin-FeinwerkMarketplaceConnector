@@ -8,9 +8,9 @@ use Piwik\Piwik;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\Promotion;
 
 /**
- * The recommendation banner (backlog 1): the plugin of the day (Core/Promotion) for a super user, unless the setting
- * "Show recommendations" is off. On the Administration home also for admins of a site (Peter, 2026-11-16: "wäre es
- * nicht sinnvoll, wenn das auch Admins sehen?"; PluginLead 2026-11-17): they get the public store page and the note
+ * The recommendation banner: the plugin of the day (Core/Promotion) for a super user, unless the setting
+ * "Show recommendations" is off. On the Administration home also for admins of a site:
+ * they get the public store page and the note
  * that the super user installs it. Cache only, never throws, nothing is sent anywhere.
  */
 final class Recommendation
@@ -53,7 +53,7 @@ final class Recommendation
                 ]);
             }
 
-            // Switched off right in the banner (backlog 12, Peter 2026-10-28), on both places it shows.
+            // Switched off right in the banner, on both places it shows.
             return $promo + [
                 'offUrl' => 'index.php?module=FeinwerkMarketplaceConnector&action=switchOffRecommendations',
                 'offNonce' => Nonce::getNonce(self::NONCE, 3600),
@@ -79,7 +79,7 @@ final class Recommendation
 
     public static function enabled(): bool
     {
-        // promotions = 0 in [FeinwerkMarketplaceConnector] hides the recommendations too (Peter, 2026-11-10: whoever
+        // promotions = 0 in [FeinwerkMarketplaceConnector] hides the recommendations too (whoever
         // writes it expects no Feinwerk notes at all). The setting "Show notes on other Feinwerk offers" does not: the
         // two checkboxes stay separate.
         if (Promotions::offInConfig()) {

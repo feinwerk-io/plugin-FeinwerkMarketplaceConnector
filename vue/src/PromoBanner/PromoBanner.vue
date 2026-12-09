@@ -1,7 +1,7 @@
 <template>
-  <!-- Recommendation banner (backlog 1): a Feinwerk plugin this Matomo does not have yet
+  <!-- Recommendation banner: a Feinwerk plugin this Matomo does not have yet
        (Core/Promotion). Labelled as a recommendation, closable for 30 days per plugin, switched
-       off with one click here (backlog 12) or under General settings. Nothing is sent: the data
+       off with one click here or under General settings. Nothing is sent: the data
        comes from the cached store list. -->
   <p v-if="switchedOff" class="fwmc-promo-offnote" aria-live="polite">
     {{ tr('PromoOffDone') }}
@@ -55,8 +55,7 @@
         <a v-else-if="!promo.forAdmin" class="fwmc-promo-off" :href="settingsUrl">
           {{ tr('PromoSettings') }}
         </a>
-        <!-- Peter, 2026-11-13: "in die banner, wo möglich bitte generell noch das feinwerk-logo
-             unterbringen" (promo kit logo, docs/promotions.md). -->
+        <!-- The Feinwerk logo of the promo kit: banners carry it wherever possible. -->
         <FeinwerkLogo class="fwmc-promo-logo" />
       </div>
     </div>
@@ -84,7 +83,7 @@ interface Promo {
   artworkUrl: string|null;
   tier: string;
   priceFrom: { amount_eur: string, interval: string, vat_rate?: number }|null;
-  // "Switch recommendations off" right here (Recommendation::current, backlog 12).
+  // "Switch recommendations off" right here (Recommendation::current).
   offUrl?: string;
   offNonce?: string;
   // An admin who is no super user (admin home): the public store page instead of the plugin window.

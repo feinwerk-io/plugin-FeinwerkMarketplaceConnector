@@ -27,7 +27,7 @@ class Install extends ConsoleCommand
     {
         $out = $this->getOutput();
         $input = $this->getInput();
-        // Matomo for WordPress first: there nothing is installed from here, connected or not (guard check 2026-11-17).
+        // Matomo for WordPress first: there nothing is installed from here, connected or not.
         if (MatomoForWordPress::detected()) {
             $out->writeln('<error>'.ConsoleSupport::wordpress().'</error>');
 

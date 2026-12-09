@@ -9,8 +9,8 @@ use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\Dto\PluginStatusRow;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\Starter;
 
 /**
- * The first-step card on Discover right after Connect (Peter, 2026-11-16, relayed by PluginLead: "1. ok"; a connector
- * placement Peter named). Connecting with the button starts it (option fwmc.starter); it shows the plugin the store's
+ * The first-step card on Discover right after Connect.
+ * Connecting with the button starts it (option fwmc.starter); it shows the plugin the store's
  * `starter` names, in place of the recommendation banner, for super users only, while recommendations and promotions
  * are on, for at most DAYS days, and ends for good when closed or once that plugin is installed. Nothing is sent: the
  * data comes from the cached list. Never throws.

@@ -4,10 +4,10 @@ namespace Piwik\Plugins\FeinwerkMarketplaceConnector\WordPress;
 
 /**
  * WordPress side of the WordPress mode, registered from the connector's main file only when WordPress loads it
- * (docs/dev/wordpress-mode-plan.md). The updates the connector found (option OPTION, written in Matomo by the daily task
+ * The updates the connector found (option OPTION, written in Matomo by the daily task
  * and Refresh) go into WordPress's update list; a package marker gets a fresh signed URL from the store only at download
  * time (Matomo is bootstrapped through Matomo for WordPress's own API then); updates with database changes stay out of
- * WordPress's automatic updates (HARD RULE 8). Loaded before Matomo: no Matomo class outside the download callback.
+ * WordPress's automatic updates. Loaded before Matomo: no Matomo class outside the download callback.
  */
 final class Hooks
 {
@@ -37,7 +37,7 @@ final class Hooks
         return self::merge($transient, self::saved());
     }
 
-    /** @return array<string, array<string, mixed>> the entries the connector saved; none on a multisite (Peter, 2026-11-17) */
+    /** @return array<string, array<string, mixed>> the entries the connector saved; none on a multisite */
     private static function saved(): array
     {
         if (! function_exists('get_site_option') || (function_exists('is_multisite') && is_multisite())) {
@@ -62,7 +62,7 @@ final class Hooks
             if (class_exists('\WpMatomo\Bootstrap')) {
                 \WpMatomo\Bootstrap::do_bootstrap();
             }
-            // Not connected, no licence, not offered for WordPress: each with its own sentence (review 2026-11-17).
+            // Not connected, no licence, not offered for WordPress: each with its own sentence.
             return (object) \Piwik\Plugins\FeinwerkMarketplaceConnector\WordPressMode::pluginDetails($slug);
         } catch (\Throwable $e) {
             return self::error('fwmc_details', $e->getMessage() !== '' ? $e->getMessage() : 'The Feinwerk store did not answer. Please try again later.', $result);
@@ -91,7 +91,7 @@ final class Hooks
                 }
                 continue;
             }
-            // Up to date: no_update gives WordPress's auto-update toggle and "View details" (E2E 2026-11-17).
+            // Up to date: no_update gives WordPress's auto-update toggle and "View details".
             if (! isset($transient->response[$file])) {
                 if (! isset($transient->no_update) || ! is_array($transient->no_update)) {
                     $transient->no_update = [];
@@ -109,7 +109,7 @@ final class Hooks
         if (! is_string($package) || ! str_starts_with($package, self::PREFIX)) {
             return $reply;
         }
-        // HARD RULE 8, second line: whatever another filter decided, an unattended run never installs a database change.
+        // Second line of defence: whatever another filter decided, an unattended run never installs a database change.
         if (self::heldForAutomaticRun($package, self::saved(), self::isAutomatic($upgrader))) {
             return self::error('fwmc_db_held', 'This update changes the database. Install it with a click on Update now or on the Feinwerk Plugins screen.', $reply);
         }
@@ -162,8 +162,8 @@ final class Hooks
     }
 
     /**
-     * No automatic update in WordPress for an update that changes the database (HARD RULE 8). The Plugins screen asks
-     * with null to see whether the toggle is forced: it never is, so the admin can always switch it (E2E 2026-11-17).
+     * No automatic update in WordPress for an update that changes the database. The Plugins screen asks
+     * with null to see whether the toggle is forced: it never is, so the admin can always switch it.
      */
     public static function onAutoUpdate(mixed $update, mixed $item): mixed
     {

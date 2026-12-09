@@ -67,7 +67,7 @@ final class UpgradeSwapper
         $refreshed = (new MarketplaceCache($client, new OptionCacheStore()))->refresh();
         $available = $refreshed->plugins;
         $installed = InstalledMarketplacePlugins::versions($available);
-        // The report names the connector too (store contract 2026-11-17: the list is complete); the swap never switches it.
+        // The report names the connector too (store contract: the list is complete); the swap never switches it.
         $reported = $installed;
         unset($installed[UpgradeWatcher::SELF]);
         $manager = Manager::getInstance();
@@ -82,7 +82,7 @@ final class UpgradeSwapper
         }
         $list = array_map(fn ($slug, $version) => ['slug' => $slug, 'version' => $version], array_keys($reported), $reported);
         foreach ($client->checkUpdates($env, $list) as $update) {
-            // Never a beta (Peter, 2026-11-16: "2. nein"): the plugin waits, and the screen offers the beta to a click.
+            // Never a beta: the plugin waits, and the screen offers the beta to a click.
             if (isset($update['slug'], $update['latest']) && ($update['channel'] ?? null) !== 'beta') {
                 $offered[(string) $update['slug']] = (string) $update['latest'];
             }
@@ -106,9 +106,9 @@ final class UpgradeSwapper
             'needs_license' => array_values(array_intersect($plan['needsAdmin'], $unlicensed)),
             'errors' => [], 'at' => date('c'), 'shown' => false];
         // Plugins the planner already gave up on need the admin and are not retried. Those that were active before the
-        // Matomo update and still lack their build are switched on again by the update that brings it (ActivateLater,
-        // RC-F1). A plugin whose build is in place (switching it on failed) is not remembered: no later automatic update
-        // may switch it on unasked (review 5.2.1).
+        // Matomo update and still lack their build are switched on again by the update that brings it (ActivateLater).
+        // A plugin whose build is in place (switching it on failed) is not remembered: no later automatic update
+        // may switch it on unasked.
         $givenUp = array_values(array_intersect($reactivate, $plan['needsAdmin'], $outgrown));
         $reactivate = array_values(array_diff($reactivate, $plan['needsAdmin']));
 
@@ -134,7 +134,7 @@ final class UpgradeSwapper
                 $failures[$slug] = (int) ($failures[$slug] ?? 0) + 1;
                 MarketplaceLog::failure('switching '.$slug.' after the Matomo update', $e);
                 // The last attempt: from now on the admin updates it (UpgradeWatcher::switching), so remember it at once,
-                // not one run later (review 5.2.1: a click in between left it off).
+                // not one run later (a click in between used to leave it off).
                 if ($failures[$slug] >= self::MAX_FAILURES && in_array($slug, $reactivate, true)) {
                     $givenUp[] = $slug;
                     $reactivate = array_values(array_diff($reactivate, [$slug]));

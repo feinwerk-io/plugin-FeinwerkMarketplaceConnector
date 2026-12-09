@@ -1,4 +1,4 @@
-{# Replaces Matomo's browser run of the database update on a large instance (B1, Controller::consoleUpdate). Same frame
+{# Replaces Matomo's browser run of the database update on a large instance (Controller::consoleUpdate). Same frame
    as Matomo's update page (@CoreUpdater/layout.twig), which has no dark theme: this page brings its own, with the
    values of core/Plugin/ThemeStyles.php. Without login only the command and the hint (superUser false). #}
 <!DOCTYPE html>
@@ -80,7 +80,7 @@
             <p class="fwmc-cu-refused">{{ browserRunNote }}</p>
         {% endif %}
         {% if browserRunNonce %}
-            {# Peter, 2026-10-23: without SSH access the admin was locked out. Matomo's own run, once, after the tick. #}
+            {# Without SSH access the admin would be locked out. Matomo's own run, once, after the tick. #}
             <form class="fwmc-cu-anyway" method="post" action="{{ browserRunUrl }}">
                 <input type="hidden" name="fwmc_browser_nonce" value="{{ browserRunNonce }}">
                 <p class="fwmc-cu-note">{{ 'FeinwerkMarketplaceConnector_ConsoleUpdateAnywayHint'|translate }}</p>

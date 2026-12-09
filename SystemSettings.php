@@ -38,7 +38,7 @@ class SystemSettings extends BaseSystemSettings
     public $showRecommendations;
 
     /**
-     * @var \Piwik\Settings\Setting the other Feinwerk plugins' notes on Feinwerk offers (docs/promotions.md); read by
+     * @var \Piwik\Settings\Setting the other Feinwerk plugins' notes on Feinwerk offers; read by
      *      them through Promotions::areEnabled(), never directly
      */
     public $showPromotions;

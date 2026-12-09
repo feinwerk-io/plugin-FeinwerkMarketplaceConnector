@@ -10,7 +10,7 @@
         </span>
         <form method="post" :action="refreshUrl" @submit="onFormSubmit($event, 'refresh')">
           <input type="hidden" name="nonce" :value="formNonce" />
-          <!-- A quiet secondary button (UI review 2026-11-23, F6): the screen keeps its one filled
+          <!-- A quiet secondary button: the screen keeps its one filled
                button for the task at hand; Matomo's own update check sits right above it. -->
           <button type="submit" class="btn btn-outline" :disabled="busyForm === 'refresh'">
             {{ busyForm === 'refresh'
@@ -341,7 +341,7 @@ export default defineComponent({
     buyUrl: { type: String, default: '' },
     // "Try it free" (Controller::startTrial): shown only where the store offers a trial.
     trialUrl: { type: String, default: '' },
-    // What the page shows and where to ask for the current state (ScreenState, backlog 13).
+    // What the page shows and where to ask for the current state (ScreenState).
     screenState: { type: String, default: '' },
     stateUrl: { type: String, default: '' },
   },
@@ -379,7 +379,7 @@ export default defineComponent({
     if (this.openSlug) {
       // Matomo moves the page's notices into a modal that is open while it places them
       // (Notifications.store parseNotificationDivs, on DOM ready): the window opens after that,
-      // so the HTTPS or update notices stay on the page (UI review 2026-11-23, W2).
+      // so the HTTPS or update notices stay on the page.
       const slug = this.openSlug;
       let waited = 0;
       const openWhenPlaced = () => {
@@ -397,7 +397,7 @@ export default defineComponent({
     window.addEventListener('popstate', this.onPopState);
     if (this.screenState && this.stateUrl) {
       // Only when the admin comes back, never on a timer: a timer would keep a forgotten page's
-      // session alive past Matomo's idle logout (review 5.1.3).
+      // session alive past Matomo's idle logout.
       window.addEventListener('focus', this.checkState);
       document.addEventListener('visibilitychange', this.checkState);
     }
@@ -500,15 +500,14 @@ export default defineComponent({
       this.busyForm = form;
     },
     // Back to this page through the browser's back cache: the nonce of a sent form is spent and the
-    // rows may be outdated, so load the screen again instead of enabling the buttons
-    // (review 1.2.1).
+    // rows may be outdated, so load the screen again instead of enabling the buttons.
     onPageShow(event: PageTransitionEvent) {
       if (event.persisted) {
         window.location.reload();
       }
     },
     // Back on the page (window focus, tab shown again): has what it shows changed,
-    // e.g. a database update that ran on the console (backlog 13)? Then load it again, unless
+    // e.g. a database update that ran on the console? Then load it again, unless
     // something is open here; that gets a note instead.
     async checkState() {
       if (document.visibilityState === 'hidden' || this.stateChecking || this.stateChanged

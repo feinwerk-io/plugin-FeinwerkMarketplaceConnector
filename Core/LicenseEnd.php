@@ -3,15 +3,16 @@
 namespace Piwik\Plugins\FeinwerkMarketplaceConnector\Core;
 
 /**
- * Lapsed licences (Peter, 2026-11-17: "Alle Plugins, deren Lizenz mehr als 7 Tage abgelaufen sind, sollen allen
- * Superadmins und Admins Warnhinweise anzeigen"). The store sends per plugin row `license_ended_at` (ISO 8601, the end
- * of this instance's most recent licence; null when one covers it now or there never was one) and
+ * Lapsed licences: a plugin whose licence ended more than 7 days ago gets a warning for super users and admins
+ * (LicenseEndNotice). The store sends per plugin row `license_ended_at` (ISO 8601, the end
+ * of this instance's most recent bought licence, else of its most recent trial; null when a licence or a
+ * trial covers it now or there never was one) and
  * `license_ended_was_trial` (bool, null with it); both always together, so a missing key means an older store, where
  * nothing is shown. Ended trials stay with the plugins' own trial notes. Pure.
  */
 final class LicenseEnd
 {
-    /** Quiet for 7 days after the end (Peter: "mehr als 7 Tage"). */
+    /** Quiet for 7 days after the end: the warning starts after more than 7 days. */
     public const GRACE = 7 * 86400;
 
     /** @param array<mixed> $row */

@@ -5,7 +5,7 @@ namespace Piwik\Plugins\FeinwerkMarketplaceConnector\Core;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\Dto\PluginStatusRow;
 
 /**
- * The first-step card right after Connect (Peter, 2026-11-16, relayed by PluginLead: "1. ok"). The store's plugin list
+ * The first-step card right after Connect. The store's plugin list
  * carries a top-level `starter` next to `data`: null, or {plugin, line, line_de} naming one plugin to suggest first and
  * one plain line of text. The store sets it only for a plugin this instance lacks; the connector checks again here, so
  * the card never offers what one click cannot install.
@@ -16,7 +16,7 @@ final class Starter
 
     /**
      * @return array{plugin: string, line: string, line_de: ?string, landing: ?array{module: string, action: string}}|null
-     *     the store's field, or null when it says nothing usable; `landing` (store 2026-11-17) only for a page of that plugin
+     *     the store's field, or null when it says nothing usable; `landing` only for a page of that plugin
      */
     public static function parse(mixed $raw): ?array
     {

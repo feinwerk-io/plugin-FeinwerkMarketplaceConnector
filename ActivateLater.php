@@ -13,8 +13,8 @@ use Piwik\Version;
  * to the admin ("renew the license, then update on the Feinwerk Plugins screen"). The swap's own list of what to switch on
  * again ends with the swap, so this one remembers them until an update or install (one click, several at once, or the
  * automatic update) has put their build for this Matomo in place, and then switches them on again the way the swap does
- * for the others: dependencies checked first, the reports of the days they were off queued for rebuilding (rehearsal rc1,
- * finding RC-F1, 2026-11-11). Option fwmc.swap.activate_later: {slug: {to_major, since}}. Never throws.
+ * for the others: dependencies checked first, the reports of the days they were off queued for rebuilding.
+ * Option fwmc.swap.activate_later: {slug: {to_major, since}}. Never throws.
  */
 final class ActivateLater
 {

@@ -7,7 +7,7 @@ use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\MarketplaceApiClient;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Http\HttpTransportMatomo;
 
 /**
- * Browsing without an account (5.3.0, Peter 2026-11-11, before the Matomo Marketplace listing): the store's public plugin
+ * Browsing without an account (5.3.0): the store's public plugin
  * list, loaded only when an admin clicks "Show Feinwerk plugins" on the screen of a Matomo that is not connected. The
  * request carries no instance token and no instance headers, only the language. The list is kept in option
  * fwmc.cache.public and shown until the next click; its presence is the admin's consent (the image proxy then serves

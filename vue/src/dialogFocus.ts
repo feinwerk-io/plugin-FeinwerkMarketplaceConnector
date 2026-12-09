@@ -1,4 +1,4 @@
-// Keyboard handling of the connector's own dialogs (database change; UI review 2026-11-23, F9):
+// Keyboard handling of the connector's own dialogs (database change):
 // focus moves into the dialog, Tab stays inside it, Escape closes it, and focus returns to the
 // opener. The dialogs are teleported to <body>, outside the plugin window's Materialize modal,
 // which pulls focus back into itself on every focus event (5.0 to 6). A capture listener on

@@ -3,7 +3,7 @@
 namespace Piwik\Plugins\FeinwerkMarketplaceConnector\WordPress;
 
 /**
- * What the WordPress mode needs from WordPress (docs/dev/wordpress-mode-plan.md). The real one (WpPlatform) calls
+ * What the WordPress mode needs from WordPress. The real one (WpPlatform) calls
  * WordPress's own functions; tests use a stand-in, so the decisions around it run without WordPress.
  */
 interface Platform
@@ -32,10 +32,10 @@ interface Platform
     /** Switches a WordPress plugin on ("<Plugin>/<Plugin>.php"); null when done, else why not. */
     public function activate(string $file): ?string;
 
-    /** Whether wp-content/plugins/<slug> is a symlink or holds .git (HARD RULE 7: never overwritten). */
+    /** Whether wp-content/plugins/<slug> is a symlink or holds .git (a development checkout: never overwritten). */
     public function isDevCheckout(string $slug): bool;
 
-    /** A WordPress multisite: the WordPress mode stays off there (Peter, 2026-11-17). */
+    /** A WordPress multisite: the WordPress mode stays off there. */
     public function isMultisite(): bool;
 
     /** The wp-admin URL that runs Matomo for WordPress's installer and then opens $target (WordPress\\Hooks::onReturn). */

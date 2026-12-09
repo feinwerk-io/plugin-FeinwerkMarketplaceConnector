@@ -43,7 +43,7 @@ final class HeldDbUpdates
 
     /**
      * Forgets holds the admin has dealt with: the plugin is gone, or installed at the held version or a newer one (by
-     * a click, a ZIP or git). The screen already hides them; this keeps the stored list current (backlog 13).
+     * a click, a ZIP or git). The screen already hides them; this keeps the stored list current.
      *
      * @param  array<string,string>  $installed  slug => installed version (InstalledMarketplacePlugins::versions)
      */

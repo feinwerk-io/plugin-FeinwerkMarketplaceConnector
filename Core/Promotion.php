@@ -3,7 +3,7 @@
 namespace Piwik\Plugins\FeinwerkMarketplaceConnector\Core;
 
 /**
- * The plugin the recommendation banner shows (backlog 1, Peter 2026-10-27: build it, with a switch to turn it off): one
+ * The plugin the recommendation banner shows (it has a switch to turn it off): one
  * Feinwerk plugin this Matomo does not have yet, from the cached store list (no request of its own), paid ones first,
  * a different one each day. The banner is labelled as a recommendation and sends nothing.
  */

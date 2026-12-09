@@ -63,7 +63,7 @@
                 :slug="row.slug"
               />
               <!-- The free trial first and filled when there is one, buying as the quiet second
-                   button, as in the plugin window (Peter, 2026-11-26). -->
+                   button, as in the plugin window. -->
               <div
                 v-else-if="licensingAvailable && (row.needsLicense || trialRunning(row.license))"
                 class="fwmc-actions"

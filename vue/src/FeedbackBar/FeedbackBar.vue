@@ -1,11 +1,11 @@
 <!--
-  Feinwerk feedback kit (docs/feedback-kit.md of FeinwerkEmailReportsPro): a question with
+  Feinwerk feedback kit: a question with
   thumbs up and down under the screen, sent through the connector's sendFeedback action (the
   Matomo server talks to Feinwerk, never the browser), and a support link in a new tab. Never
   inside the plugin window: Matomo's dialog turns [role] elements there into empty buttons.
 -->
 <template>
-  <!-- Footer variant A (Peter, 2026-11-13; PageFilterReport docs/footer.md): one row after a
+  <!-- Footer variant A: one row after a
        hairline that never wraps: the question (cut with an ellipsis, whole in its title),
        borderless thumbs, a quiet grey "Support" with a help icon at the end. After a vote the
        thanks takes the place of question and thumbs. -->
