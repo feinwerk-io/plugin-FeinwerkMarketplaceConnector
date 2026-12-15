@@ -12,21 +12,6 @@ final class UpdateMapper
     }
 
     /**
-     * @param  list<array<mixed>>  $available   Plugins from MarketplaceApiClient::listPlugins()
-     * @param  array<string,string>  $installed  slug => installed version (locally installed marketplace plugins)
-     * @return list<PluginStatusRow>
-     */
-    /**
-     * How many rows have an update available — used for the admin menu badge.
-     *
-     * @param  list<PluginStatusRow>  $rows
-     */
-    public static function countUpdatesAvailable(array $rows): int
-    {
-        return count(self::updatesAvailable($rows));
-    }
-
-    /**
      * Rows with an update available, minus the given slugs (e.g. auto-applied plugins).
      *
      * @param  list<PluginStatusRow>  $rows
@@ -40,6 +25,8 @@ final class UpdateMapper
             static fn (PluginStatusRow $row) => $row->status === PluginStatusRow::STATUS_UPDATE_AVAILABLE
                 && ! $row->devCheckout
                 && ! $row->switching
+                // without a licence the store refuses the download
+                && ! ($row->needsLicense && $row->license === null)
                 && ! in_array($row->slug, $excludeSlugs, true)
         ));
     }
@@ -61,10 +48,13 @@ final class UpdateMapper
     }
 
     /**
+     * @param  list<array<mixed>>  $available   Plugins from MarketplaceApiClient::listPlugins()
+     * @param  array<string,string>  $installed  slug => installed version (locally installed marketplace plugins)
      * @param  list<string>  $devCheckouts  installed slugs that are git checkouts/symlinks on this instance
      * @param  list<string>  $switching  installed slugs a pending upgrade swap is switching to their build for this Matomo
      * @param  array<string, list<string>>  $installedColumns  log table columns of the installed plugins (DbChangePlan)
      * @param  list<string>  $inactive  installed slugs Matomo has not switched on (InstalledMarketplacePlugins::inactive)
+     * @return list<PluginStatusRow>
      */
     public function map(array $available, array $installed, array $devCheckouts = [], array $switching = [], array $installedColumns = [], array $inactive = []): array
     {

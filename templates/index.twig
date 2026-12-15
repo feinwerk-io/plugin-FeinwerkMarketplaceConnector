@@ -25,7 +25,6 @@
     discover-url="{{ linkTo({'action':'index','fwmc_tab':null,'fwmc_open':null}) }}"
     manage-url="{{ linkTo({'action':'manage','fwmc_tab':null,'fwmc_open':null}) }}"
     licenses-url="{{ linkTo({'action':'licenses','fwmc_tab':null,'fwmc_open':null}) }}"
-    error="{{ error|default('') }}"
     connected="{{ connected ? 'true' : 'false' }}"
     instance="{{ instance|default(null)|json_encode }}"
     licensing-available="{{ licensingAvailable ? 'true' : 'false' }}"

@@ -6,8 +6,8 @@ use Piwik\Option;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\TrialClock;
 
 /**
- * Shared interface for paid Feinwerk plugins (since 5.6.0; pinned in
- * tests/contract/consumers.php): whether a trial of a plugin has ended (then its features go off, its data is
+ * Shared interface for paid Feinwerk plugins (since 5.6.0; pinned by the connector's contract tests): whether a
+ * trial of a plugin has ended (then its features go off, its data is
  * kept). Read from the cached store list only, never a request: a licence flagged `trial` with its `valid_until`.
  * The store lists only active licences, so the connector remembers each trial end it saw (option fwmc.trials) and
  * forgets it as soon as the list shows a licence that is no trial. Doubt (nothing cached, unreadable data) means no

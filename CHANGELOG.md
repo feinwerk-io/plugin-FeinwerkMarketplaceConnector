@@ -1,5 +1,33 @@
 # Changelog
 
+## 5.13.0
+
+- Easier to read main buttons: the button for the main action on the connector's screens now uses a darker shade of
+  Matomo's brand colour with white text in light mode, and the brand colour with dark text in dark mode.
+- On the console update page "Run in the browser anyway" is now a red outlined button, so "Check again" stands out
+  as the way to go; its red text is easy to read in light and dark mode.
+- French texts: the space before ":", ";", "!" and "?" no longer lets a line start with the mark on narrow screens.
+- Downloads of plugins get up to a minute, as in Matomo's own Marketplace. Before, an install or update could fail on a
+  slow or distant server because the whole file had to arrive within five seconds.
+- An update the store refuses without a licence (an ended trial or licence) is no longer offered on the Tasks tab, in
+  the menu count or in the update notice; the licence task stands for it.
+- Automatic updates also wait for a click when an update changes the definition of a column in Matomo's raw data
+  tables, not only when it adds one, and also when the type of such a column cannot be read from the plugin's
+  files. A held update is no longer downloaded again every day.
+- Before Matomo installs a download, the connector checks that it is exactly the plugin and version asked for.
+- A beta of a plugin on the automatic update list now shows in the update notice (betas are installed only by a click).
+  In Matomo for WordPress, WordPress's automatic updates never install a beta.
+- After a Matomo major update, an empty plugin list no longer ends the switch of the plugins early; it is tried again.
+- Less load on every Matomo page: the connector's texts are now loaded only on its own screen and on the
+  administration home (about 30 KB less on every report, dashboard and widget page), and dashboard reports no longer
+  cause a database query of the connector.
+- A connection to the Feinwerk store that is in progress is no longer cancelled by an unrelated visit of the return
+  page, and the return page after a purchase contacts the store only once this Matomo is connected.
+- Screen: button labels may take two lines on narrow screens instead of running over the tabs; the Manage tab keeps
+  its buttons in view in every language; the time of the list shows in your own time zone; "Switch now" can only be
+  sent once.
+- Matomo for WordPress: switching a plugin on checks your WordPress rights first.
+
 ## 5.12.0
 
 - A lighter note for small database updates: when an update changes only the plugin's own tables, the connector says

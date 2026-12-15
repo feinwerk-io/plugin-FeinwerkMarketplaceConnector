@@ -74,22 +74,8 @@ import { defineComponent, PropType } from 'vue';
 import { translate } from 'CoreHome';
 import FeinwerkLogo from '../FeinwerkLogo/FeinwerkLogo.vue';
 import proxied from '../proxied';
+import { Promo } from '../types';
 import { priceFromText } from '../vat';
-
-interface Promo {
-  slug: string;
-  name: string;
-  description: string;
-  artworkUrl: string|null;
-  tier: string;
-  priceFrom: { amount_eur: string, interval: string, vat_rate?: number }|null;
-  // "Switch recommendations off" right here (Recommendation::current).
-  offUrl?: string;
-  offNonce?: string;
-  // An admin who is no super user (admin home): the public store page instead of the plugin window.
-  forAdmin?: boolean;
-  storeUrl?: string;
-}
 
 const HIDE_DAYS = 30;
 

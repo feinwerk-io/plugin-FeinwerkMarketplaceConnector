@@ -10,7 +10,7 @@
     <input type="hidden" name="slug" :value="slug" />
     <button
       type="submit"
-      :class="quiet ? 'btn btn-outline' : 'btn'"
+      :class="quiet ? 'btn btn-outline' : 'btn fwmc-primary'"
       :title="hint"
       :disabled="busy"
       :aria-busy="busy"

@@ -4,7 +4,7 @@
       <div>
         <h2>{{ translate('FeinwerkMarketplaceConnector_MenuTitle') }}</h2>
       </div>
-      <div class="fwmc-head-actions" v-if="!error && isConnected">
+      <div class="fwmc-head-actions" v-if="isConnected">
         <span class="fwmc-meta" v-if="lastUpdated">
           {{ translate('FeinwerkMarketplaceConnector_Updated', formatMoment(lastUpdated)) }}
         </span>
@@ -41,7 +41,7 @@
       <p>{{ translate('FeinwerkMarketplaceConnector_ConnectIntro') }}</p>
       <form method="post" :action="connectUrl">
         <input type="hidden" name="nonce" :value="formNonce" />
-        <button type="submit" class="btn">
+        <button type="submit" class="btn fwmc-primary">
           {{ translate('FeinwerkMarketplaceConnector_ConnectButton') }}
         </button>
       </form>
@@ -75,7 +75,7 @@
       <div class="fwmc-meta fwmc-browse-intro">
         {{ translate(isWordPress
           ? 'FeinwerkMarketplaceConnector_BrowseIntroWordPress'
-          : 'FeinwerkMarketplaceConnector_BrowseIntro', browseInfo.fetchedAt || '') }}
+          : 'FeinwerkMarketplaceConnector_BrowseIntro', formatMoment(browseInfo.fetchedAt)) }}
         <form
           method="post"
           :action="browseInfo.url"
@@ -92,7 +92,6 @@
       <BrowseGrid :rows="browseRows" @open="openStorePage" />
     </div>
     </template>
-    <div class="alert alert-warning" v-else-if="error">{{ error }}</div>
     <template v-else>
       <div class="fwmc-note" v-if="stateChanged" aria-live="polite">
         {{ translate('FeinwerkMarketplaceConnector_StateChanged') }}
@@ -118,7 +117,7 @@
           <input type="hidden" name="nonce" :value="formNonce" />
           <input type="hidden" name="slug" :value="selfUpdate.slug" />
           <input type="hidden" name="version" :value="selfUpdate.latestVersion" />
-          <button type="submit" class="btn" :disabled="busyForm === 'self'">
+          <button type="submit" class="btn fwmc-primary" :disabled="busyForm === 'self'">
             {{ busyForm === 'self'
               ? translate('FeinwerkMarketplaceConnector_Working')
               : translate('FeinwerkMarketplaceConnector_UpdateTo', selfUpdate.latestVersion) }}
@@ -150,7 +149,7 @@
           class="fwmc-note-action"
         >
           <input type="hidden" name="nonce" :value="formNonce" />
-          <button type="submit" class="btn">
+          <button type="submit" class="btn fwmc-primary">
             {{ translate('FeinwerkMarketplaceConnector_ConnectAgain') }}
           </button>
         </form>
@@ -159,7 +158,7 @@
       <!-- One tab per entry of the admin section "Feinwerk Plugins" (5.1.0): plain links. -->
       <ul class="fwmc-tabs">
         <li v-for="t in tabs" :key="t.id" :class="{ active: tab === t.id }">
-          <a :href="t.url" :aria-current="tab === t.id ? 'page' : null">
+          <a :href="t.url" :aria-current="tab === t.id ? 'page' : undefined">
             {{ translate(t.label) }}<template v-if="t.id === 'aufgaben' && actionItems.length">
               ({{ actionItems.length }})</template>
           </a>
@@ -232,7 +231,7 @@
     </template>
 
     <DetailModal
-      :slug="detailSlug"
+      :slug="detailSlug || undefined"
       :row="detailRow"
       :nonce="formNonce"
       :install-url="installUrl"
@@ -251,7 +250,7 @@
 </template>
 
 <script lang="ts">
-import { defineComponent } from 'vue';
+import { defineComponent, PropType } from 'vue';
 import { translate } from 'CoreHome';
 import {
   addActionContext, claimSubmit, submitted, TAB_MANAGE,
@@ -265,6 +264,9 @@ import StarterCard from '../StarterCard/StarterCard.vue';
 import DetailModal from '../DetailModal/DetailModal.vue';
 import FeedbackBar from '../FeedbackBar/FeedbackBar.vue';
 import { formatMoment } from '../labels';
+import {
+  ActionItem, FeedbackSettings, PluginRow, Promo, Starter,
+} from '../types';
 
 export default defineComponent({
   components: {
@@ -278,7 +280,7 @@ export default defineComponent({
     StarterCard,
   },
   props: {
-    rows: { type: Array, required: true },
+    rows: { type: Array as PropType<PluginRow[]>, required: true },
     formNonce: { type: String, required: true },
     lastUpdated: String,
     refreshError: String,
@@ -287,18 +289,21 @@ export default defineComponent({
     // but shown as a banner, not as a card.
     selfSlug: { type: String, default: 'FeinwerkMarketplaceConnector' },
     // Auto-apply updates held back because they change the database (slugs).
-    dbHeld: { type: Array, default: () => [] },
+    dbHeld: { type: Array as PropType<string[]>, default: () => [] },
     // The feedback question under the tabs (Controller::index): switch, support URL, version.
-    feedback: { type: Object, default: () => ({ enabled: false, supportUrl: '', version: '' }) },
+    feedback: {
+      type: Object as PropType<FeedbackSettings>,
+      default: () => ({ enabled: false, supportUrl: '', version: '' }),
+    },
     // The "Aufgaben" tab (Core/ActionItems) and what its buttons need.
-    actionItems: { type: Array, default: () => [] },
+    actionItems: { type: Array as PropType<ActionItem[]>, default: () => [] },
     consoleCommand: { type: String, default: '' },
     accountUrl: { type: String, default: '' },
     switchNowUrl: { type: String, default: '' },
     // The recommendation banner of the Discover tab (Recommendation, null when switched off).
-    promo: { type: Object, default: null },
+    promo: { type: Object as PropType<Promo|null>, default: null },
     // The first-step card right after Connect (StarterCard; in place of the recommendation).
-    starter: { type: Object, default: null },
+    starter: { type: Object as PropType<Starter|null>, default: null },
     // Matomo for WordPress: {detected, marketplaceUrl} (MatomoForWordPress).
     wordpress: { type: Object, default: () => ({ detected: false, marketplaceUrl: null }) },
     // "Update several at once" (BatchUpdate): its own nonce and the two actions.
@@ -310,7 +315,6 @@ export default defineComponent({
     discoverUrl: { type: String, default: '' },
     manageUrl: { type: String, default: '' },
     licensesUrl: { type: String, default: '' },
-    error: String,
     // false until an instance token is stored; vue-entry may hand it over as a string.
     connected: { type: [Boolean, String], default: true },
     // Browse without an account: {loaded, fetchedAt, url} (Controller::screen).

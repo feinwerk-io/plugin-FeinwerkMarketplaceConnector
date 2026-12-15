@@ -45,16 +45,7 @@ import { translate } from 'CoreHome';
 import InstallForm from '../InstallForm/InstallForm.vue';
 import FeinwerkLogo from '../FeinwerkLogo/FeinwerkLogo.vue';
 import proxied from '../proxied';
-
-interface Starter {
-  slug: string;
-  name: string;
-  line: string;
-  version: string;
-  artworkUrl: string|null;
-  closeUrl: string;
-  closeNonce: string;
-}
+import { Starter } from '../types';
 
 export default defineComponent({
   components: { InstallForm, FeinwerkLogo },

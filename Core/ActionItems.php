@@ -53,7 +53,9 @@ final class ActionItems
 
         foreach ($rows as $row) {
             $installed = $row->installedVersion !== null;
-            $updatable = $row->status === PluginStatusRow::STATUS_UPDATE_AVAILABLE && ! $row->devCheckout && ! $row->switching;
+            // Without a licence the store refuses the download: the licence item stands for it, no update button.
+            $updatable = $row->status === PluginStatusRow::STATUS_UPDATE_AVAILABLE && ! $row->devCheckout && ! $row->switching
+                && ! ($row->needsLicense && $row->license === null);
 
             if ($installed && $row->needsLicense && ! $row->devCheckout) {
                 $warnings[] = self::item('license_missing', self::WARNING, $row->slug);

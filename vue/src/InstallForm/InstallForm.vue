@@ -2,7 +2,7 @@
   <!-- Matomo for WordPress: WordPress installs and updates the plugins there
        (MatomoForWordPress). -->
   <span
-    v-if="wordpress && !wordpressAvailable.includes(slug)"
+    v-if="wordpressElsewhere"
     class="fwmc-badge fwmc-status--not_installed fwmc-wp-action"
     :title="wordpressHint"
   >{{ wordpressLabel }}</span>
@@ -14,7 +14,7 @@
     <input v-if="then" type="hidden" name="fwmc_then" :value="then" />
     <button
       type="submit"
-      :class="quiet ? 'btn btn-outline' : 'btn'"
+      :class="quiet ? 'btn btn-outline' : 'btn fwmc-primary'"
       :disabled="busy"
       :aria-busy="busy"
       @click="onClick"
@@ -45,7 +45,7 @@
           </div>
           <div class="fwmc-dbdialog-body">
             <p class="fwmc-dbdialog-plugin">{{ pluginName || slug }} {{ version }}</p>
-            <ul>
+            <ul v-if="dbChange">
               <li v-if="dbChange.migrations.length">{{ migrationsText }}</li>
               <li v-if="dbChange.columns.length">{{ columnsText }}</li>
               <li v-if="dbChange.note">{{ dbChange.note }}</li>
@@ -92,7 +92,12 @@
             </p>
           </div>
           <div class="fwmc-dbdialog-actions">
-            <button type="button" class="btn" :disabled="large && !acknowledged" @click="submit">
+            <button
+              type="button"
+              class="btn fwmc-primary"
+              :disabled="large && !acknowledged"
+              @click="submit"
+            >
               {{ confirmLabel }}
             </button>
             <button ref="cancel" type="button" class="btn btn-outline" @click="confirming = false">
@@ -110,11 +115,8 @@ import { defineComponent } from 'vue';
 import { translate } from 'CoreHome';
 import { addActionContext, claimSubmit } from '../actionContext';
 import DialogFocus from '../dialogFocus';
+import { DbChange } from '../types';
 
-interface DbChange { migrations: string[]; columns: string[]; note: string|null
-  // false: only the plugin's own tables change (DbChangePlan); missing counts as heavy
-  heavy?: boolean;
-}
 interface InstanceInfo {
   large: boolean; visits: number|null; visitsLabel: string|null; console: string;
 }
@@ -158,6 +160,11 @@ export default defineComponent({
     };
   },
   computed: {
+    // Matomo for WordPress, and this plugin does not install from this screen there.
+    wordpressElsewhere(): boolean {
+      return this.wordpress === true
+        && !(this.wordpressAvailable as string[]).includes(this.slug);
+    },
     // Matomo for WordPress, a plugin that does not install from this screen: why not.
     wordpressKind(): 'update'|'never'|'notYet'|'install' {
       if (this.isUpdate) {

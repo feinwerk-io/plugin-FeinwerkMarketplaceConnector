@@ -33,12 +33,18 @@ final class WpPlatform implements Platform
 
     public function cannotInstall(): ?string
     {
-        if (! function_exists('current_user_can') || ! current_user_can('install_plugins') || ! current_user_can('activate_plugins')) {
+        if (! function_exists('current_user_can') || ! current_user_can('install_plugins') || ! current_user_can('update_plugins')
+            || ! current_user_can('activate_plugins')) {
             return 'capability';
         }
         $this->load('wp-admin/includes/file.php');
 
         return function_exists('get_filesystem_method') && get_filesystem_method() === 'direct' ? null : 'filesystem';
+    }
+
+    public function cannotActivate(): bool
+    {
+        return ! function_exists('current_user_can') || ! current_user_can('activate_plugins');
     }
 
     public function install(string $packageUrl): ?string

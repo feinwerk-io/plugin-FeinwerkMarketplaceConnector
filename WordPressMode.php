@@ -49,7 +49,7 @@ final class WordPressMode
         $slugs = [];
         foreach ($plugins as $plugin) {
             $slug = is_array($plugin) ? ($plugin['slug'] ?? null) : null;
-            if (is_string($slug) && $slug !== 'FeinwerkAuthSaml' && (($plugin['wordpress'] ?? [])['available'] ?? false) === true) {
+            if (is_string($slug) && ! in_array($slug, WordPressUpdates::NEVER, true) && (($plugin['wordpress'] ?? [])['available'] ?? false) === true) {
                 $slugs[] = $slug;
             }
         }
@@ -112,6 +112,10 @@ final class WordPressMode
         // A second click or an older page: nothing to download; an Install click still switches it on.
         if ($current !== null && $version !== '' && version_compare($current, $version, '>=')) {
             if ($activate === true && ! $platform->isActive($file)) {
+                // WordPress's activate_plugin() checks no rights itself.
+                if ($platform->cannotActivate()) {
+                    return ['kind' => 'wordpress', 'installed' => $slug, 'message' => Piwik::translate('FeinwerkMarketplaceConnector_WordPressNoCapability', [$name])];
+                }
                 $error = $platform->activate($file);
                 if ($error !== null) {
                     return self::notActivated($slug, $name, $current, $error);
@@ -254,22 +258,8 @@ final class WordPressMode
     }
 
     /**
-     * WordPress's "View details" (WordPress\Hooks::onPluginsApi). Null when not connected or the store has no WordPress
-     * version of it.
-     *
-     * @return array<string, mixed>|null
-     */
-    public static function pluginInfo(string $slug): ?array
-    {
-        try {
-            return self::pluginDetails($slug);
-        } catch (\Throwable $e) {
-            return null;
-        }
-    }
-
-    /**
-     * The same for WordPress\Hooks::onPluginsApi, with the reason as the exception's sentence.
+     * WordPress's "View details" (WordPress\Hooks::onPluginsApi); the reason as the exception's sentence when the store
+     * has no WordPress version of it or this Matomo is not connected.
      *
      * @return array<string, mixed>
      * @throws \RuntimeException

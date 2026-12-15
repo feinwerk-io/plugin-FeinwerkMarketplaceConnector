@@ -22,6 +22,9 @@ final class MarketplaceApiClient
     /** @var list<string> */
     private array $extraHeaders;
 
+    /** Seconds for a plugin download (and a screenshot upload), as long as Matomo's own Marketplace gives its downloads. */
+    public const DOWNLOAD_TIMEOUT = 60;
+
     /** @param list<string> $extraHeaders "Name: value" lines sent with every request (the Matomo/PHP version) */
     public function __construct(string $baseUrl, string $token, private readonly HttpTransport $transport, array $extraHeaders = [])
     {
@@ -148,10 +151,12 @@ final class MarketplaceApiClient
     /** Attach one screenshot (base64 JSON) to an existing report. @return array<mixed> */
     public function attachScreenshot(int $reportId, array $payload): array
     {
+        // up to a few MB as base64: the long timeout of a download, not the short one of a list call
         $response = $this->transport->postJson(
             $this->baseUrl.'/api/v1/bug-reports/'.$reportId.'/screenshots',
             $this->authHeaders(),
-            $payload
+            $payload,
+            self::DOWNLOAD_TIMEOUT
         );
         $this->ensureOk($response);
 
@@ -160,8 +165,14 @@ final class MarketplaceApiClient
 
     public function download(string $slug, string $version): DownloadedArtifact
     {
+        // Without a version the store serves its latest build for this Matomo, possibly another one than asked for.
+        if (trim($version) === '') {
+            throw new MarketplaceException("No version given for the download of {$slug}.");
+        }
         $url = $this->baseUrl.'/api/v1/plugins/'.rawurlencode($slug).'/download?version='.rawurlencode($version);
-        $response = $this->transport->get($url, $this->authHeaders());
+        // A whole ZIP: on curl hosts the timeout covers the full transfer, so the short default of the list calls would
+        // fail on a slow or distant server.
+        $response = $this->transport->get($url, $this->authHeaders(), self::DOWNLOAD_TIMEOUT);
         // The download's only 403 is the license check (a revoked token answers 403 on every call, so the update check
         // fails first). Matched on the status of this call, not on the message text.
         if ($response->status === 403) {
@@ -171,15 +182,6 @@ final class MarketplaceApiClient
         $this->ensureOk($response);
 
         return new DownloadedArtifact($response->body, $response->header('X-Checksum-SHA256') ?? '');
-    }
-
-    /** @return array<mixed> */
-    public function validateLicense(string $slug): array
-    {
-        $response = $this->transport->postJson($this->baseUrl.'/api/v1/license/validate', $this->authHeaders(), ['slug' => $slug]);
-        $this->ensureOk($response);
-
-        return $response->jsonBody();
     }
 
     /**

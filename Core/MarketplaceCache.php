@@ -77,7 +77,22 @@ final class MarketplaceCache
         if ($raw === null) {
             return new CachedPlugins([], null, null);
         }
+        // One page reads the list several times (menu badge, notices, licences): decoded once while it is the same.
+        if (self::$lastRaw === $raw && self::$lastRead !== null) {
+            return self::$lastRead;
+        }
+        self::$lastRaw = $raw;
+        self::$lastRead = $this->decode($raw);
 
+        return self::$lastRead;
+    }
+
+    private static ?string $lastRaw = null;
+
+    private static ?CachedPlugins $lastRead = null;
+
+    private function decode(string $raw): CachedPlugins
+    {
         $decoded = json_decode($raw, true);
         if (! is_array($decoded) || ! isset($decoded['data']) || ! is_array($decoded['data'])) {
             return new CachedPlugins([], null, null);

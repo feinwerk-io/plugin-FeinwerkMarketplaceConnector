@@ -11,7 +11,7 @@ use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\UpdateMapper;
  * Shared interface for the other Feinwerk plugins: may they show
  * their notes on other Feinwerk offers (admin home banner, context boxes, tip line)? Their promo kit calls areEnabled()
  * behind class_exists, method_exists and the connector's activation, inside catch (\Throwable). Released plugins call
- * it: never rename it or change its meaning (tests/Glue/PluginContractTest, tests/contract/consumers.php). The
+ * it: never rename it or change its meaning (the connector's contract tests pin it). The
  * connector itself shows no promotions; its own recommendation banner has the setting "Show recommendations".
  */
 final class Promotions

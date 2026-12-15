@@ -55,13 +55,34 @@ final class DbChangePlan
     /** "log_visit.<column>" for a dimension class that adds a log table column (same rule as the marketplace), else null. */
     public static function logColumn(string $php): ?string
     {
+        $definition = self::logColumnDefinition($php);
+
+        return $definition === null ? null : strstr($definition, ' ', true);
+    }
+
+    /** Marks a column whose type is not written as a literal (a constant): it cannot be compared. */
+    public const UNKNOWN_TYPE = '?';
+
+    /**
+     * "log_visit.<column> <version>" for such a dimension class, else null. The version is what Matomo compares to
+     * decide on an ALTER of the log table, as an exact string: the column type as written, plus "1" for a visit
+     * dimension that also fills log_conversion (onAnyGoalConversion). Any change of it changes the log table as much
+     * as a new column. A type that is no literal (a constant) gives "<column> ?" (UNKNOWN_TYPE).
+     */
+    public static function logColumnDefinition(string $php): ?string
+    {
         $tables = ['VisitDimension' => 'log_visit', 'ActionDimension' => 'log_link_visit_action', 'ConversionDimension' => 'log_conversion'];
         if (! preg_match('/\bextends\s+\\\\?(?:[\w\\\\]+\\\\)?(VisitDimension|ActionDimension|ConversionDimension)\b/', $php, $parent)
             || ! preg_match('/protected\s+\$columnName\s*=\s*[\'"]([A-Za-z0-9_]+)[\'"]/', $php, $name)
-            || ! preg_match('/protected\s+\$columnType\s*=\s*[\'"][^\'"]+[\'"]/', $php)) {
+            || ! preg_match('/protected\s+\$columnType\s*=\s*([^;]+);/', $php, $assigned)) {
             return null;
         }
+        if (preg_match('/^[\'"]([^\'"]+)[\'"]$/', trim($assigned[1]), $type) !== 1) {
+            return $tables[$parent[1]].'.'.$name[1].' '.self::UNKNOWN_TYPE;
+        }
 
-        return $tables[$parent[1]].'.'.$name[1];
+        $conversion = $parent[1] === 'VisitDimension' && preg_match('/\bfunction\s+onAnyGoalConversion\s*\(/', $php) === 1;
+
+        return $tables[$parent[1]].'.'.$name[1].' '.$type[1].($conversion ? '1' : '');
     }
 }

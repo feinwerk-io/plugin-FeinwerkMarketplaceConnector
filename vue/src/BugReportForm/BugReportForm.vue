@@ -40,7 +40,7 @@
       <div class="alert alert-success" v-if="successMessage">{{ successMessage }}</div>
       <div class="alert alert-warning" v-if="errorMessage">{{ errorMessage }}</div>
 
-      <button type="submit" class="btn" :disabled="sending">
+      <button type="submit" class="btn fwmc-primary" :disabled="sending">
         {{ translate(sending
           ? 'FeinwerkMarketplaceConnector_ReportBugSending'
           : 'FeinwerkMarketplaceConnector_ReportBugSubmit') }}

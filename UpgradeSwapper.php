@@ -66,6 +66,11 @@ final class UpgradeSwapper
         $client = MarketplaceClientFactory::make($url, $token);
         $refreshed = (new MarketplaceCache($client, new OptionCacheStore()))->refresh();
         $available = $refreshed->plugins;
+        if ($available === []) {
+            // Never fetched, or a store answer without plugins (the connector itself is always listed): ending the
+            // switch now would leave the outgrown plugins off for good. A failed run, tried again later.
+            throw new \RuntimeException('The plugin list is empty'.($refreshed->error !== null ? ': '.$refreshed->error : '').'.');
+        }
         $installed = InstalledMarketplacePlugins::versions($available);
         // The report names the connector too (store contract: the list is complete); the swap never switches it.
         $reported = $installed;
@@ -116,7 +121,7 @@ final class UpgradeSwapper
             $slug = $action['slug'];
             try {
                 // Always install without activating: activation below checks the plugin's dependencies first.
-                (new PluginInstallerBridge())->install($client->download($slug, $action['version']), false);
+                (new PluginInstallerBridge())->install($client->download($slug, $action['version']), false, $slug, $action['version']);
                 $result['switched'][$slug] = $action['version'];
                 unset($failures[$slug]);
             } catch (MarketplaceLicenseException $e) {

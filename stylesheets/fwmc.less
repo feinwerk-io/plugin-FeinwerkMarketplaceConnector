@@ -4,7 +4,7 @@
 // <html data-theme-mode>), with light fallbacks for Matomo versions without them. Matomo's own LESS
 // theme variables and the .inDarkMode() mixin only exist from 5.12 — this plugin allows 5.0, and a
 // LESS error puts Matomo's whole UI into safe mode, so neither is referenced here (checked by
-// tests/lesscheck.php against 5.3.2 and 5.11.2). Colours without a theme variable get an explicit dark
+// compiling it with the LESS compiler of 5.3.2 and 5.11.2). Colours without a theme variable get an explicit dark
 // value through the local .fwmc-dark() mixin. File-scoped so the page, modal and lightbox blocks share them.
 @text: ~"var(--theme-color-text, #212121)";
 @text-body: ~"var(--theme-color-text-light, #374151)";
@@ -54,9 +54,14 @@
 
     .fwmc-head-actions {
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
         gap: 12px;
     }
+
+    // Matomo's button has a fixed height and line height: a label that wraps (French, Spanish, Italian on a phone) ran
+    // out of it onto what follows. It grows instead; the table cells below keep their labels on one line.
+    .btn { height: auto; min-height: 36px; line-height: 1.4; padding-top: 8px; padding-bottom: 8px; white-space: normal; max-width: 100%; }
 
     .fwmc-sub {
         color: @muted;
@@ -280,6 +285,8 @@
         background: @subtle;
         padding: 10px 14px;
         border-bottom: 1px solid @line;
+        // Matomo's table headers do not wrap: long German or French headers pushed the action column out of the card
+        white-space: normal;
     }
 
     .fwmc-table tbody td {
@@ -296,10 +303,13 @@
         background: @subtle;
     }
 
-    // Manage on a narrow screen: the action column stays in view; the tier and latest-version
-    // columns and the description go (the action button names the version, the window has the rest).
+    // Manage on a narrower screen: the action column stays in view. Below 1400 px the tier and latest-version columns
+    // go (the action button names the version), below 1000 px the description too (the window has the rest).
+    @media (max-width: 1400px) {
+        .fwmc-table .fwmc-col-wide { display: none; }
+    }
     @media (max-width: 1000px) {
-        .fwmc-table .fwmc-col-wide, .fwmc-table .fwmc-desc { display: none; }
+        .fwmc-table .fwmc-desc { display: none; }
     }
 
     .fwmc-plugin-cell {
@@ -897,4 +907,82 @@
     .fwmc-promo { flex-direction: column; align-items: stretch; }
     .fwmc-promo-art { flex-basis: auto; }
   }
+}
+
+/* The primary button: Matomo's btn plus the class fwmc-primary, on the connector's own screens. Matomo's own btn has
+   white text on the brand colour (about 2.5:1 on Matomo 6); this one stays in the brand colour and reaches at least
+   4.5:1 on Matomo 5 and 6: darkened in light mode with white text, as it is in dark mode with dark text, a step
+   further on hover and focus. The focus ring sits outside the button, on the page's background, lighter in dark mode
+   (Matomo's ring reaches only about 2.8:1 on the dark plugin window). Only buttons with the class change; disabled
+   ones keep Matomo's disabled colours. A value with var() is accepted when the stylesheet is read and fails only
+   later, so the colours mixed from the brand stay inside @supports; a browser without color-mix() keeps the fixed
+   colours. Plain CSS without LESS variables or .inDarkMode, so it compiles on Matomo below 5.12. */
+.fwmc .btn.fwmc-primary:not(:disabled):not(.disabled):not([disabled]) {
+    background: #006c72;
+    color: #fff !important;
+}
+
+.fwmc .btn.fwmc-primary:not(:disabled):not(.disabled):not([disabled]):hover,
+.fwmc .btn.fwmc-primary:not(:disabled):not(.disabled):not([disabled]):focus {
+    background: #00565b;
+}
+
+.fwmc .btn.fwmc-primary:not(:disabled):not(.disabled):not([disabled]):focus-visible {
+    outline: 2px solid var(--theme-color-focus-ring, #0969da);
+    outline-offset: 2px;
+}
+
+[data-theme-mode="dark"] .fwmc .btn.fwmc-primary:not(:disabled):not(.disabled):not([disabled]) {
+    background: var(--theme-color-brand, #00d7e3);
+    color: #111 !important;
+}
+
+[data-theme-mode="dark"] .fwmc .btn.fwmc-primary:not(:disabled):not(.disabled):not([disabled]):hover,
+[data-theme-mode="dark"] .fwmc .btn.fwmc-primary:not(:disabled):not(.disabled):not([disabled]):focus {
+    background: #33dfe9;
+}
+
+[data-theme-mode="dark"] .fwmc .btn.fwmc-primary:not(:disabled):not(.disabled):not([disabled]):focus-visible {
+    outline-color: #8fc0f5;
+}
+
+@media (prefers-color-scheme: dark) {
+    [data-theme-mode="auto"] .fwmc .btn.fwmc-primary:not(:disabled):not(.disabled):not([disabled]) {
+        background: var(--theme-color-brand, #00d7e3);
+        color: #111 !important;
+    }
+
+    [data-theme-mode="auto"] .fwmc .btn.fwmc-primary:not(:disabled):not(.disabled):not([disabled]):hover,
+    [data-theme-mode="auto"] .fwmc .btn.fwmc-primary:not(:disabled):not(.disabled):not([disabled]):focus {
+        background: #33dfe9;
+    }
+
+    [data-theme-mode="auto"] .fwmc .btn.fwmc-primary:not(:disabled):not(.disabled):not([disabled]):focus-visible {
+        outline-color: #8fc0f5;
+    }
+}
+
+@supports (color: color-mix(in srgb, #000 50%, #fff)) {
+    .fwmc .btn.fwmc-primary:not(:disabled):not(.disabled):not([disabled]) {
+        background: color-mix(in srgb, var(--theme-color-brand, #43a047) 60%, #000);
+    }
+
+    .fwmc .btn.fwmc-primary:not(:disabled):not(.disabled):not([disabled]):hover,
+    .fwmc .btn.fwmc-primary:not(:disabled):not(.disabled):not([disabled]):focus {
+        background: color-mix(in srgb, var(--theme-color-brand, #43a047) 48%, #000);
+    }
+
+    [data-theme-mode="dark"] .fwmc .btn.fwmc-primary:not(:disabled):not(.disabled):not([disabled]):hover,
+    [data-theme-mode="dark"] .fwmc .btn.fwmc-primary:not(:disabled):not(.disabled):not([disabled]):focus {
+        background: color-mix(in srgb, var(--theme-color-brand, #00d7e3) 80%, #fff);
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    @supports (color: color-mix(in srgb, #000 50%, #fff)) {
+        [data-theme-mode="auto"] .fwmc .btn.fwmc-primary:not(:disabled):not(.disabled):not([disabled]):hover,
+        [data-theme-mode="auto"] .fwmc .btn.fwmc-primary:not(:disabled):not(.disabled):not([disabled]):focus {
+            background: color-mix(in srgb, var(--theme-color-brand, #00d7e3) 80%, #fff);
+        }
+    }
 }

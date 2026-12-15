@@ -34,14 +34,4 @@ final class TrialClock
     {
         return $endsAt !== null && $now >= $endsAt + self::GRACE;
     }
-
-    /** Whole days left, the started one counted; 0 once the end has passed; null when no end is known. */
-    public static function daysLeft(?int $endsAt, int $now): ?int
-    {
-        if ($endsAt === null) {
-            return null;
-        }
-
-        return max(0, (int) ceil(($endsAt - $now) / 86400));
-    }
 }

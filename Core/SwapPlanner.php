@@ -41,10 +41,4 @@ final class SwapPlanner
 
         return $plan;
     }
-
-    /** @param array{install: list<mixed>, activate: list<string>, waiting: list<string>} $plan */
-    public static function isComplete(array $plan): bool
-    {
-        return $plan['install'] === [] && $plan['activate'] === [] && $plan['waiting'] === [];
-    }
 }

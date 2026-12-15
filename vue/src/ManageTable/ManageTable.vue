@@ -1,7 +1,7 @@
 <template>
   <div class="fwmc-manage">
     <BatchUpdate
-      v-if="batchCandidates.length && batchNonce"
+      v-if="batchCandidates.length > 1 && batchNonce"
       :candidates="batchCandidates"
       :selected="selected"
       :nonce="batchNonce"
@@ -13,9 +13,9 @@
       <table class="fwmc-table entityTable">
         <thead>
           <tr>
-            <!-- The selection column only when something can be selected. -->
-            <th v-if="batchCandidates.length" class="fwmc-select">
-              <label v-if="batchCandidates.length > 1">
+            <!-- Selection column only with more than one to select (one has its own button). -->
+            <th v-if="batchCandidates.length > 1" class="fwmc-select">
+              <label>
                 <input
                   type="checkbox"
                   :checked="allSelected"
@@ -40,7 +40,7 @@
         </thead>
         <tbody>
           <tr v-for="row in rows" :key="row.slug">
-            <td v-if="batchCandidates.length" class="fwmc-select">
+            <td v-if="batchCandidates.length > 1" class="fwmc-select">
               <label v-if="canBatch(row)">
                 <input
                   v-model="selected"
@@ -135,8 +135,8 @@
                 :action-url="actionUrl(row)"
                 :nonce="nonce"
                 :slug="row.slug"
-                :version="row.latestVersion"
-                :label="actionFor(row)"
+                :version="row.latestVersion || ''"
+                :label="actionFor(row) || ''"
                 :plugin-name="row.displayName"
                 :is-update="row.status === 'update_available'"
                 :quiet="row.status !== 'update_available'"
@@ -150,8 +150,9 @@
                 :nonce="nonce"
                 :slug="row.slug"
               />
-              <template v-else-if="canBuy(row)">
-                <LicenseActions kind="buy" :url="buyUrl" :nonce="nonce" :slug="row.slug" />
+              <!-- The free trial first and filled when there is one, buying as the quiet second
+                   button, as on the Licenses tab and in the plugin window. -->
+              <div v-else-if="canBuy(row)" class="fwmc-actions">
                 <LicenseActions
                   v-if="row.trialAvailable && trialUrl"
                   kind="trial"
@@ -159,10 +160,17 @@
                   :nonce="nonce"
                   :slug="row.slug"
                 />
-              </template>
+                <LicenseActions
+                  kind="buy"
+                  :url="buyUrl"
+                  :nonce="nonce"
+                  :slug="row.slug"
+                  :quiet="!!(row.trialAvailable && trialUrl)"
+                />
+              </div>
               <a
                 v-else-if="row.inactive && activateUrl"
-                class="btn"
+                class="btn fwmc-primary"
                 :href="activateLink(activateUrl, row.slug)"
                 :title="translate('FeinwerkMarketplaceConnector_StatusInactiveHint')"
               >{{ translate('FeinwerkMarketplaceConnector_Activate') }}</a>
@@ -194,19 +202,9 @@ import canBatch from '../batch';
 import activateLink from '../activate';
 import trialLabel, { trialRunning } from '../trial';
 import { tierLabel, formatDay } from '../labels';
+import { PluginRow } from '../types';
 
-interface Row {
-  slug: string; displayName: string; tier: string; status: string;
-  installedVersion: string|null; latestVersion: string|null;
-  needsLicense: boolean;
-  license: { status: string, valid_until: string|null, trial?: boolean }|null;
-  description: string|null; url: string|null; devCheckout?: boolean;
-  dbChange?: { migrations: string[]; columns: string[]; note: string|null }|null;
-  switching?: boolean;
-  licenseClaimable?: boolean; inactive?: boolean; beta?: boolean;
-  trialAvailable?: boolean;
-  trialEndedOn?: string|null;
-}
+type Row = PluginRow;
 
 export default defineComponent({
   components: { InstallForm, LicenseActions, BatchUpdate },
@@ -235,7 +233,9 @@ export default defineComponent({
     return { selected: [] as string[] };
   },
   computed: {
+    // Matomo for WordPress updates one plugin at a time: no selection column there.
     batchCandidates(): Row[] {
+      if (this.wordpress === true) return [];
       return this.rows.filter((r) => canBatch(r, this.selfSlug));
     },
     allSelected(): boolean {

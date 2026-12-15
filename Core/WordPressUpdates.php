@@ -14,7 +14,9 @@ final class WordPressUpdates
     public const PACKAGE_PREFIX = 'feinwerk-package://';
 
     /** Never offered for WordPress: the login belongs to WordPress there. */
-    private const NEVER = ['FeinwerkAuthSaml'];
+    // Never installed or updated as a WordPress plugin: Auth SAML has no WordPress version, and the connector updates
+    // through Matomo's Marketplace there.
+    public const NEVER = ['FeinwerkAuthSaml', 'FeinwerkMarketplaceConnector'];
 
     /**
      * @param  list<array<mixed>>  $data  the store's `data`
@@ -45,6 +47,8 @@ final class WordPressUpdates
                 'package' => self::PACKAGE_PREFIX.$slug.'/'.$version,
                 'icons' => self::icons($entry['icons'] ?? null),
                 'db_changes' => self::hasDbChanges($entry['db_changes'] ?? null, $installed[$slug], $version, $installedColumns[$slug] ?? []),
+                // installed only by a click, never by WordPress's automatic updates
+                'beta' => str_contains($version, '-') || ($entry['channel'] ?? null) === 'beta',
             ];
         }
 
@@ -71,7 +75,7 @@ final class WordPressUpdates
                 continue;
             }
             $updates[$file] = ['slug' => $slug, 'plugin' => $file, 'new_version' => (string) $version, 'requires' => '', 'requires_php' => '',
-                'tested' => '', 'url' => '', 'package' => '', 'icons' => [], 'db_changes' => false];
+                'tested' => '', 'url' => '', 'package' => '', 'icons' => [], 'db_changes' => false, 'beta' => false];
         }
 
         return $updates;

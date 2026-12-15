@@ -111,7 +111,7 @@ final class Hooks
         }
         // Second line of defence: whatever another filter decided, an unattended run never installs a database change.
         if (self::heldForAutomaticRun($package, self::saved(), self::isAutomatic($upgrader))) {
-            return self::error('fwmc_db_held', 'This update changes the database. Install it with a click on Update now or on the Feinwerk Plugins screen.', $reply);
+            return self::error('fwmc_db_held', 'This update changes the database or is a beta. Install it with a click on Update now or on the Feinwerk Plugins screen.', $reply);
         }
         try {
             if (class_exists('\WpMatomo\Bootstrap')) {
@@ -126,8 +126,8 @@ final class Hooks
     }
 
     /**
-     * Whether an automatic run may not download this marker: its entry has database changes, or there is no entry to
-     * tell (fail closed). A click (Update now, WP-CLI, the Feinwerk Plugins screen) may.
+     * Whether an automatic run may not download this marker: its entry has database changes or is a beta, or there is
+     * no entry to tell (fail closed). A click (Update now, WP-CLI, the Feinwerk Plugins screen) may.
      *
      * @param  array<string, array<string, mixed>>  $saved
      */
@@ -138,7 +138,7 @@ final class Hooks
         }
         foreach ($saved as $entry) {
             if (is_array($entry) && ($entry['package'] ?? null) === $marker) {
-                return ! empty($entry['db_changes']);
+                return ! empty($entry['db_changes']) || ! empty($entry['beta']);
             }
         }
 
@@ -162,12 +162,13 @@ final class Hooks
     }
 
     /**
-     * No automatic update in WordPress for an update that changes the database. The Plugins screen asks
+     * No automatic update in WordPress for an update that changes the database or is a beta. The Plugins screen asks
      * with null to see whether the toggle is forced: it never is, so the admin can always switch it.
      */
     public static function onAutoUpdate(mixed $update, mixed $item): mixed
     {
-        if ($update !== null && is_object($item) && is_string($item->package ?? null) && str_starts_with($item->package, self::PREFIX) && ! empty($item->db_changes)) {
+        if ($update !== null && is_object($item) && is_string($item->package ?? null) && str_starts_with($item->package, self::PREFIX)
+            && (! empty($item->db_changes) || ! empty($item->beta))) {
             return false;
         }
 

@@ -1,18 +1,18 @@
 <template>
   <!-- "Update several at once": one request per plugin to batchUpdate, a failed one
        does not stop the rest, then batchFinish shows one summary. -->
-  <div v-if="!wordpress" class="fwmc-batch">
+  <div v-if="!inWordPress" class="fwmc-batch">
     <div v-if="!running" class="fwmc-batch-buttons">
       <button
         v-if="selected.length"
         type="button"
-        class="btn"
+        class="btn fwmc-primary"
         @click="start(selectedRows)"
       >{{ label('BatchUpdateSelected', selected.length) }}</button>
       <button
         v-if="candidates.length > 1"
         type="button"
-        :class="selected.length ? 'btn btn-outline' : 'btn'"
+        :class="selected.length ? 'btn btn-outline' : 'btn fwmc-primary'"
         @click="start(candidates)"
       >{{ label('BatchUpdateAll', candidates.length) }}</button>
     </div>
@@ -87,7 +87,12 @@
             </div>
           </div>
           <div class="fwmc-dbdialog-actions">
-            <button type="button" class="btn" :disabled="large && !acknowledged" @click="confirm">
+            <button
+              type="button"
+              class="btn fwmc-primary"
+              :disabled="large && !acknowledged"
+              @click="confirm"
+            >
               {{ translate('FeinwerkMarketplaceConnector_BatchDbConfirm') }}
             </button>
             <button ref="cancel" type="button" class="btn btn-outline" @click="confirming = false">
@@ -162,6 +167,10 @@ export default defineComponent({
     };
   },
   computed: {
+    // Matomo for WordPress updates one plugin at a time.
+    inWordPress(): boolean {
+      return this.wordpress === true;
+    },
     info(): InstanceInfo|null {
       return (this as unknown as { instance: InstanceInfo|null }).instance;
     },

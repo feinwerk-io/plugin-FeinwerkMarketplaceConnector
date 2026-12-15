@@ -122,6 +122,26 @@ final class InstalledMarketplacePlugins
      */
     public static function logColumns(string $slug): array
     {
+        return self::columnsOf($slug, [DbChangePlan::class, 'logColumn']);
+    }
+
+    /**
+     * The same columns, each with its type ("log_visit.<column> <TYPE>", DbChangePlan::logColumnDefinition), so an
+     * update that changes a type is seen as well.
+     *
+     * @return list<string>
+     */
+    public static function logColumnDefinitions(string $slug): array
+    {
+        return self::columnsOf($slug, [DbChangePlan::class, 'logColumnDefinition']);
+    }
+
+    /**
+     * @param  callable(string): ?string  $parse
+     * @return list<string>
+     */
+    private static function columnsOf(string $slug, callable $parse): array
+    {
         try {
             $dir = Manager::getPluginDirectory($slug).'/Columns';
             if (! is_dir($dir)) {
@@ -131,7 +151,7 @@ final class InstalledMarketplacePlugins
             $files = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($dir, \FilesystemIterator::SKIP_DOTS));
             foreach ($files as $file) {
                 if ($file->isFile() && $file->getExtension() === 'php') {
-                    $column = DbChangePlan::logColumn((string) file_get_contents($file->getPathname()));
+                    $column = $parse((string) file_get_contents($file->getPathname()));
                     if ($column !== null) {
                         $columns[] = $column;
                     }

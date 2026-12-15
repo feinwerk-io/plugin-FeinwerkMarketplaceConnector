@@ -16,7 +16,7 @@
           @submit="onConnectSubmit"
         >
           <input type="hidden" name="nonce" :value="nonce" />
-          <button type="submit" class="btn">
+          <button type="submit" class="btn fwmc-primary">
             {{ translate('FeinwerkMarketplaceConnector_ConnectButton') }}
           </button>
         </form>
@@ -131,7 +131,7 @@
               </span>
               <a
                 v-else-if="cta === 'activate'"
-                class="btn"
+                class="btn fwmc-primary"
                 :href="activateHref"
                 :title="translate('FeinwerkMarketplaceConnector_StatusInactiveHint')"
               >{{ translate('FeinwerkMarketplaceConnector_Activate') }}</a>
@@ -346,7 +346,7 @@
             </span>
             <a
               v-else-if="cta === 'activate'"
-              class="btn"
+              class="btn fwmc-primary"
               :href="activateHref"
               :title="translate('FeinwerkMarketplaceConnector_StatusInactiveHint')"
             >{{ translate('FeinwerkMarketplaceConnector_Activate') }}</a>
@@ -389,7 +389,7 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
-import { translate, MatomoDialog, Matomo } from 'CoreHome';
+import { translate, MatomoDialog } from 'CoreHome';
 import proxied from '../proxied';
 import activateLink from '../activate';
 import BugReportForm from '../BugReportForm/BugReportForm.vue';
@@ -456,7 +456,10 @@ export default defineComponent({
   watch: {
     slug(newSlug: string|null) {
       if (newSlug) this.open(newSlug);
-      else this.opened = false;
+      else {
+        this.opened = false;
+        this.lightbox = null;
+      }
     },
     lightbox(src: string|null) {
       // Materialize closes the whole modal on Escape via a bubbling document listener;

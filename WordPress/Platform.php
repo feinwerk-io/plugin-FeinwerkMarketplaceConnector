@@ -17,6 +17,9 @@ interface Platform
     /** Why this request cannot install plugins ("capability" or "filesystem"), or null when it can. */
     public function cannotInstall(): ?string;
 
+    /** Whether this request's user may not switch plugins on (WordPress's activate_plugins). */
+    public function cannotActivate(): bool;
+
     /** A fresh install from a package URL with WordPress's installer; null when done, else why not. */
     public function install(string $packageUrl): ?string;
 

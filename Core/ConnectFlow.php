@@ -63,6 +63,13 @@ final class ConnectFlow
             && $now >= $pending['created_at'];
     }
 
+    /** Whether a stored connection can no longer be finished (malformed or too old). */
+    public static function stale(mixed $pending, int $now): bool
+    {
+        return ! is_array($pending) || ! is_int($pending['created_at'] ?? null)
+            || $now - $pending['created_at'] > self::TTL_SECONDS || $now < $pending['created_at'];
+    }
+
     /** 32 random bytes, base64url: 43 characters, valid as PKCE verifier and as state. */
     private static function secret(): string
     {

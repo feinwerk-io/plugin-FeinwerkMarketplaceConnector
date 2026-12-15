@@ -5,6 +5,7 @@ namespace Piwik\Plugins\FeinwerkMarketplaceConnector;
 use Piwik\Container\StaticContainer;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\AutoApplyPolicy;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\DbChangeDetector;
+use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\DbChangePlan;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\MarketplaceCache;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\MarketplaceApiClient;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\MatomoMajor;
@@ -78,19 +79,19 @@ class Tasks extends \Piwik\Plugin\Tasks
 
     public function checkForUpdates(): void
     {
-        $settings = StaticContainer::get(SystemSettings::class);
-        $url = MarketplaceClientFactory::url();
-        $token = (string) $settings->instanceToken->getValue();
-
-        if ($url === '' || $token === '') {
-            WordPressMode::forget();   // no contact before connect: nothing of ours stays in WordPress's update list
-
-            return;
-        }
-
-        UpgradeWatcher::observe();
-
         try {
+            $settings = StaticContainer::get(SystemSettings::class);
+            $url = MarketplaceClientFactory::url();
+            $token = (string) $settings->instanceToken->getValue();
+
+            if ($url === '' || $token === '') {
+                WordPressMode::forget();   // no contact before connect: nothing of ours stays in WordPress's update list
+
+                return;
+            }
+
+            UpgradeWatcher::observe();
+
             $client = MarketplaceClientFactory::make($url, $token);
 
             // Warm the persistent cache so the admin screen stays instant and current.
@@ -170,6 +171,7 @@ class Tasks extends \Piwik\Plugin\Tasks
     private function applyAutoUpdates(MarketplaceApiClient $client, array $updates, array $autoApply, array $installedVersions): array
     {
         $applied = [];
+        $held = HeldDbUpdates::all();
 
         foreach ($updates as $update) {
             $slug = (string) ($update['slug'] ?? '');
@@ -182,21 +184,32 @@ class Tasks extends \Piwik\Plugin\Tasks
                 continue;
             }
 
+            $version = (string) ($update['latest'] ?? '');
+            // Held already at this version: no download again (each one counts at the store as an install).
+            if ($version === '' || ($held[$slug] ?? null) === $version) {
+                continue;
+            }
+
             try {
-                $version = (string) $update['latest'];
                 $artifact = $client->download($slug, $version);
 
-                // Database changes never run unattended (update files, new log table columns): hold the update back and
-                // warn the admins (menu badge + notice) until someone installs it and Matomo runs the migration.
-                $newColumns = array_diff(DbChangeDetector::columns($artifact->bytes), InstalledMarketplacePlugins::logColumns($slug));
-                if (DbChangeDetector::migrations($artifact->bytes, $installedVersions[$slug] ?? '0.0.0', $version) !== [] || $newColumns !== []) {
+                // Database changes never run unattended (update files, new log table columns or a changed column type):
+                // hold the update back and warn the admins (menu badge + notice) until someone installs it and Matomo runs
+                // the migration.
+                $tmp = self::tmpDir();
+                $definitions = DbChangeDetector::columnDefinitions($artifact->bytes, $tmp);
+                $changedColumns = array_diff($definitions, InstalledMarketplacePlugins::logColumnDefinitions($slug));
+                // A type that cannot be read (a constant) may have changed: held as well (fail closed).
+                $unknown = array_filter($definitions, fn (string $d) => str_ends_with($d, ' '.DbChangePlan::UNKNOWN_TYPE));
+                if (DbChangeDetector::migrations($artifact->bytes, $installedVersions[$slug] ?? '0.0.0', $version, $tmp) !== []
+                    || $changedColumns !== [] || $unknown !== []) {
                     HeldDbUpdates::hold($slug, $version);
 
                     continue;
                 }
 
                 // An update keeps the plugin switched on or off as it was, like a click (an off plugin used to be switched on).
-                (new PluginInstallerBridge())->install($artifact, \Piwik\Plugin\Manager::getInstance()->isPluginActivated($slug));
+                (new PluginInstallerBridge())->install($artifact, \Piwik\Plugin\Manager::getInstance()->isPluginActivated($slug), $slug, $version);
                 HeldDbUpdates::release($slug);
                 ActivateLater::afterInstall($slug);   // the swap gave up on it although it was active
                 $applied[] = $slug;
@@ -207,6 +220,18 @@ class Tasks extends \Piwik\Plugin\Tasks
         }
 
         return $applied;
+    }
+
+    /** Matomo's own tmp folder (writable there, also where open_basedir keeps the system's out), or null. */
+    private static function tmpDir(): ?string
+    {
+        try {
+            $dir = StaticContainer::get('path.tmp');
+
+            return is_string($dir) && $dir !== '' ? $dir : null;
+        } catch (\Throwable $e) {
+            return null;
+        }
     }
 
     /** Number of Matomo users, for seat checks on the marketplace. Never breaks the check. */

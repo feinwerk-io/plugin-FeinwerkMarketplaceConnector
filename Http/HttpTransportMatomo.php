@@ -17,19 +17,19 @@ class HttpTransportMatomo implements HttpTransport
      */
     public const USER_AGENT = 'Feinwerk-Connector/1.0';
 
-    public function get(string $url, array $headers): HttpResponse
+    public function get(string $url, array $headers, ?int $timeoutSeconds = null): HttpResponse
     {
-        return $this->send('GET', $url, $headers, null);
+        return $this->send('GET', $url, $headers, null, $timeoutSeconds ?? self::TIMEOUT);
     }
 
-    public function postJson(string $url, array $headers, array $body): HttpResponse
+    public function postJson(string $url, array $headers, array $body, ?int $timeoutSeconds = null): HttpResponse
     {
         $headers[] = 'Content-Type: application/json';
 
-        return $this->send('POST', $url, $headers, json_encode($body));
+        return $this->send('POST', $url, $headers, json_encode($body), $timeoutSeconds ?? self::TIMEOUT);
     }
 
-    private function send(string $httpMethod, string $url, array $headers, ?string $requestBody): HttpResponse
+    private function send(string $httpMethod, string $url, array $headers, ?string $requestBody, int $timeout): HttpResponse
     {
         // Matomo's client copies an incoming proxy chain (HTTP_VIA) into its Via header: leave it out, as Feedback does.
         $via = $_SERVER['HTTP_VIA'] ?? null;
@@ -38,7 +38,7 @@ class HttpTransportMatomo implements HttpTransport
             $result = Http::sendHttpRequestBy(
                 Http::getTransportMethod(),
                 $url,
-                self::TIMEOUT,
+                $timeout,
                 self::USER_AGENT,
                 null,            // destinationPath
                 null,            // file

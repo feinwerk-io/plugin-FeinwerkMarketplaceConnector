@@ -58,6 +58,7 @@
 <script lang="ts">
 import { defineComponent, PropType } from 'vue';
 import { translate } from 'CoreHome';
+import { FeedbackSettings } from '../types';
 
 const PLUGIN = 'FeinwerkMarketplaceConnector';
 
@@ -67,11 +68,6 @@ const THUMB_PATH = 'M3 10h4v10H3zM7 10l4-7c1.3 0 2.2 1.1 2 2.4L12.4 9H19a2 2 0 0
 type Vote = 'up' | 'down';
 
 /** from Controller::index: switch, support URL, connector version */
-export interface FeedbackSettings {
-  enabled: boolean;
-  supportUrl: string;
-  version: string;
-}
 
 /** localStorage: this browser's vote per question and connector version (a convenience only) */
 function storageKey(topic: string): string {

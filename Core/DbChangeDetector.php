@@ -3,83 +3,48 @@
 namespace Piwik\Plugins\FeinwerkMarketplaceConnector\Core;
 
 /**
- * Finds the database migrations a plugin update would run, by reading the downloaded ZIP:
- * Matomo runs a plugin's `Updates/<version>.php` for every version above the installed one
- * up to the new one. Updates that bring such files are never applied automatically.
+ * Finds the database changes a plugin update would bring, by reading the downloaded ZIP: Matomo runs a plugin's
+ * `Updates/<version>.php` for every version above the installed one up to the new one, and changes a log table when a
+ * dimension adds a column or changes its type. Updates that bring either are never applied automatically.
  */
 final class DbChangeDetector
 {
     /**
+     * @param  string|null  $tmpDir  where the ZIP is written for reading (Matomo's tmp folder); null: the system's
      * @return list<string> versions of the update files between the two versions, sorted;
      *                      empty if the update has no migrations
      */
-    public static function migrations(string $zipBytes, string $installedVersion, string $newVersion): array
+    public static function migrations(string $zipBytes, string $installedVersion, string $newVersion, ?string $tmpDir = null): array
     {
-        $path = tempnam(sys_get_temp_dir(), 'fwmc_');
-        if ($path === false || file_put_contents($path, $zipBytes) === false) {
-            throw new \RuntimeException('Could not inspect the downloaded plugin.');
-        }
-
-        try {
-            $zip = new \ZipArchive();
-            if ($zip->open($path) !== true) {
-                throw new \RuntimeException('The downloaded plugin is not a readable ZIP.');
+        $versions = [];
+        foreach (array_keys(ZipFiles::matching($zipBytes, '#(?:^|/)Updates/[^/]+\.php$#', $tmpDir, false)) as $name) {
+            $version = basename($name, '.php');
+            if (version_compare($version, $installedVersion, '>') && version_compare($version, $newVersion, '<=')) {
+                $versions[] = $version;
             }
-
-            $versions = [];
-            for ($i = 0; $i < $zip->numFiles; $i++) {
-                $name = (string) $zip->getNameIndex($i);
-                if (! preg_match('#(?:^|/)Updates/([^/]+)\.php$#', $name, $m)) {
-                    continue;
-                }
-                $version = $m[1];
-                if (version_compare($version, $installedVersion, '>') && version_compare($version, $newVersion, '<=')) {
-                    $versions[] = $version;
-                }
-            }
-            $zip->close();
-
-            usort($versions, 'version_compare');
-
-            return array_values(array_unique($versions));
-        } finally {
-            @unlink($path);
         }
+        usort($versions, 'version_compare');
+
+        return array_values(array_unique($versions));
     }
 
     /**
-     * Log table columns the build's dimensions add ("log_visit.<column>", see DbChangePlan::logColumn).
+     * The log table columns the build's dimensions define, each with its type ("log_visit.<column> <TYPE>", see
+     * DbChangePlan::logColumnDefinition).
      *
      * @return list<string>
      */
-    public static function columns(string $zipBytes): array
+    public static function columnDefinitions(string $zipBytes, ?string $tmpDir = null): array
     {
-        $path = tempnam(sys_get_temp_dir(), 'fwmc_');
-        if ($path === false || file_put_contents($path, $zipBytes) === false) {
-            throw new \RuntimeException('Could not inspect the downloaded plugin.');
-        }
-
-        try {
-            $zip = new \ZipArchive();
-            if ($zip->open($path) !== true) {
-                throw new \RuntimeException('The downloaded plugin is not a readable ZIP.');
+        $columns = [];
+        foreach (ZipFiles::matching($zipBytes, '#(?:^|/)Columns/.+\.php$#', $tmpDir) as $php) {
+            $column = DbChangePlan::logColumnDefinition($php);
+            if ($column !== null) {
+                $columns[] = $column;
             }
-
-            $columns = [];
-            for ($i = 0; $i < $zip->numFiles; $i++) {
-                if (preg_match('#(?:^|/)Columns/.+\.php$#', (string) $zip->getNameIndex($i))) {
-                    $column = DbChangePlan::logColumn((string) $zip->getFromIndex($i));
-                    if ($column !== null) {
-                        $columns[] = $column;
-                    }
-                }
-            }
-            $zip->close();
-            sort($columns);
-
-            return array_values(array_unique($columns));
-        } finally {
-            @unlink($path);
         }
+        sort($columns);
+
+        return array_values(array_unique($columns));
     }
 }

@@ -137,7 +137,7 @@ final class PluginOperations
         try {
             $artifact = self::client()->download($slug, $version);
             $alreadyActive = Manager::getInstance()->isPluginActivated($slug);
-            $installed = (new PluginInstallerBridge())->install($artifact, $activate === null ? $alreadyActive : ($activate || $alreadyActive));
+            $installed = (new PluginInstallerBridge())->install($artifact, $activate === null ? $alreadyActive : ($activate || $alreadyActive), $slug, $version);
             HeldDbUpdates::release($slug);   // a held automatic update the admin has now installed
             $done = Piwik::translate('FeinwerkMarketplaceConnector_InstallDone', [self::displayName($slug), $version]);
 

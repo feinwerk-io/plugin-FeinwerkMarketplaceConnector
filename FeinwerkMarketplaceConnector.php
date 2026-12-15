@@ -80,13 +80,13 @@ class FeinwerkMarketplaceConnector extends \Piwik\Plugin
         return true;
     }
 
-    /** The feedback throttle of a deleted user (Feedback::allowed). */
     /** The × on a Matomo notification, after Matomo's own token check: the lapsed-licence warning is closed for the day. */
     public function onNotificationRead(): void
     {
         LicenseEndNotice::closed();   // never throws
     }
 
+    /** What the connector keeps per user goes with a deleted user: the feedback throttle and the lapsed-licence day. */
     public function onDeleteUser($userLogin): void
     {
         try {
@@ -155,12 +155,17 @@ class FeinwerkMarketplaceConnector extends \Piwik\Plugin
         LicenseEndNotice::maybeRaise(is_string($module) ? $module : null, is_string($action) ? $action : null);   // never throws
 
         try {
-            if ($module === 'API' || Common::isPhpCliMode() || UpgradeWatcher::pending() === null) {
+            if ($module === 'API' || Common::isPhpCliMode()) {
                 return;
             }
+            // The notice first (it is in the session): the swap flag is usually missing, and a missing option is a
+            // database query on every request.
             $notice = NotificationManager::getAllNotificationsToDisplay()[UnloadedNotice::ID] ?? null;
+            if ($notice === null || UpgradeWatcher::pending() === null) {
+                return;
+            }
             $current = MatomoMajor::of(Version::VERSION);
-            if ($notice === null || $current === null) {
+            if ($current === null) {
                 return;
             }
             // The plugins the swap is still switching (not what it gave up on, not development checkouts): the same
@@ -393,9 +398,14 @@ class FeinwerkMarketplaceConnector extends \Piwik\Plugin
      */
     public function onTriggerAdminNotifications(): void
     {
+        // Only super users see what follows; the swap after a core update is flagged by Matomo's update itself, and the
+        // daily task watches as well, so other users' pages need not read the plugin folders.
+        if (! Piwik::hasUserSuperUserAccess()) {
+            return;
+        }
         UpgradeWatcher::observe();
 
-        if (! Piwik::hasUserSuperUserAccess() || ! in_array(Piwik::getModule(), self::NOTICE_MODULES, true)) {
+        if (! in_array(Piwik::getModule(), self::NOTICE_MODULES, true)) {
             return;
         }
 
@@ -644,8 +654,26 @@ class FeinwerkMarketplaceConnector extends \Piwik\Plugin
      * or it renders as a literal, untranslated error sentence. lang/en.json and lang/de.json
      * carry the same key set, so this list is exhaustive for both.
      */
+    /** The texts of the recommendation card on the administration home (PromoBanner and its price line). */
+    private const CARD_TEXTS = ['PromoAdminNote', 'PromoClose', 'PromoCta', 'PromoLabel', 'PromoOffDone', 'PromoOffUndo',
+        'PromoSettings', 'PromoStoreCta', 'Working', 'PriceFrom', 'PriceFromNet', 'PriceFromVat',
+        'IntervalMonthly', 'IntervalYearly', 'IntervalTwoYears', 'IntervalOnce'];
+
     public function getClientSideTranslationKeys(array &$translationKeys): void
     {
+        // Only where the connector's Vue parts are: Matomo puts the keys into every page it renders, and all of them
+        // would add about 30 KB to each report, dashboard, widget and the login page. The administration home gets the
+        // recommendation card's texts, the connector's own screen all of them.
+        if (Piwik::getModule() === 'CoreAdminHome' && Piwik::getAction() === 'home') {
+            foreach (self::CARD_TEXTS as $key) {
+                $translationKeys[] = 'FeinwerkMarketplaceConnector_'.$key;
+            }
+
+            return;
+        }
+        if (Piwik::getModule() !== 'FeinwerkMarketplaceConnector') {
+            return;
+        }
         // Every text of the connector: the Vue app uses most of them, and a key that is not registered shows as the key
         // itself (5.1.0: the list was kept by hand, 99 entries).
         $json = json_decode((string) @file_get_contents(__DIR__.'/lang/en.json'), true);

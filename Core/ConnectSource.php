@@ -3,9 +3,8 @@
 namespace Piwik\Plugins\FeinwerkMarketplaceConnector\Core;
 
 /**
- * Where this install came from, for the campaign of the connect link: the store's ZIP has no docs/
- * (the store's ZipBuilder strips it), the build on the Matomo Marketplace mirror keeps docs/faq.md. A development
- * checkout counts as neither. Only the connect link carries it, when the admin clicks Connect.
+ * Where this install came from, for the campaign of the connect link: the package from the Feinwerk store has no
+ * docs/ folder, the build on Matomo's Marketplace keeps docs/faq.md. A development checkout counts as neither. Only the connect link carries it, when the admin clicks Connect.
  */
 final class ConnectSource
 {

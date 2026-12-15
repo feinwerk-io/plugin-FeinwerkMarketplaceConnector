@@ -23,9 +23,7 @@ class Menu extends \Piwik\Plugin\Menu
             return;
         }
 
-        if (method_exists($menu, 'registerMenuIcon')) {
-            $menu->registerMenuIcon(self::SECTION, 'icon-marketplace');
-        }
+        $menu->registerMenuIcon(self::SECTION, 'icon-marketplace');
         // The section itself as an entry: only then does Matomo copy the icon into the menu (MenuAbstract::addItem with no
         // sub-entry, as core's PrivacyManager does). Order 3 = the section's place.
         $menu->addItem(self::SECTION, null, [], 3);

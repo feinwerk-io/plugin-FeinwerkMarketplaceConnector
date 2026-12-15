@@ -31,8 +31,10 @@ final class UpgradeWatcher
         try {
             $current = MatomoMajor::of(Version::VERSION);
             $installed = self::installedFeinwerkPlugins();
-            $outgrown = $current === null ? [] : self::outgrown(array_keys($installed), $current);
-            $decision = UpgradeDetector::decide(self::storedState(), $current, self::pending() !== null, $outgrown !== []);
+            $stored = self::storedState();
+            // Only asked without a remembered state: it reads every installed plugin.json.
+            $outgrown = $current === null || $stored !== null ? [] : self::outgrown(array_keys($installed), $current);
+            $decision = UpgradeDetector::decide($stored, $current, self::pending() !== null, $outgrown !== []);
 
             if ($decision === UpgradeDetector::PENDING) {
                 // 'reactivate' = what was active BEFORE the major change; the swap switches exactly these on, once.

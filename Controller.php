@@ -82,7 +82,6 @@ class Controller extends \Piwik\Plugin\ControllerAdmin
 
         $settings = $this->settings();
         $rows = [];
-        $error = null;
 
         $lastUpdated = null;
         $linesBySlug = [];
@@ -110,7 +109,7 @@ class Controller extends \Piwik\Plugin\ControllerAdmin
                 InstalledMarketplacePlugins::allLogColumns($cached->plugins),
                 InstalledMarketplacePlugins::inactive(array_keys($installed))
             );
-            $lastUpdated = $cached->fetchedAt ? date('Y-m-d H:i', $cached->fetchedAt) : null;
+            $lastUpdated = $cached->fetchedAt ? gmdate('Y-m-d H:i', $cached->fetchedAt) : null;   // the screen shows it in local time
             $refreshError = $cached->error;
             $refreshErrorKind = $cached->errorKind;
             // Feature detection: only a store that sends license_claimable knows the two new endpoints.
@@ -143,7 +142,7 @@ class Controller extends \Piwik\Plugin\ControllerAdmin
                     $linesBySlug[$plugin['slug']] = array_map('intval', $plugin['lines']);
                 }
             }
-            $browseFetchedAt = date('Y-m-d H:i', $public['fetchedAt']);
+            $browseFetchedAt = gmdate('Y-m-d H:i', $public['fetchedAt']);
         }
 
         $wordpressLists = $this->wordpressLists($wordpress && $connected ? PendingUpdates::cachedPlugins() : []);
@@ -167,7 +166,6 @@ class Controller extends \Piwik\Plugin\ControllerAdmin
                 'fetchedAt' => $browseFetchedAt,
                 'url' => 'index.php?module=FeinwerkMarketplaceConnector&action=browse',
             ],
-            'error' => $error,
             'lastUpdated' => $lastUpdated,
             'refreshError' => $refreshError,
             'refreshErrorKind' => $refreshErrorKind,
@@ -697,10 +695,14 @@ class Controller extends \Piwik\Plugin\ControllerAdmin
 
         $state = \Piwik\Common::getRequestVar('state', '', 'string');
         $code = \Piwik\Common::getRequestVar('code', '', 'string');
-        $pending = ConnectState::take();
+        $now = time();
+        $pending = ConnectState::takeIf(
+            fn (?array $stored): bool => ConnectFlow::accepts($stored, $state, $now),
+            fn (?array $stored): bool => ConnectFlow::stale($stored, $now)
+        );
         $open = [];
 
-        if (! ConnectFlow::accepts($pending, $state, time())) {
+        if ($pending === null) {
             $this->notify(Piwik::translate('FeinwerkMarketplaceConnector_ConnectExpired'), Notification::CONTEXT_WARNING);
         } elseif ($code === '') {
             $this->notify(Piwik::translate('FeinwerkMarketplaceConnector_ConnectCancelled'), Notification::CONTEXT_INFO);
@@ -940,6 +942,11 @@ class Controller extends \Piwik\Plugin\ControllerAdmin
 
             return '';
         }
+        if (! PluginOperations::connected()) {   // nothing goes to the store before the instance is connected
+            $this->backToScreen($slug);
+
+            return '';
+        }
 
         $ready = false;
         foreach ($this->refreshLists($this->settings())->plugins as $plugin) {
@@ -1044,7 +1051,6 @@ class Controller extends \Piwik\Plugin\ControllerAdmin
         $this->notify(Piwik::translate('FeinwerkMarketplaceConnector_LicensingFailed', [$name, $e->getMessage()]), Notification::CONTEXT_ERROR);
     }
 
-    /** "de" for German admins, else "en": the language of the store pages this Matomo links to. */
     /** The current user's Matomo language code ("de", "fr", "en" ...); "en" when it cannot be read. Never throws. */
     public static function userLanguage(): string
     {
@@ -1055,18 +1061,10 @@ class Controller extends \Piwik\Plugin\ControllerAdmin
         }
     }
 
+    /** "de" for German admins, else "en": the language of the store pages this Matomo links to. */
     private function adminLang(): string
     {
         return str_starts_with((string) \Piwik\Plugins\LanguagesManager\LanguagesManager::getLanguageCodeForCurrentUser(), 'de') ? 'de' : 'en';
-    }
-
-    public function checkNow(): string
-    {
-        Piwik::checkUserHasSuperUserAccess();
-        $this->passedSecurityCheck();
-
-        $this->redirectToIndex('FeinwerkMarketplaceConnector', 'index');
-        return '';
     }
 
     public function switchNow(): string

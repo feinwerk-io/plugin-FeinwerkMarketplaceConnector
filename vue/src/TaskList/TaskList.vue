@@ -11,7 +11,7 @@
     <p v-if="!items.length" class="fwmc-empty">{{ tr('TasksEmpty') }}</p>
     <ul v-else class="fwmc-task-list">
       <li
-        v-for="item in items"
+        v-for="{ item, plugin } in entries"
         :key="item.kind + ':' + (item.slug || '')"
         class="fwmc-task"
         :class="'fwmc-task--' + item.severity"
@@ -19,7 +19,7 @@
         <div class="fwmc-task-text">
           <span>{{ text(item) }}</span>
           <span
-            v-if="item.kind === 'update' && row(item) && row(item).beta"
+            v-if="item.kind === 'update' && plugin && plugin.beta"
             class="fwmc-badge fwmc-badge--beta"
             :title="tr('BetaHint')"
           >{{ tr('Beta') }}</span>
@@ -28,7 +28,7 @@
         <div class="fwmc-task-action">
           <form v-if="item.kind === 'connection_auth'" method="post" :action="connectUrl">
             <input type="hidden" name="nonce" :value="nonce" />
-            <button type="submit" class="btn">{{ tr('ConnectAgain') }}</button>
+            <button type="submit" class="btn fwmc-primary">{{ tr('ConnectAgain') }}</button>
           </form>
           <a
             v-else-if="item.kind === 'connection_offline' && safe(offlineDocsUrl)"
@@ -36,42 +36,52 @@
             target="_blank"
             rel="noreferrer noopener"
           >{{ tr('OfflineLink') }} ↗</a>
-          <a v-else-if="item.kind === 'db_update'" class="btn" href="index.php?module=CoreUpdater">
+          <a
+            v-else-if="item.kind === 'db_update'"
+            class="btn fwmc-primary"
+            href="index.php?module=CoreUpdater"
+          >
             {{ tr('Task_db_update_page') }}
           </a>
-          <a v-else-if="item.kind === 'switch_pending'" class="btn" :href="switchNowUrl">
-            {{ tr('SwapNow') }}
+          <a
+            v-else-if="item.kind === 'switch_pending'"
+            class="btn fwmc-primary"
+            :href="switchNowUrl"
+            :aria-disabled="switching"
+            @click="onSwitchNow"
+          >
+            {{ switching ? tr('Working') : tr('SwapNow') }}
           </a>
           <InstallForm
-            v-else-if="['update', 'self_update', 'db_held'].includes(item.kind) && row(item)"
+            v-else-if="['update', 'self_update', 'db_held'].includes(item.kind) && plugin"
             :action-url="updateUrl"
             :nonce="nonce"
-            :slug="item.slug"
-            :version="row(item).latestVersion"
-            :label="tr('UpdateTo', row(item).latestVersion)"
-            :plugin-name="row(item).displayName"
+            :slug="plugin.slug"
+            :version="plugin.latestVersion || ''"
+            :label="tr('UpdateTo', plugin.latestVersion || '')"
+            :plugin-name="plugin.displayName"
             :is-update="true"
-            :db-change="row(item).dbChange || null"
+            :db-change="plugin.dbChange || null"
             :held="item.kind === 'db_held'"
           />
-          <template v-else-if="item.kind === 'license_missing' && row(item)">
+          <template v-else-if="item.kind === 'license_missing' && plugin">
             <LicenseActions
-              v-if="licensingAvailable && row(item).licenseClaimable"
+              v-if="licensingAvailable && plugin.licenseClaimable"
               kind="claim"
               :url="claimUrl"
               :nonce="nonce"
-              :slug="item.slug"
+              :slug="plugin.slug"
             />
             <LicenseActions
               v-else-if="licensingAvailable"
               kind="buy"
               :url="buyUrl"
               :nonce="nonce"
-              :slug="item.slug"
+              :slug="plugin.slug"
             />
             <a
-              v-else-if="row(item).url && safe(row(item).url)"
-              :href="row(item).url"
+              v-else-if="plugin.url && safe(plugin.url)"
+              :href="plugin.url"
               target="_blank"
               rel="noreferrer noopener"
             >
@@ -104,13 +114,14 @@
 
 <script lang="ts">
 import { defineComponent, PropType } from 'vue';
-import { translate, Matomo } from 'CoreHome';
+import { translate } from 'CoreHome';
 import { ActionItem, PluginRow } from '../types';
 import InstallForm from '../InstallForm/InstallForm.vue';
 import LicenseActions from '../LicenseActions/LicenseActions.vue';
 import BatchUpdate from '../BatchUpdate/BatchUpdate.vue';
 import canBatch from '../batch';
 import { formatDay } from '../labels';
+import { claimSubmit } from '../actionContext';
 
 const PREFIX = 'FeinwerkMarketplaceConnector_';
 
@@ -135,7 +146,14 @@ export default defineComponent({
     batchUpdateUrl: { type: String, default: '' },
     batchFinishUrl: { type: String, default: '' },
   },
+  data() {
+    return { switching: false };
+  },
   computed: {
+    // Each item with its plugin row (null for items without one, such as the connection).
+    entries(): { item: ActionItem, plugin: PluginRow|null }[] {
+      return this.items.map((item) => ({ item, plugin: this.row(item) }));
+    },
     // The updates of the list (plain and held for their database change), as rows.
     batchCandidates(): PluginRow[] {
       const slugs = this.items.filter((i) => i.kind === 'update' || i.kind === 'db_held').map((i) => i.slug);
@@ -143,6 +161,18 @@ export default defineComponent({
     },
   },
   methods: {
+    // "Switch now" spends the page's nonce like every action: one send per page. A click that opens
+    // a new tab or window leaves this page as it is.
+    onSwitchNow(event: MouseEvent): void {
+      if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
+        return;
+      }
+      if (!claimSubmit()) {
+        event.preventDefault();
+        return;
+      }
+      this.switching = true;
+    },
     tr(key: string, ...args: string[]): string {
       return translate(`${PREFIX}${key}`, ...args);
     },

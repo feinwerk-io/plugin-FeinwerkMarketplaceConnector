@@ -49,8 +49,10 @@ final class PendingUpdates
                     UpgradeWatcher::skippedByAutoUpdate(array_keys($installed)) ?? []
                 ))
                 : [];
-            // An auto-apply plugin whose update was held back (database changes) needs an admin.
-            $exclude = array_values(array_diff($exclude, array_keys(self::heldIn(UpdateMapper::updatesAvailable($rows)))));
+            // An auto-apply plugin whose update was held back (database changes) needs an admin, and so does a beta:
+            // the daily task never installs one.
+            $betas = array_map(fn (PluginStatusRow $row) => $row->slug, array_filter($rows, fn (PluginStatusRow $row) => $row->beta));
+            $exclude = array_values(array_diff($exclude, array_keys(self::heldIn(UpdateMapper::updatesAvailable($rows))), $betas));
 
             return UpdateMapper::updatesAvailable($rows, $exclude);
         } catch (\Throwable $e) {

@@ -13,12 +13,14 @@ interface HttpTransport
 {
     /**
      * @param  list<string>  $headers  Each entry "Name: value".
+     * @param  int|null  $timeoutSeconds  for the whole request; null: the transport's short default
      */
-    public function get(string $url, array $headers): HttpResponse;
+    public function get(string $url, array $headers, ?int $timeoutSeconds = null): HttpResponse;
 
     /**
      * @param  list<string>  $headers
      * @param  array<mixed>  $body
+     * @param  int|null  $timeoutSeconds  for the whole request; null: the transport's short default
      */
-    public function postJson(string $url, array $headers, array $body): HttpResponse;
+    public function postJson(string $url, array $headers, array $body, ?int $timeoutSeconds = null): HttpResponse;
 }

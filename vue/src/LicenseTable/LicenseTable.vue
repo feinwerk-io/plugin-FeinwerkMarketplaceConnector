@@ -93,7 +93,7 @@
 
 <script lang="ts">
 import { defineComponent, PropType } from 'vue';
-import { translate, Matomo } from 'CoreHome';
+import { translate } from 'CoreHome';
 import { PluginRow } from '../types';
 import LicenseActions from '../LicenseActions/LicenseActions.vue';
 import trialLabel, { trialRunning } from '../trial';
