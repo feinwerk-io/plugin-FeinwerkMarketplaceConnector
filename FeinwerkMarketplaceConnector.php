@@ -56,6 +56,8 @@ class FeinwerkMarketplaceConnector extends \Piwik\Plugin
             $card = Recommendation::adminHomeMarkup();
             if ($card !== '' && self::claimAdminHome()) {
                 $out .= $card;
+            } elseif ($card === '' && Recommendation::switchedOff()) {
+                self::claimAdminHome();   // switched off means no Feinwerk banner there at all: the spot stays empty
             }
         }
     }
@@ -63,8 +65,9 @@ class FeinwerkMarketplaceConnector extends \Piwik\Plugin
     /**
      * Only one Feinwerk banner at the top of the admin home, the connector's recommendation
      * first. The promo kit's banners check the same claim in Matomo's
-     * per-request transient cache (key `fwpromo.claimed.adminHome`, value the plugin name) and step back. Claimed only
-     * when a card is shown; a placement another plugin claimed first is left to it. Without the cache the card shows.
+     * per-request transient cache (key `fwpromo.claimed.adminHome`, value the plugin name) and step back. Claimed when
+     * a card is shown, and with recommendations switched off (no Feinwerk banner there at all); a placement another
+     * plugin claimed first is left to it. Without the cache the card shows.
      */
     private static function claimAdminHome(): bool
     {
@@ -417,13 +420,16 @@ class FeinwerkMarketplaceConnector extends \Piwik\Plugin
         }
 
         $held = PendingUpdates::heldForDatabase();
-        $heldSlugs = array_map(fn ($row) => $row->slug, $held);
-        $pending = array_filter(PendingUpdates::rows(true), fn ($row) => ! in_array($row->slug, $heldSlugs, true));
-
         if (! empty($held)) {
             $this->notifyAdmins('FeinwerkMarketplaceConnector_dbheld', 'FeinwerkMarketplaceConnector_DbHeldNotice', $held, Notification::CONTEXT_WARNING);
         }
-        if (! empty($pending) && $informing) {   // the menu badge and the Manage tab still show them
+        // The menu badge and the Manage tab still show them; the connector's own screen lists them on its Tasks tab.
+        if (! $informing || Piwik::getModule() === 'FeinwerkMarketplaceConnector') {
+            return;
+        }
+        $heldSlugs = array_map(fn ($row) => $row->slug, $held);
+        $pending = array_filter(PendingUpdates::rows(true), fn ($row) => ! in_array($row->slug, $heldSlugs, true));
+        if (! empty($pending)) {
             $this->notifyAdmins('FeinwerkMarketplaceConnector_updates', 'FeinwerkMarketplaceConnector_UpdatesNotice', $pending, Notification::CONTEXT_INFO);
         }
     }
@@ -540,10 +546,13 @@ class FeinwerkMarketplaceConnector extends \Piwik\Plugin
             if ($pending !== null) {
                 $major = htmlspecialchars((string) ($pending['to_major'] ?? ''), ENT_QUOTES, 'UTF-8');
                 $message = Piwik::translate('FeinwerkMarketplaceConnector_SwapPendingNotice', [htmlspecialchars(Version::VERSION, ENT_QUOTES, 'UTF-8')]);
+                if (! InternetFeatures::enabled()) {   // the hourly task does not switch them then
+                    $message .= ' '.htmlspecialchars(Piwik::translate('FeinwerkMarketplaceConnector_SwapInternetOff'), ENT_QUOTES, 'UTF-8');
+                }
                 $waiting = $this->stillWaiting((array) ($result['waiting'] ?? []), (int) ($pending['since'] ?? 0));
                 // The Tasks tab lists the pending switch with its own "Switch now" button: the
                 // notice comes there only when it names plugins still waiting for their build.
-                // Not in Matomo for WordPress: its Tasks tab has no switch item (Controller::withoutWordPressItems).
+                // Not in Matomo for WordPress: its Tasks tab has no switch item (StatusReport::taskItems).
                 if ($waiting === [] && Piwik::getModule() === 'FeinwerkMarketplaceConnector' && Piwik::getAction() === 'tasks'
                     && ! MatomoForWordPress::detected()) {
                     $pending = null;

@@ -125,6 +125,11 @@
         </form>
       </div>
 
+      <!-- Matomo's internet features are off: nothing happens by itself, a click still works. -->
+      <div class="fwmc-note" v-if="isInternetOff">
+        {{ translate('FeinwerkMarketplaceConnector_InternetOffNote') }}
+      </div>
+
       <div class="fwmc-note" v-if="refreshError">
         <template v-if="refreshErrorKind === 'offline'">
           {{ translate('FeinwerkMarketplaceConnector_OfflineNote') }}
@@ -284,6 +289,8 @@ export default defineComponent({
     formNonce: { type: String, required: true },
     lastUpdated: String,
     refreshError: String,
+    // [General] enable_internet_features = 0; vue-entry hands it over as a string.
+    internetOff: { type: [Boolean, String], default: false },
     refreshErrorKind: String,
     // The connector's own plugin name: it is listed in the marketplace (so it can update itself)
     // but shown as a banner, not as a card.
@@ -450,6 +457,9 @@ export default defineComponent({
     },
     isConnected(): boolean {
       return this.connected === true || this.connected === 'true' || this.connected === '1';
+    },
+    isInternetOff(): boolean {
+      return this.internetOff === true || this.internetOff === 'true';
     },
     browseRows(): any[] {
       return (this.rows as any[]).filter((r) => r.slug !== this.selfSlug);

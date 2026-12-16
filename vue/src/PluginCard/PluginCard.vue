@@ -21,7 +21,11 @@
       <p class="fwmc-card-desc" v-if="row.description">{{ row.description }}</p>
       <div class="fwmc-card-foot">
         <span class="fwmc-meta" v-if="row.category">{{ categoryLabel || row.category }}</span>
-        <span class="fwmc-price" v-if="row.priceFrom">{{ priceFromText(row.priceFrom) }}</span>
+        <!-- A bought licence: no price any more (a trial keeps it: it can still be bought). -->
+        <span class="fwmc-badge fwmc-badge--license-ok" v-if="licensed">
+          {{ translate('FeinwerkMarketplaceConnector_LicenseActive') }}
+        </span>
+        <span class="fwmc-price" v-else-if="row.priceFrom">{{ priceFromText(row.priceFrom) }}</span>
         <span class="fwmc-meta fwmc-card-na" v-if="row.availableHere === false">
           {{ translate('FeinwerkMarketplaceConnector_NotAvailableHere') }}
         </span>
@@ -79,6 +83,9 @@ export default defineComponent({
   computed: {
     monogram(): string {
       return (this.row.displayName || '?').trim().charAt(0).toUpperCase();
+    },
+    licensed(): boolean {
+      return !!this.row.license && this.row.license.trial !== true;
     },
     tierLabel(): string {
       return translate(this.row.tier === 'paid'

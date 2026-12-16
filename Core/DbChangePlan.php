@@ -11,15 +11,31 @@ final class DbChangePlan
 {
     /**
      * @param  ?string  $installed  installed version, null for a fresh install (Matomo runs no update files then)
-     * @param  list<string>  $installedColumns  log table columns the installed version already has ("log_visit.x")
-     * @return array{migrations: list<string>, columns: list<string>, note: ?string, heavy: bool}|null null when nothing
-     *                changes. heavy: raw data tables change (a new log table column, an update file the marketplace
-     *                lists in `major_migrations`; without that list every update file counts), so on a large instance
-     *                the update belongs on the console. Not heavy: only the plugin's own tables, a short step.
+     * @param  list<string>  $installedColumns  log table columns the installed version already has: definitions
+     *                ("log_visit.x VARCHAR(20) NULL", logColumnDefinition) or bare names ("log_visit.x", nothing to
+     *                compare a definition with then)
+     * @return array{migrations: list<string>, columns: list<string>, changed: list<string>, note: ?string, heavy: bool}|null
+     *                null when nothing changes. columns: new log table columns; changed: installed columns whose
+     *                definition the build changes (the store's `log_column_definitions`; "?" on both sides cannot be
+     *                compared and is not named, the unattended updates hold such an update by themselves). heavy:
+     *                raw data tables change (a new or changed log table column, an update file the marketplace lists in
+     *                `major_migrations`; without that list every update file counts), so on a large instance the
+     *                update belongs on the console. Not heavy: only the plugin's own tables, a short step.
      */
     public static function for(?string $installed, string $latest, mixed $dbChanges, array $installedColumns, mixed $note = null): ?array
     {
         $dbChanges = is_array($dbChanges) ? $dbChanges : [];
+        $installedNames = [];
+        $installedDefinitions = [];
+        foreach ($installedColumns as $entry) {
+            if (is_string($entry) && $entry !== '') {
+                $name = explode(' ', $entry, 2)[0];
+                $installedNames[] = $name;
+                if (str_contains($entry, ' ')) {
+                    $installedDefinitions[$name][] = $entry;
+                }
+            }
+        }
 
         $migrations = [];
         if ($installed !== null) {
@@ -32,14 +48,31 @@ final class DbChangePlan
 
         $columns = [];
         foreach ((array) ($dbChanges['log_columns'] ?? []) as $column) {
-            if (is_string($column) && preg_match('/^log_[a-z_]+\.[A-Za-z0-9_]+$/', $column) === 1 && ! in_array($column, $installedColumns, true)) {
+            if (is_string($column) && preg_match('/^log_[a-z_]+\.[A-Za-z0-9_]+$/', $column) === 1 && ! in_array($column, $installedNames, true)) {
                 $columns[] = $column;
             }
         }
 
+        // Newer stores also send each column's definition, so a changed one is seen too (and a column whose type is no
+        // literal, which `log_columns` lacks).
+        $changed = [];
+        foreach ((array) ($dbChanges['log_column_definitions'] ?? []) as $definition) {
+            if (! is_string($definition) || preg_match('/^(log_[a-z_]+\.[A-Za-z0-9_]+) (.+)$/', $definition, $m) !== 1) {
+                continue;
+            }
+            if (! in_array($m[1], $installedNames, true)) {
+                if (! in_array($m[1], $columns, true)) {
+                    $columns[] = $m[1];
+                }
+            } elseif (isset($installedDefinitions[$m[1]]) && ! in_array($definition, $installedDefinitions[$m[1]], true)) {
+                $changed[] = $m[1];   // "?" on both sides is unknown, no claim here; unattended updates hold it (Tasks)
+            }
+        }
+        $changed = array_values(array_unique($changed));
+
         $note = is_string($note) && trim($note) !== '' ? mb_substr(trim($note), 0, 1000) : null;
 
-        if ($migrations === [] && $columns === [] && $note === null) {
+        if ($migrations === [] && $columns === [] && $changed === [] && $note === null) {
             return null;
         }
         usort($migrations, 'version_compare');
@@ -47,9 +80,9 @@ final class DbChangePlan
         $major = $dbChanges['major_migrations'] ?? null;
         // The author's note is shown as written and keeps the dialog's serious wording, but it does not decide the
         // console step: a note often stays on a plugin for many releases.
-        $heavy = $columns !== [] || ($migrations !== [] && (! is_array($major) || array_intersect($migrations, $major) !== []));
+        $heavy = $columns !== [] || $changed !== [] || ($migrations !== [] && (! is_array($major) || array_intersect($migrations, $major) !== []));
 
-        return ['migrations' => $migrations, 'columns' => $columns, 'note' => $note, 'heavy' => $heavy];
+        return ['migrations' => $migrations, 'columns' => $columns, 'changed' => $changed, 'note' => $note, 'heavy' => $heavy];
     }
 
     /** "log_visit.<column>" for a dimension class that adds a log table column (same rule as the marketplace), else null. */

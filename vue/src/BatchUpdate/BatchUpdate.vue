@@ -122,16 +122,18 @@ interface Step {
 }
 
 interface Change {
-  migrations?: string[]; columns?: string[]; heavy?: boolean; note?: string|null;
+  migrations?: string[]; columns?: string[]; changed?: string[];
+  heavy?: boolean; note?: string|null;
 }
 
 function changesDatabase(row: PluginRow): boolean {
   const change = row.dbChange as Change|null|undefined;
-  return !!change && ((change.migrations || []).length > 0 || (change.columns || []).length > 0);
+  return !!change && ((change.migrations || []).length > 0 || (change.columns || []).length > 0
+    || (change.changed || []).length > 0);
 }
 
-// Raw data tables change (a new log table column or a major update file), not only the
-// plugin's own tables; a plan without the flag counts as heavy.
+// Raw data tables change (a new or changed log table column or a major update file), not
+// only the plugin's own tables; a plan without the flag counts as heavy.
 function changesRawData(row: PluginRow): boolean {
   return changesDatabase(row) && (row.dbChange as Change).heavy !== false;
 }

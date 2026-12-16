@@ -166,16 +166,16 @@ final class InstalledMarketplacePlugins
     }
 
     /**
-     * logColumns() for every installed plugin of the list.
+     * logColumnDefinitions() for every installed plugin of the list (DbChangePlan compares names and definitions).
      *
      * @param  list<array<mixed>>  $available
      * @return array<string, list<string>>
      */
-    public static function allLogColumns(array $available): array
+    public static function allLogColumnDefinitions(array $available): array
     {
         $result = [];
         foreach (array_keys(self::versions($available)) as $slug) {
-            $result[$slug] = self::logColumns($slug);
+            $result[$slug] = self::logColumnDefinitions($slug);
         }
 
         return $result;

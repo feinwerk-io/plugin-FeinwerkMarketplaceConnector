@@ -17,7 +17,7 @@
             <th>{{ translate('FeinwerkMarketplaceConnector_ColumnPlugin') }}</th>
             <th>{{ translate('FeinwerkMarketplaceConnector_ColumnLicense') }}</th>
             <th>{{ translate('FeinwerkMarketplaceConnector_ColumnInstalled') }}</th>
-            <th></th>
+            <th v-if="hasActions"></th>
           </tr>
         </thead>
         <tbody>
@@ -52,9 +52,13 @@
               <span v-else>-</span>
             </td>
             <td>
-              {{ row.installedVersion || translate('FeinwerkMarketplaceConnector_NotInstalled') }}
+              <template v-if="row.installedVersion">{{ row.installedVersion }}</template>
+              <span v-else class="fwmc-badge fwmc-status--not_installed">
+                {{ translate('FeinwerkMarketplaceConnector_StatusNotInstalled') }}
+              </span>
             </td>
-            <td>
+            <!-- Only when a row has a button: an empty column cut the table's edge on a phone. -->
+            <td v-if="hasActions">
               <LicenseActions
                 v-if="licensingAvailable && row.needsLicense && row.licenseClaimable"
                 kind="claim"
@@ -114,6 +118,10 @@ export default defineComponent({
   computed: {
     paid(): PluginRow[] {
       return this.rows.filter((r) => r.tier === 'paid' || r.needsLicense || r.license);
+    },
+    hasActions(): boolean {
+      return this.licensingAvailable === true
+        && this.paid.some((r) => r.needsLicense || trialRunning(r.license));
     },
     safeAccountUrl(): string {
       return /^https?:\/\//i.test(this.accountUrl) ? this.accountUrl : '';

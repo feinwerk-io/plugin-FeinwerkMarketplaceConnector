@@ -72,14 +72,16 @@ final class ZipFiles
      * Name and version from the plugin.json of a plugin ZIP ("<Name>/plugin.json", or at the top), null when there is
      * none or it is not valid.
      *
-     * @return array{name: string, version: string}|null
+     * @return array{name: string, version: string, require: array<string, string>}|null
      */
     public static function manifest(string $zipBytes, ?string $tmpDir = null): ?array
     {
         foreach (self::matching($zipBytes, '#^(?:[^/]+/)?plugin\.json$#', $tmpDir) as $json) {
             $data = json_decode($json, true);
             if (is_array($data) && is_string($data['name'] ?? null) && is_string($data['version'] ?? null)) {
-                return ['name' => $data['name'], 'version' => $data['version']];
+                $require = is_array($data['require'] ?? null) ? array_filter($data['require'], 'is_string') : [];
+
+                return ['name' => $data['name'], 'version' => $data['version'], 'require' => $require];
             }
         }
 

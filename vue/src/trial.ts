@@ -15,8 +15,10 @@ export default function trialLabel(
   if (!license || license.trial !== true || !license.valid_until) {
     return '';
   }
-  const day = String(license.valid_until).slice(0, 10);
-  const end = Date.parse(`${day}T00:00:00Z`);
+  const value = String(license.valid_until);
+  const day = value.slice(0, 10);
+  // A full timestamp counts to its time of day, a bare date (older stores) to 00:00 UTC.
+  const end = Date.parse(/^\d{4}-\d{2}-\d{2}T/.test(value) ? value : `${day}T00:00:00Z`);
   if (Number.isNaN(end)) {
     return '';
   }

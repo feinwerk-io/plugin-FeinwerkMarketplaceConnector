@@ -16,7 +16,9 @@ __Is it safe to install plugins this way?__
 
 Every plugin comes over HTTPS from plugins.feinwerk.io and is checked against its SHA-256 checksum before Matomo's own
 plugin installer puts it in place. Only super users can install, update or buy licenses. Updates that change the
-database are never installed automatically, and you are only offered versions that fit your Matomo and PHP version.
+database are never installed automatically (the one exception: after a Matomo major update the connector installs your
+Feinwerk plugins' builds for the new version, and Matomo's own update runs their database changes), and you are only
+offered versions that fit your Matomo and PHP version.
 As with every plugin, keep a backup before large updates.
 
 __What data leaves my server?__
@@ -41,8 +43,9 @@ log in or sign up, pick the instance, and you are back in Matomo.
 __Does the connector slow down Matomo?__
 
 No. It checks for updates once a day in Matomo's scheduled tasks (after a free trial ended, it fetches the plugin list
-once an hour for up to 30 days) and sends nothing beyond the cases listed in the description. The Feinwerk Plugins screen loads only when an administrator opens it, and the connector does not touch
-tracking.
+once an hour for up to 30 days) and sends nothing beyond the cases listed in the description. Its texts load only on its
+own pages and, for the recommendation card, on the Administration home; its script and style come with Matomo's shared
+files, which the browser keeps in its cache. The connector does not touch tracking.
 
 __What happens when a license runs out?__
 
@@ -93,7 +96,8 @@ version and switches on again what was active before. Plugins without a build ye
 __An update says it needs a database update. What do I do?__
 
 Run it on the Matomo update page that opens, or on large instances on the console with the command the connector
-shows. Updates that change the database are never installed automatically.
+shows. Updates that change the database are never installed automatically, except the builds for a new Matomo major
+version, which the connector installs after the Matomo update.
 
 __How do I update the connector?__
 

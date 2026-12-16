@@ -1,7 +1,7 @@
 ## Getting started
 
-1. Install and activate Feinwerk Connector from the Matomo Marketplace (**Administration › Platform › Marketplace**,
-   search for "Feinwerk"):
+1. Install and activate Feinwerk Connector (listed there as Feinwerk Marketplace Connector) from the Matomo Marketplace
+   (**Administration › Platform › Marketplace**, search for "Feinwerk"):
    no file upload, no FTP, no change to config files.
 2. Open **Administration › Feinwerk Plugins** and click **Connect with Feinwerk account**. Log in on
    plugins.feinwerk.io, pick or create the instance for this Matomo, and you are back in Matomo, connected.
@@ -46,5 +46,7 @@ The same on the command line, for example on a large Matomo or in a script:
 
 ## Data
 
-Before you connect, the connector sends nothing. What it sends afterwards, and when, is listed in the plugin
-description under "What is sent to Feinwerk, and when".
+Before you connect, the connector sends nothing, unless you click "Show Feinwerk plugins": that asks plugins.feinwerk.io
+for the public list of plugins, with the interface language, no instance token and no data about your websites or
+users. What it sends after connecting, and when, is listed
+in the plugin description under "What is sent to Feinwerk, and when".

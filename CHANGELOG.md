@@ -1,5 +1,41 @@
 # Changelog
 
+## 5.14.0
+
+- An automatic update that needs a newer version of another plugin (for example Sentinel Pro needing a newer Sentinel)
+  waits until that plugin is updated, instead of being downloaded and refused again every day.
+- The help of the automatic updates setting now says that betas and plugins without a license are not updated
+  automatically, and the FAQ and documentation say exactly what is sent before connecting and when updates with
+  database changes are installed.
+- A read-only API for scripts and AI assistants: `FeinwerkMarketplaceConnector.getStatus`, `getPlugins`, `getTasks`
+  and `getLicenses` (super users only; nothing is sent to Feinwerk for them). The console's `status --json` gains the
+  same new fields.
+- A shorter Manage tab: installed plugins come first, those that need you at the top, then the plugins not installed
+  under their own heading. One Version column ("5.5.0 → 5.6.0" for an update), no tier column, one line of
+  description.
+- The plugin window shows the licence state right next to its button. With a bought licence the plans are folded,
+  and a plugin without plans or features uses the full width for its text.
+- Matomo's own switch for internet features is respected: with `enable_internet_features = 0` there is no automatic
+  update check, no automatic update and no automatic switch after a Matomo update; those, and new pictures, happen only
+  when you click, for example on "Refresh list" or "Switch now". The Feinwerk Plugins screen says so.
+- On the Feinwerk Plugins screen the update notice no longer repeats what the Tasks tab lists right below it.
+- Switching recommendations off now also keeps the other Feinwerk plugins' banners off the Administration home page.
+- With `promotions = 0` in config.ini.php the two promotion checkboxes under General settings show as off and locked,
+  with a short note; the choice saved there stays for when that line is removed.
+- Discover shows "License active" instead of the price for plugins with a bought licence.
+- The connector calls itself "Feinwerk Connector" everywhere in its texts.
+- The database dialog before an update also names columns of Matomo's raw data tables that the update changes, once
+  the Feinwerk store sends them; such updates also wait for a click in Matomo for WordPress.
+- Licenses tab: not installed plugins carry the usual badge, and on a phone there is no empty column any more. In the
+  plugin window "Matomo ≥ 6.0.0" stays on one line.
+- Feinwerk plugins that recommend other Feinwerk plugins now show only what the Feinwerk store recommends for this
+  Matomo once it is connected, and nothing when there is nothing left to recommend.
+- Automatic updates look for database changes only in the plugin's own folders, as Matomo does: a library inside a
+  plugin that has folders of the same name no longer holds its updates back.
+- A trial's "days left" counts to the exact end time once the Feinwerk store sends it, so it matches the store and
+  the plugins' own notes.
+- Italian texts use the Italian quotation marks «…».
+
 ## 5.13.0
 
 - Easier to read main buttons: the button for the main action on the connector's screens now uses a darker shade of

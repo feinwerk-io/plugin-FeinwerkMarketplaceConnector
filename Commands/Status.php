@@ -7,6 +7,7 @@ use Piwik\Plugins\FeinwerkMarketplaceConnector\ConsoleSupport;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\ConsoleCommand as ConsoleLine;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\PendingUpdates;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\PluginOperations;
+use Piwik\Plugins\FeinwerkMarketplaceConnector\StatusReport;
 
 /** The Manage tab on the console: installed and latest versions, status, licenses, database updates. */
 class Status extends ConsoleCommand
@@ -30,26 +31,17 @@ class Status extends ConsoleCommand
         $list = PluginOperations::cache()->ensurePopulated(); // fetches only when no list is stored yet
         $rows = PluginOperations::rows($list);
         $pending = PluginOperations::pendingComponents();
-        $held = array_map(fn ($row) => $row->slug.' '.$row->latestVersion, PendingUpdates::heldForDatabase());
+        $heldRows = PendingUpdates::heldForDatabase();
+        $held = array_map(fn ($row) => $row->slug.' '.$row->latestVersion, $heldRows);
+        $heldSlugs = array_map(fn ($row) => $row->slug, $heldRows);
 
         if ($this->getInput()->getOption('json')) {
             $out->writeln((string) json_encode([
                 'connected' => true,
                 'fetchedAt' => $list->fetchedAt ? date('c', $list->fetchedAt) : null,
                 'error' => $list->errorKind,
-                'plugins' => array_map(fn ($row) => [
-                    'plugin' => $row->slug,
-                    'name' => $row->displayName,
-                    'installed' => $row->installedVersion,
-                    'latest' => $row->latestVersion,
-                    'status' => $row->status,
-                    'activated' => $row->installedVersion !== null && ! $row->inactive,
-                    'developmentCheckout' => $row->devCheckout,
-                    'switchPending' => $row->switching,
-                    'needsLicense' => $row->needsLicense,
-                    'license' => $row->license,
-                    'databaseUpdate' => $row->dbChange !== null,
-                ], $rows),
+                // the same shape as the HTTP API's FeinwerkMarketplaceConnector.getPlugins
+                'plugins' => array_map(fn ($row) => StatusReport::plugin($row, $heldSlugs), $rows),
                 'pendingDatabaseUpdate' => $pending,
                 'heldBack' => $held,
             ], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));

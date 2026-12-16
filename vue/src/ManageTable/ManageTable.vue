@@ -26,166 +26,174 @@
               </label>
             </th>
             <th>{{ translate('FeinwerkMarketplaceConnector_ColumnPlugin') }}</th>
-            <th class="fwmc-col-wide">
-              {{ translate('FeinwerkMarketplaceConnector_ColumnTier') }}
-            </th>
             <th>{{ translate('FeinwerkMarketplaceConnector_ColumnLicense') }}</th>
-            <th>{{ translate('FeinwerkMarketplaceConnector_ColumnInstalled') }}</th>
-            <th class="fwmc-col-wide">
-              {{ translate('FeinwerkMarketplaceConnector_ColumnLatest') }}
-            </th>
+            <th>{{ translate('FeinwerkMarketplaceConnector_ColumnVersion') }}</th>
             <th>{{ translate('FeinwerkMarketplaceConnector_ColumnStatus') }}</th>
             <th></th>
           </tr>
         </thead>
         <tbody>
-          <tr v-for="row in rows" :key="row.slug">
-            <td v-if="batchCandidates.length > 1" class="fwmc-select">
-              <label v-if="canBatch(row)">
-                <input
-                  v-model="selected"
-                  type="checkbox"
-                  :value="row.slug"
-                  :aria-label="translate(
-                    'FeinwerkMarketplaceConnector_BatchSelect',
-                    row.displayName,
-                  )"
-                />
-                <span></span>
-              </label>
-            </td>
-            <td>
-              <div class="fwmc-plugin-cell">
-                <span class="fwmc-avatar" aria-hidden="true">{{ monogram(row.displayName) }}</span>
-                <div>
-                  <div class="fwmc-name">{{ row.displayName }}</div>
-                  <div class="fwmc-desc" v-if="row.description">{{ row.description }}</div>
-                  <a
-                    v-if="row.url"
-                    :href="row.url"
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    class="fwmc-learn"
-                  >
-                    {{ translate('FeinwerkMarketplaceConnector_LearnMore') }} ↗
-                  </a>
+          <!-- Installed plugins first, those that need the admin at the top; then the others
+               under their own heading. -->
+          <template v-for="group in groups" :key="group.key">
+            <tr v-if="group.heading" class="fwmc-group">
+              <th :colspan="columnCount" scope="rowgroup">{{ group.heading }}</th>
+            </tr>
+            <tr v-for="row in group.rows" :key="row.slug">
+              <td v-if="batchCandidates.length > 1" class="fwmc-select">
+                <label v-if="canBatch(row)">
+                  <input
+                    v-model="selected"
+                    type="checkbox"
+                    :value="row.slug"
+                    :aria-label="translate(
+                      'FeinwerkMarketplaceConnector_BatchSelect',
+                      row.displayName,
+                    )"
+                  />
+                  <span></span>
+                </label>
+              </td>
+              <td class="fwmc-col-plugin">
+                <div class="fwmc-plugin-cell">
+                  <span class="fwmc-avatar" aria-hidden="true">
+                    {{ monogram(row.displayName) }}
+                  </span>
+                  <div>
+                    <div class="fwmc-name">{{ row.displayName }}</div>
+                    <div class="fwmc-desc" v-if="row.description" :title="row.description">
+                      {{ row.description }}
+                    </div>
+                    <a
+                      v-if="row.url"
+                      :href="row.url"
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      class="fwmc-learn"
+                    >
+                      {{ translate('FeinwerkMarketplaceConnector_LearnMore') }} ↗
+                    </a>
+                  </div>
                 </div>
-              </div>
-            </td>
-            <td class="fwmc-col-wide">
-              <span class="fwmc-badge" :class="'fwmc-badge--' + row.tier">
-                {{ tierLabel(row.tier) }}
-              </span>
-            </td>
-            <td>
-              <span v-if="row.license && trialText(row)" class="fwmc-badge fwmc-badge--trial">
-                {{ trialText(row) }}
-              </span>
-              <span v-else-if="row.license" class="fwmc-badge fwmc-badge--license-ok">
-                {{ translate('FeinwerkMarketplaceConnector_LicenseActive') }}
-                <template v-if="row.license.valid_until">
-                  · {{ translate(
-                    'FeinwerkMarketplaceConnector_LicenseUntil',
-                    formatDay(row.license.valid_until),
+              </td>
+              <td>
+                <span v-if="row.license && trialText(row)" class="fwmc-badge fwmc-badge--trial">
+                  {{ trialText(row) }}
+                </span>
+                <span v-else-if="row.license" class="fwmc-badge fwmc-badge--license-ok">
+                  {{ translate('FeinwerkMarketplaceConnector_LicenseActive') }}
+                  <template v-if="row.license.valid_until">
+                    · {{ translate(
+                      'FeinwerkMarketplaceConnector_LicenseUntil',
+                      formatDay(row.license.valid_until),
+                    ) }}
+                  </template>
+                </span>
+                <span
+                  v-else-if="row.needsLicense && row.trialEndedOn"
+                  class="fwmc-badge fwmc-badge--license-missing"
+                >
+                  {{ translate(
+                    'FeinwerkMarketplaceConnector_TrialEnded',
+                    formatDay(row.trialEndedOn),
                   ) }}
+                </span>
+                <span v-else-if="row.needsLicense" class="fwmc-badge fwmc-badge--license-missing">
+                  {{ translate('FeinwerkMarketplaceConnector_NoLicense') }}
+                </span>
+                <span v-else-if="row.tier !== 'paid'" class="fwmc-meta">
+                  {{ tierLabel(row.tier) }}
+                </span>
+                <span v-else>-</span>
+              </td>
+              <td class="fwmc-version">
+                <template v-if="row.installedVersion">{{ row.installedVersion }}</template>
+                <template v-if="row.installedVersion && row.status === 'update_available'">
+                  →
                 </template>
-              </span>
-              <span
-                v-else-if="row.needsLicense && row.trialEndedOn"
-                class="fwmc-badge fwmc-badge--license-missing"
-              >
-                {{ translate(
-                  'FeinwerkMarketplaceConnector_TrialEnded',
-                  formatDay(row.trialEndedOn),
-                ) }}
-              </span>
-              <span v-else-if="row.needsLicense" class="fwmc-badge fwmc-badge--license-missing">
-                {{ translate('FeinwerkMarketplaceConnector_NoLicense') }}
-              </span>
-              <span v-else>-</span>
-            </td>
-            <td>{{ row.installedVersion || '-' }}</td>
-            <td class="fwmc-col-wide">
-              {{ row.latestVersion || '-' }}
-              <span
-                v-if="row.beta"
-                class="fwmc-badge fwmc-badge--beta"
-                :title="translate('FeinwerkMarketplaceConnector_BetaHint')"
-              >{{ translate('FeinwerkMarketplaceConnector_Beta') }}</span>
-            </td>
-            <td>
-              <!-- The status says it, not only the action cell. -->
-              <span
-                v-if="row.switching"
-                class="fwmc-badge fwmc-status--not_installed"
-                :title="translate('FeinwerkMarketplaceConnector_SwitchingHint')"
-              >{{ translate('FeinwerkMarketplaceConnector_Switching') }}</span>
-              <span v-else class="fwmc-badge" :class="'fwmc-status--' + row.status">
-                {{ statusLabel(row.status) }}
-              </span>
-              <span
-                v-if="row.inactive"
-                class="fwmc-badge fwmc-status--inactive"
-                :title="translate('FeinwerkMarketplaceConnector_StatusInactiveHint')"
-              >{{ translate('FeinwerkMarketplaceConnector_StatusInactive') }}</span>
-            </td>
-            <td>
-              <InstallForm
-                v-if="actionFor(row)"
-                :action-url="actionUrl(row)"
-                :nonce="nonce"
-                :slug="row.slug"
-                :version="row.latestVersion || ''"
-                :label="actionFor(row) || ''"
-                :plugin-name="row.displayName"
-                :is-update="row.status === 'update_available'"
-                :quiet="row.status !== 'update_available'"
-                :db-change="row.dbChange || null"
-                :held="dbHeld.includes(row.slug) && row.status === 'update_available'"
-              />
-              <LicenseActions
-                v-else-if="licensingAvailable && row.licenseClaimable"
-                kind="claim"
-                :url="claimUrl"
-                :nonce="nonce"
-                :slug="row.slug"
-              />
-              <!-- The free trial first and filled when there is one, buying as the quiet second
-                   button, as on the Licenses tab and in the plugin window. -->
-              <div v-else-if="canBuy(row)" class="fwmc-actions">
+                <template v-if="!row.installedVersion || row.status === 'update_available'">
+                  {{ row.latestVersion || '-' }}
+                </template>
+                <span
+                  v-if="row.beta"
+                  class="fwmc-badge fwmc-badge--beta"
+                  :title="translate('FeinwerkMarketplaceConnector_BetaHint')"
+                >{{ translate('FeinwerkMarketplaceConnector_Beta') }}</span>
+              </td>
+              <td>
+                <!-- The status says it, not only the action cell. -->
+                <span
+                  v-if="row.switching"
+                  class="fwmc-badge fwmc-status--not_installed"
+                  :title="translate('FeinwerkMarketplaceConnector_SwitchingHint')"
+                >{{ translate('FeinwerkMarketplaceConnector_Switching') }}</span>
+                <span v-else class="fwmc-badge" :class="'fwmc-status--' + row.status">
+                  {{ statusLabel(row.status) }}
+                </span>
+                <span
+                  v-if="row.inactive"
+                  class="fwmc-badge fwmc-status--inactive"
+                  :title="translate('FeinwerkMarketplaceConnector_StatusInactiveHint')"
+                >{{ translate('FeinwerkMarketplaceConnector_StatusInactive') }}</span>
+              </td>
+              <td>
+                <InstallForm
+                  v-if="actionFor(row)"
+                  :action-url="actionUrl(row)"
+                  :nonce="nonce"
+                  :slug="row.slug"
+                  :version="row.latestVersion || ''"
+                  :label="actionFor(row) || ''"
+                  :plugin-name="row.displayName"
+                  :is-update="row.status === 'update_available'"
+                  :quiet="row.status !== 'update_available'"
+                  :db-change="row.dbChange || null"
+                  :held="dbHeld.includes(row.slug) && row.status === 'update_available'"
+                />
                 <LicenseActions
-                  v-if="row.trialAvailable && trialUrl"
-                  kind="trial"
-                  :url="trialUrl"
+                  v-else-if="licensingAvailable && row.licenseClaimable"
+                  kind="claim"
+                  :url="claimUrl"
                   :nonce="nonce"
                   :slug="row.slug"
                 />
-                <LicenseActions
-                  kind="buy"
-                  :url="buyUrl"
-                  :nonce="nonce"
-                  :slug="row.slug"
-                  :quiet="!!(row.trialAvailable && trialUrl)"
-                />
-              </div>
-              <a
-                v-else-if="row.inactive && activateUrl"
-                class="btn fwmc-primary"
-                :href="activateLink(activateUrl, row.slug)"
-                :title="translate('FeinwerkMarketplaceConnector_StatusInactiveHint')"
-              >{{ translate('FeinwerkMarketplaceConnector_Activate') }}</a>
-              <span
-                v-else-if="row.devCheckout && row.status === 'update_available'"
-                class="fwmc-badge fwmc-status--not_installed"
-                :title="translate('FeinwerkMarketplaceConnector_DevCheckoutHint')"
-              >
-                {{ translate('FeinwerkMarketplaceConnector_DevCheckout') }}
-              </span>
-              <span v-else-if="!row.latestVersion" class="fwmc-meta">
-                {{ translate('FeinwerkMarketplaceConnector_NoVersionYet') }}
-              </span>
-            </td>
-          </tr>
+                <!-- The free trial first and filled when there is one, buying as the quiet second
+                     button, as on the Licenses tab and in the plugin window. -->
+                <div v-else-if="canBuy(row)" class="fwmc-actions">
+                  <LicenseActions
+                    v-if="row.trialAvailable && trialUrl"
+                    kind="trial"
+                    :url="trialUrl"
+                    :nonce="nonce"
+                    :slug="row.slug"
+                  />
+                  <LicenseActions
+                    kind="buy"
+                    :url="buyUrl"
+                    :nonce="nonce"
+                    :slug="row.slug"
+                    :quiet="!!(row.trialAvailable && trialUrl)"
+                  />
+                </div>
+                <a
+                  v-else-if="row.inactive && activateUrl"
+                  class="btn fwmc-primary"
+                  :href="activateLink(activateUrl, row.slug)"
+                  :title="translate('FeinwerkMarketplaceConnector_StatusInactiveHint')"
+                >{{ translate('FeinwerkMarketplaceConnector_Activate') }}</a>
+                <span
+                  v-else-if="row.devCheckout && row.status === 'update_available'"
+                  class="fwmc-badge fwmc-status--not_installed"
+                  :title="translate('FeinwerkMarketplaceConnector_DevCheckoutHint')"
+                >
+                  {{ translate('FeinwerkMarketplaceConnector_DevCheckout') }}
+                </span>
+                <span v-else-if="!row.latestVersion" class="fwmc-meta">
+                  {{ translate('FeinwerkMarketplaceConnector_NoVersionYet') }}
+                </span>
+              </td>
+            </tr>
+          </template>
         </tbody>
       </table>
     </div>
@@ -238,6 +246,32 @@ export default defineComponent({
       if (this.wordpress === true) return [];
       return this.rows.filter((r) => canBatch(r, this.selfSlug));
     },
+    // The installed plugins, those that need the admin first (an update, a missing licence, an
+    // inactive plugin), else in the store's order; then the plugins not installed here.
+    groups(): { key: string, heading: string, rows: Row[] }[] {
+      const installed = this.rows.filter((r) => r.installedVersion !== null);
+      const rank = (r: Row) => (this.needsAdmin(r) ? 0 : 1);
+      const sorted = installed
+        .map((r, i) => ({ r, i }))
+        .sort((a, b) => rank(a.r) - rank(b.r) || a.i - b.i)
+        .map((x) => x.r);
+      const others = this.rows.filter((r) => r.installedVersion === null);
+      const groups = [{ key: 'installed', heading: '', rows: sorted }];
+      if (others.length) {
+        groups.push({
+          key: 'other',
+          heading: translate(
+            'FeinwerkMarketplaceConnector_ManageNotInstalled',
+            String(others.length),
+          ),
+          rows: others,
+        });
+      }
+      return groups;
+    },
+    columnCount(): number {
+      return this.batchCandidates.length > 1 ? 6 : 5;
+    },
     allSelected(): boolean {
       const all = this.batchCandidates.length;
       return all > 0 && this.selected.length === all;
@@ -275,6 +309,9 @@ export default defineComponent({
       return this.licensingAvailable && !row.licenseClaimable
         && ((row.needsLicense && !row.license) || trialRunning(row.license))
         && !!row.latestVersion && !row.devCheckout;
+    },
+    needsAdmin(row: Row): boolean {
+      return this.actionFor(row) !== null || !!row.inactive || (row.needsLicense && !row.license);
     },
     actionFor(row: Row): string|null {
       if (!row.latestVersion) return null;

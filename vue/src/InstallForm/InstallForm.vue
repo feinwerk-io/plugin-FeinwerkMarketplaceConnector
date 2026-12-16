@@ -48,6 +48,7 @@
             <ul v-if="dbChange">
               <li v-if="dbChange.migrations.length">{{ migrationsText }}</li>
               <li v-if="dbChange.columns.length">{{ columnsText }}</li>
+              <li v-if="changedColumns.length">{{ changedText }}</li>
               <li v-if="dbChange.note">{{ dbChange.note }}</li>
             </ul>
             <p class="fwmc-dbdialog-duration">
@@ -209,12 +210,13 @@ export default defineComponent({
     serious(): boolean {
       return this.heavy || !!this.dbChange?.note;
     },
-    // The console way only matters when Matomo really runs something: update files or new
-    // log columns (a plan with only the author's note needs no core:update).
+    // The console way only matters when Matomo really runs something: update files, new or
+    // changed log columns (a plan with only the author's note needs no core:update).
     large(): boolean {
       const change = this.dbChange;
       return !!this.info?.large && this.heavy && !!change
-        && (change.migrations.length > 0 || change.columns.length > 0);
+        && (change.migrations.length > 0 || change.columns.length > 0
+          || this.changedColumns.length > 0);
     },
     // A fresh install whose dimensions add log table columns: on a large instance the
     // ALTER TABLE runs on the console.
@@ -235,6 +237,15 @@ export default defineComponent({
     migrationsText(): string {
       const versions = (this.dbChange?.migrations || []).join(', ');
       return translate('FeinwerkMarketplaceConnector_DbChangeMigrations', versions);
+    },
+    changedColumns(): string[] {
+      return this.dbChange?.changed || [];
+    },
+    changedText(): string {
+      return translate(
+        'FeinwerkMarketplaceConnector_DbChangeColumnsChanged',
+        this.changedColumns.join(', '),
+      );
     },
     columnsText(): string {
       const columns = (this.dbChange?.columns || []).join(', ');

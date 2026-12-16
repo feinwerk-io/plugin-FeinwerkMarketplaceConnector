@@ -6,6 +6,8 @@
 export interface DbChange {
   migrations: string[];
   columns: string[];
+  // installed log table columns whose definition the build changes (missing from older servers)
+  changed?: string[];
   note: string|null;
   heavy?: boolean;
 }

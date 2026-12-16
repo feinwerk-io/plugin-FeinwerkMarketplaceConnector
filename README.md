@@ -36,7 +36,7 @@ with description, screenshots and plans. For example:
 ### Get started in 3 steps
 
 1. In your Matomo, open **Administration › Platform › Marketplace**, search for "Feinwerk", and install and activate
-   **Feinwerk Marketplace Connector**.
+   **Feinwerk Connector** (listed there as Feinwerk Marketplace Connector).
 2. Open **Administration › Feinwerk Plugins**. Click **Show Feinwerk plugins** to look around without an account, or
    **Connect with Feinwerk account** to connect this Matomo with a free account on plugins.feinwerk.io.
 3. Open a plugin on **Discover** and click **Install**.
@@ -86,6 +86,13 @@ Once connected, the connector talks to plugins.feinwerk.io:
 - **When you answer the feedback question or send a bug report**: only what the form shows. A feedback vote carries
   no instance token.
 
+When Matomo's internet features are switched off (`enable_internet_features = 0` in the `[General]` section of
+config.ini.php), nothing of the above happens on its own: no daily or hourly request, no switch after a Matomo update and
+no plugin images. The connector then contacts plugins.feinwerk.io only when you click, for example on "Refresh list",
+"Switch now", Install or Update. The Feinwerk Plugins screen says so. In Matomo for WordPress, an automatic update that
+WordPress itself starts for a Feinwerk plugin already in its list of updates still downloads it; switch WordPress's
+automatic updates off for those plugins to avoid that.
+
 No visitor data and no reports are ever sent. Every request carries a fixed user agent instead of your browser's;
 Matomo's HTTP client adds the Matomo version to it. Once connected, requests also name the version of the connector.
 Recommendations and notices are built from the plugin list stored in this Matomo and send nothing.
@@ -102,7 +109,7 @@ Recommendations and notices are built from the plugin list stored in this Matomo
 ## Installation
 
 1. In Matomo, open **Administration › Platform › Marketplace**, search for "Feinwerk", and install and activate
-   Feinwerk Marketplace Connector.
+   Feinwerk Connector (listed there as Feinwerk Marketplace Connector).
    This is the easiest way: no file upload, no FTP, no change to config files.
    Without the Matomo Marketplace (for example when the Matomo server has no internet access to it), upload the ZIP from
    [plugins.feinwerk.io/connector/download](https://plugins.feinwerk.io/connector/download) under
@@ -124,8 +131,8 @@ Plugins screen works there too:
   also appear in WordPress's list of updates (update several at once there), and updates that change the database are
   left out of WordPress's automatic updates.
 - Free Feinwerk plugins listed on the Matomo Marketplace come from Matomo Analytics › Marketplace in WordPress.
-- Everything else shows "Install in WordPress" or "Update in WordPress": the connector never puts a second copy of a
-  plugin into Matomo's own plugin folder there.
+- Everything else shows "Install in WordPress" or "Update to <version> in WordPress": the connector never puts a second
+  copy of a plugin into Matomo's own plugin folder there.
 
 Your WordPress user needs the right to install plugins, and WordPress must be able to write to its plugin folder
 without FTP credentials. WordPress multisite networks are not supported yet: there every plugin is installed and
@@ -145,6 +152,26 @@ Run them like Matomo's own commands, for example `./console feinwerkmarketplacec
 
 Plugins are named by their technical name, for example `FeinwerkSearchReport`. The commands end with exit code 1 when
 something needs your attention.
+
+## API
+
+Four read-only methods of Matomo's HTTP API, for super users (for example with a super user's token). They answer from
+the plugin list the connector last fetched and from this Matomo, never contact plugins.feinwerk.io and change nothing;
+installs, updates and licenses stay on the Feinwerk Plugins screen and the console commands. Values are raw: versions,
+ISO dates, and fixed keys such as `update_available`.
+
+- `FeinwerkMarketplaceConnector.getStatus`: connected or not, when the list was fetched, counts of plugins, updates
+  and tasks.
+  `index.php?module=API&method=FeinwerkMarketplaceConnector.getStatus&format=json&token_auth=...`
+- `FeinwerkMarketplaceConnector.getPlugins`: every Feinwerk plugin with installed and latest version, status, license
+  and database change (the same fields as `status --json`).
+  `index.php?module=API&method=FeinwerkMarketplaceConnector.getPlugins&format=json&filter_limit=-1&token_auth=...`
+- `FeinwerkMarketplaceConnector.getTasks`: what needs an administrator, as on the Tasks tab.
+  `index.php?module=API&method=FeinwerkMarketplaceConnector.getTasks&format=json&filter_limit=-1&token_auth=...`
+- `FeinwerkMarketplaceConnector.getLicenses`: the paid plugins and their license on this Matomo.
+  `index.php?module=API&method=FeinwerkMarketplaceConnector.getLicenses&format=json&filter_limit=-1&token_auth=...`
+
+Lists are cut at 100 entries unless the request passes `filter_limit` (`-1` for all).
 
 ## Support
 

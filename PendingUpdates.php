@@ -52,7 +52,13 @@ final class PendingUpdates
             // An auto-apply plugin whose update was held back (database changes) needs an admin, and so does a beta:
             // the daily task never installs one.
             $betas = array_map(fn (PluginStatusRow $row) => $row->slug, array_filter($rows, fn (PluginStatusRow $row) => $row->beta));
-            $exclude = array_values(array_diff($exclude, array_keys(self::heldIn(UpdateMapper::updatesAvailable($rows))), $betas));
+            // ... and an update that waits for another plugin it needs (UnmetRequirements).
+            $offered = [];
+            foreach ($rows as $row) {
+                $offered[$row->slug] = (string) $row->latestVersion;
+            }
+            $exclude = array_values(array_diff($exclude, array_keys(self::heldIn(UpdateMapper::updatesAvailable($rows))), $betas,
+                UnmetRequirements::waiting($offered)));
 
             return UpdateMapper::updatesAvailable($rows, $exclude);
         } catch (\Throwable $e) {

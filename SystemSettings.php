@@ -72,24 +72,37 @@ class SystemSettings extends BaseSystemSettings
             $field->uiControl = FieldConfig::UI_CONTROL_CHECKBOX;
         });
 
-        $this->showRecommendations = $this->makeSetting('showRecommendations', true, FieldConfig::TYPE_BOOL, function (FieldConfig $field) {
+        $this->showRecommendations = $this->makePromotionSetting('showRecommendations', function (FieldConfig $field) {
             $field->title = Piwik::translate('FeinwerkMarketplaceConnector_SettingRecommendations');
             $field->description = Piwik::translate('FeinwerkMarketplaceConnector_SettingRecommendationsHelp');
-            if (Promotions::offInConfig()) {
-                $field->description .= ' '.Piwik::translate('FeinwerkMarketplaceConnector_SettingRecommendationsConfigOff');
-            }
-            $field->uiControl = FieldConfig::UI_CONTROL_CHECKBOX;
+            self::lockWhenConfigOff($field, 'FeinwerkMarketplaceConnector_SettingRecommendationsConfigOff');
         });
 
-        $this->showPromotions = $this->makeSetting('showPromotions', true, FieldConfig::TYPE_BOOL, function (FieldConfig $field) {
+        $this->showPromotions = $this->makePromotionSetting('showPromotions', function (FieldConfig $field) {
             $field->title = Piwik::translate('FeinwerkMarketplaceConnector_SettingPromotions');
             $field->description = Piwik::translate('FeinwerkMarketplaceConnector_SettingPromotionsHelp');
-            if (Promotions::offInConfig()) {
-                // The config switch wins: say so, or ticking the box would seem broken.
-                $field->description .= ' '.Piwik::translate('FeinwerkMarketplaceConnector_SettingPromotionsConfigOff');
-            }
-            $field->uiControl = FieldConfig::UI_CONTROL_CHECKBOX;
+            self::lockWhenConfigOff($field, 'FeinwerkMarketplaceConnector_SettingPromotionsConfigOff');
         });
+    }
+
+    /** A promotion checkbox, on by default; off and locked while the config switch is off (PromotionSetting). */
+    private function makePromotionSetting(string $name, callable $configure): PromotionSetting
+    {
+        $setting = new PromotionSetting($name, true, FieldConfig::TYPE_BOOL, $this->pluginName);
+        $setting->setConfigureCallback($configure);
+        $this->addSetting($setting);
+
+        return $setting;
+    }
+
+    /** The config switch wins: the box shows off and cannot be changed, and one line says why. */
+    private static function lockWhenConfigOff(FieldConfig $field, string $note): void
+    {
+        $field->uiControl = FieldConfig::UI_CONTROL_CHECKBOX;
+        if (Promotions::offInConfig()) {
+            $field->uiControlAttributes['disabled'] = 'disabled';
+            $field->description = Piwik::translate($note).' '.$field->description;   // the reason for the grey box first
+        }
     }
 
     /**

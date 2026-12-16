@@ -102,7 +102,7 @@ final class PluginOperations
             $installed,
             InstalledMarketplacePlugins::devCheckouts($cached->plugins),
             UpgradeWatcher::switching(array_keys($installed)),
-            InstalledMarketplacePlugins::allLogColumns($cached->plugins),
+            InstalledMarketplacePlugins::allLogColumnDefinitions($cached->plugins),
             InstalledMarketplacePlugins::inactive(array_keys($installed))
         );
     }

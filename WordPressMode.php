@@ -200,7 +200,7 @@ final class WordPressMode
             );
             $columns = [];
             foreach (array_keys($installed) as $slug) {
-                $columns[$slug] = InstalledMarketplacePlugins::logColumns((string) $slug);
+                $columns[$slug] = InstalledMarketplacePlugins::logColumnDefinitions((string) $slug);
             }
             // Current plugins too: WordPress gives them the auto-update toggle and "View details".
             $platform->saveUpdates(WordPressUpdates::withCurrent(WordPressUpdates::map($data, $installed, $columns), $installed,

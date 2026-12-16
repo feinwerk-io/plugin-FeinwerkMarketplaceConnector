@@ -147,9 +147,16 @@ final class WordPressUpdates
                 return true;
             }
         }
+        foreach ((array) ($changes['log_column_definitions'] ?? []) as $definition) {
+            // unreadable, or a type that is no literal and may have changed: not for an automatic run
+            if (! is_string($definition) || preg_match('/^log_[a-z_]+\.[A-Za-z0-9_]+ .+$/', $definition) !== 1
+                || str_ends_with($definition, ' '.DbChangePlan::UNKNOWN_TYPE)) {
+                return true;
+            }
+        }
         $plan = DbChangePlan::for($installed, $new, $changes, $installedColumns);
 
-        return $plan !== null && ($plan['migrations'] !== [] || $plan['columns'] !== []);
+        return $plan !== null && ($plan['migrations'] !== [] || $plan['columns'] !== [] || $plan['changed'] !== []);
     }
 
     /**

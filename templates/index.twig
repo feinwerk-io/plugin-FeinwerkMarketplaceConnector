@@ -7,6 +7,7 @@
     form-nonce="{{ nonce }}"
     last-updated="{{ lastUpdated|default('') }}"
     refresh-error="{{ refreshError|default('') }}"
+    internet-off="{{ internetOff ? 'true' : 'false' }}"
     refresh-error-kind="{{ refreshErrorKind|default('') }}"
     self-slug="{{ selfSlug }}"
     db-held="{{ dbHeld|default([])|json_encode }}"

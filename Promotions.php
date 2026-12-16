@@ -127,6 +127,21 @@ final class Promotions
     }
 
     /**
+     * Shared interface for the promotion placements of the other Feinwerk plugins: true when the recommendations above
+     * come from the store's own list, so an empty answer means the store has nothing to recommend on this Matomo (show
+     * nothing then, not a built-in list). True when promotions are on, this Matomo is connected and the plugin list has
+     * been fetched; it does not depend on the current user. From the cached list only, never a request, never throws.
+     */
+    public static function storeListAvailable(): bool
+    {
+        try {
+            return self::areEnabled() && PendingUpdates::cachedPlugins() !== [];   // empty without an instance token
+        } catch (\Throwable $e) {
+            return false;
+        }
+    }
+
+    /**
      * Paid Feinwerk plugins this Matomo lacks (has a build, not installed, not the connector), store order, cached list.
      *
      * @return list<array{slug: string, name: string, description: string, price: string, image: string, storeUrl: string, installUrl: string}>

@@ -31,7 +31,7 @@ final class PluginStatusRow
         // A pending upgrade swap installs this plugin's build for the running Matomo: the offered update may be the old
         // line's build from a list cached before the Matomo update, so it is not offered.
         public readonly bool $switching = false,
-        // What the offered install or update changes in the database ({migrations, columns, note}, see DbChangePlan):
+        // What the offered install or update changes in the database ({migrations, columns, changed, note, heavy}, see DbChangePlan):
         // the screen warns before the click.
         public readonly ?array $dbChange = null,
         // The store can assign a free seat of the customer's license for this plugin to this instance (feature flag

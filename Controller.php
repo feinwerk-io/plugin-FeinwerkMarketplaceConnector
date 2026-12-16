@@ -9,7 +9,6 @@ use Piwik\Notification\Manager as NotificationManager;
 use Piwik\Piwik;
 use Piwik\Version;
 use Piwik\Plugin\Manager;
-use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\ActionItems;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\ConnectFlow;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\ConnectSource;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\MatomoMajor;
@@ -99,14 +98,16 @@ class Controller extends \Piwik\Plugin\ControllerAdmin
             // Cache-first: renders from the persisted last-good response. The only
             // network call is the first-run fetch, with a short timeout, and it
             // never throws — a dead/slow upstream cannot error or stall this page.
-            $cached = $this->marketplaceCache($settings)->ensurePopulated();
+            // With Matomo's internet features off not even that: the list comes with Refresh.
+            $cache = $this->marketplaceCache($settings);
+            $cached = InternetFeatures::enabled() ? $cache->ensurePopulated() : $cache->cached();
             $installed = InstalledMarketplacePlugins::versions($cached->plugins);
             $rows = (new UpdateMapper($this->adminLang()))->map(
                 $cached->plugins,
                 $installed,
                 InstalledMarketplacePlugins::devCheckouts($cached->plugins),
                 UpgradeWatcher::switching(array_keys($installed)),
-                InstalledMarketplacePlugins::allLogColumns($cached->plugins),
+                InstalledMarketplacePlugins::allLogColumnDefinitions($cached->plugins),
                 InstalledMarketplacePlugins::inactive(array_keys($installed))
             );
             $lastUpdated = $cached->fetchedAt ? gmdate('Y-m-d H:i', $cached->fetchedAt) : null;   // the screen shows it in local time
@@ -167,6 +168,8 @@ class Controller extends \Piwik\Plugin\ControllerAdmin
                 'url' => 'index.php?module=FeinwerkMarketplaceConnector&action=browse',
             ],
             'lastUpdated' => $lastUpdated,
+            // [General] enable_internet_features = 0: the screen says why nothing happens by itself
+            'internetOff' => ! InternetFeatures::enabled(),
             'refreshError' => $refreshError,
             'refreshErrorKind' => $refreshErrorKind,
             // 1h TTL: the default 600s only refreshes on page render — composing a
@@ -185,15 +188,8 @@ class Controller extends \Piwik\Plugin\ControllerAdmin
             // What the page shows, for the check when it gets the focus again (ScreenState).
             'screenState' => $connected ? ScreenState::fingerprint() : '',
             // The "Aufgaben" tab (Core/ActionItems) and what its buttons need.
-            'actionItems' => $connected ? self::withoutWordPressItems($wordpress, self::withNames(ActionItems::from(
-                $rows,
-                $this->pluginName,
-                $dbHeld,
-                FeinwerkMarketplaceConnector::pendingFeinwerkComponents(),
-                UpgradeWatcher::pending() !== null,
-                $refreshErrorKind,
-                date('Y-m-d')
-            ))) : [],
+            // the same list as the API's getTasks (StatusReport)
+            'actionItems' => $connected ? self::withNames(StatusReport::taskItems($rows, $refreshErrorKind, $dbHeld)) : [],
             'switchNowUrl' => 'index.php?module=FeinwerkMarketplaceConnector&action=switchNow&nonce='
                 .urlencode(Nonce::getNonce('FeinwerkMarketplaceConnector.action', 3600)),
             'consoleCommand' => ConsoleCommand::of('core:update'),
@@ -289,20 +285,6 @@ class Controller extends \Piwik\Plugin\ControllerAdmin
         }
 
         return (string) json_encode(['off' => Recommendation::switchOff()]);
-    }
-
-    /**
-     * Matomo for WordPress runs database updates and plugin updates itself: no task that points to Matomo's update page,
-     * the swap or a held automatic update.
-     *
-     * @param  list<array<string, mixed>>  $items
-     * @return list<array<string, mixed>>
-     */
-    private static function withoutWordPressItems(bool $wordpress, array $items): array
-    {
-        return $wordpress
-            ? array_values(array_filter($items, fn ($item) => ! in_array($item['kind'] ?? null, ['db_update', 'switch_pending', 'db_held'], true)))
-            : $items;
     }
 
     /**
@@ -422,7 +404,12 @@ class Controller extends \Piwik\Plugin\ControllerAdmin
         $cacheFile = $cacheDir.'/'.md5($src);
         $metaFile = $cacheFile.'.mime';
 
-        if (!file_exists($cacheFile) || (time() - (int) filemtime($cacheFile)) > 86400) {
+        // Matomo's internet features off: a picture is loaded by the browser, no click, so only a copy already here.
+        if (! InternetFeatures::enabled() && ! file_exists($cacheFile)) {
+            http_response_code(404);
+            return '';
+        }
+        if (InternetFeatures::enabled() && (!file_exists($cacheFile) || (time() - (int) filemtime($cacheFile)) > 86400)) {
             try {
                 $response = (new HttpTransportMatomo())->get($src, []);
                 if ($response->status !== 200 || $response->body === '') {

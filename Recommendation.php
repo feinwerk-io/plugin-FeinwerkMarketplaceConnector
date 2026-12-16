@@ -77,6 +77,16 @@ final class Recommendation
         }
     }
 
+    /** "Show recommendations" is unticked (by its checkbox or the switch-off in the banner). Never throws. */
+    public static function switchedOff(): bool
+    {
+        try {
+            return ! (bool) StaticContainer::get(SystemSettings::class)->showRecommendations->getValue();
+        } catch (\Throwable $e) {
+            return false;
+        }
+    }
+
     public static function enabled(): bool
     {
         // promotions = 0 in [FeinwerkMarketplaceConnector] hides the recommendations too (whoever

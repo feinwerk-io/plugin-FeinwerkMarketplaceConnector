@@ -303,14 +303,30 @@
         background: @subtle;
     }
 
-    // Manage on a narrower screen: the action column stays in view. Below 1400 px the tier and latest-version columns
-    // go (the action button names the version), below 1000 px the description too (the window has the rest).
-    @media (max-width: 1400px) {
-        .fwmc-table .fwmc-col-wide { display: none; }
+    // Manage: the description takes one line (the full text on hover and in the window) and shrinks with its column:
+    // the plugin column takes what the others leave (max-width 0 lets a table cell shrink below its content), so the
+    // action column stays in the card in every language. On a narrower screen no description.
+    // Only with the description: below 1200 px the cell keeps the width of the name.
+    @media (min-width: 1201px) {
+        .fwmc-manage td.fwmc-col-plugin { width: 40%; max-width: 0; }
+        .fwmc-manage .fwmc-plugin-cell > div { min-width: 0; }
     }
-    @media (max-width: 1000px) {
+    .fwmc-manage .fwmc-desc { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .fwmc-manage .fwmc-learn { white-space: nowrap; }
+    // The long database badge ("Mise à jour de la base de données") may wrap under its button.
+    .fwmc-manage .fwmc-badge--dbwarn { white-space: normal; }
+    // On a narrower screen a long button label ("Mettre à jour vers 5.6.0") wraps inside its button.
+    @media (max-width: 1200px) {
+        .fwmc-manage .fwmc-install .btn { white-space: normal; }
+    }
+    @media (max-width: 1200px) {
         .fwmc-table .fwmc-desc { display: none; }
     }
+    // "Installed 5.5.0 → 5.6.0" stays on one line.
+    .fwmc-table .fwmc-version { white-space: nowrap; }
+    // The heading row above the plugins not installed here.
+    .fwmc-table tr.fwmc-group th { background: @subtle; color: @muted; font-weight: 600; text-align: left; padding: 10px 14px;
+        border-bottom: 1px solid @line; }
 
     .fwmc-plugin-cell {
         display: flex;
@@ -428,7 +444,10 @@
     }
     .fwmc-plan-buy-cue { display: block; margin-top: 6px; color: @accent; font-weight: 600; font-size: 13px; }
     .fwmc-plan--busy { opacity: .7; }
-    .fwmc-license-state { margin-top: 12px; }
+    // Next to the window's button, in its row (it wraps under it on a phone).
+    .fwmc-license-state { display: inline-flex; }
+    // With a bought licence the plans are folded in the window's foot, beside the versions, cards side by side.
+    .fwmc-plans-folded { display: flex; flex-wrap: wrap; gap: 12px; > * { flex: 1 1 220px; } }
     .fwmc-versions {
         margin-bottom: 12px;
         summary { cursor: pointer; font-weight: 600; color: @text; margin-bottom: 8px; }

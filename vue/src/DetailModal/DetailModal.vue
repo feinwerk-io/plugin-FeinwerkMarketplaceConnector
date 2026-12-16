@@ -63,9 +63,9 @@
               </span>
               <template v-if="latestVersionInfo"> · v{{ latestVersionInfo.version }}
                 <template v-if="latestVersionInfo.matomo_min">
-                  · Matomo ≥ {{ latestVersionInfo.matomo_min }}</template>
+                  · Matomo&nbsp;≥&nbsp;{{ latestVersionInfo.matomo_min }}</template>
                 <template v-if="latestVersionInfo.php_min">
-                  · PHP ≥ {{ latestVersionInfo.php_min }}</template>
+                  · PHP&nbsp;≥&nbsp;{{ latestVersionInfo.php_min }}</template>
               </template>
             </p>
 
@@ -148,6 +148,36 @@
                 :nonce="nonce"
                 :slug="slug"
               />
+              <!-- The licence state right next to the button it explains. -->
+              <div class="fwmc-license-state" v-if="licenseState">
+                <span v-if="row && row.license && trialText" class="fwmc-badge fwmc-badge--trial">
+                  {{ trialText }}
+                </span>
+                <span v-else-if="row && row.license" class="fwmc-badge fwmc-badge--license-ok">
+                  {{ translate('FeinwerkMarketplaceConnector_LicenseActive') }}
+                  <template v-if="row.license.valid_until">
+                    · {{ translate(
+                      'FeinwerkMarketplaceConnector_LicenseUntil',
+                      formatDay(row.license.valid_until),
+                    ) }}
+                  </template>
+                </span>
+                <span
+                  v-else-if="row && row.needsLicense && row.trialEndedOn"
+                  class="fwmc-badge fwmc-badge--license-missing"
+                >
+                  {{ translate(
+                    'FeinwerkMarketplaceConnector_TrialEnded',
+                    formatDay(row.trialEndedOn),
+                  ) }}
+                </span>
+                <span
+                  v-else-if="row && row.needsLicense"
+                  class="fwmc-badge fwmc-badge--license-missing"
+                >
+                  {{ translate('FeinwerkMarketplaceConnector_NoLicense') }}
+                </span>
+              </div>
             </div>
             <!-- Trying comes before paying: the trial is promoted instead of
                  "Buy a license". -->
@@ -184,7 +214,12 @@
             </template>
           </div>
 
-          <div class="fwmc-modal-side">
+          <!-- Only with something to show: an empty side column squeezed the text. With a bought
+               licence the plans are folded in the foot. -->
+          <div
+            class="fwmc-modal-side"
+            v-if="features.length || (plans.length && !ownsLicense)"
+          >
             <template v-if="features.length">
               <h3>{{ translate('FeinwerkMarketplaceConnector_Features') }}</h3>
               <ul class="fwmc-features">
@@ -192,9 +227,9 @@
               </ul>
             </template>
 
-            <template v-if="detail.plans && detail.plans.length">
+            <template v-if="plans.length && !ownsLicense">
               <h3>{{ translate('FeinwerkMarketplaceConnector_Plans') }}</h3>
-              <template v-for="plan in detail.plans" :key="plan.name_en">
+              <template v-for="plan in plans" :key="plan.name_en">
                 <!-- Not bought yet (or in a trial): straight to this plan's checkout, bound to this
                      Matomo, back here afterwards. -->
                 <form
@@ -216,9 +251,6 @@
                     <PlanCard :plan="plan" buy :busy="planBusy === plan.id" />
                   </button>
                 </form>
-                <!-- A bought licence: the plans are information; a change of plan happens in the
-                     customer account. -->
-                <PlanCard v-else-if="ownsLicense" :plan="plan" />
                 <a v-else-if="safeStorefrontUrl" :href="safeStorefrontUrl" target="_blank"
                    rel="noreferrer noopener" class="fwmc-plan-link">
                   <PlanCard :plan="plan" />
@@ -227,39 +259,17 @@
               </template>
             </template>
 
-            <div class="fwmc-license-state">
-              <span v-if="row && row.license && trialText" class="fwmc-badge fwmc-badge--trial">
-                {{ trialText }}
-              </span>
-              <span v-else-if="row && row.license" class="fwmc-badge fwmc-badge--license-ok">
-                {{ translate('FeinwerkMarketplaceConnector_LicenseActive') }}
-                <template v-if="row.license.valid_until">
-                  · {{ translate(
-                    'FeinwerkMarketplaceConnector_LicenseUntil',
-                    formatDay(row.license.valid_until),
-                  ) }}
-                </template>
-              </span>
-              <span
-                v-else-if="row && row.needsLicense && row.trialEndedOn"
-                class="fwmc-badge fwmc-badge--license-missing"
-              >
-                {{ translate(
-                  'FeinwerkMarketplaceConnector_TrialEnded',
-                  formatDay(row.trialEndedOn),
-                ) }}
-              </span>
-              <span
-                v-else-if="row && row.needsLicense"
-                class="fwmc-badge fwmc-badge--license-missing"
-              >
-                {{ translate('FeinwerkMarketplaceConnector_NoLicense') }}
-              </span>
-            </div>
           </div>
         </div>
 
         <div class="fwmc-modal-foot">
+          <!-- With a bought licence the plans are only information: folded, by the versions. -->
+          <details v-if="plans.length && ownsLicense" class="fwmc-versions fwmc-plans-fold">
+            <summary>{{ translate('FeinwerkMarketplaceConnector_Plans') }}</summary>
+            <div class="fwmc-plans-folded">
+              <PlanCard v-for="plan in plans" :key="plan.name_en" :plan="plan" />
+            </div>
+          </details>
           <details class="fwmc-versions" v-if="detail.versions && detail.versions.length">
             <summary>{{ translate('FeinwerkMarketplaceConnector_Versions') }}</summary>
             <div class="fwmc-tablewrap">
@@ -270,8 +280,8 @@
                     <td>{{ formatDay(v.released_at) }}</td>
                     <td>{{ channelLabel(v.channel) }}</td>
                     <td>
-                      <template v-if="v.matomo_min">Matomo ≥ {{ v.matomo_min }}</template>
-                      <template v-if="v.php_min"> · PHP ≥ {{ v.php_min }}</template>
+                      <template v-if="v.matomo_min">Matomo&nbsp;≥&nbsp;{{ v.matomo_min }}</template>
+                      <template v-if="v.php_min"> · PHP&nbsp;≥&nbsp;{{ v.php_min }}</template>
                     </td>
                     <td>
                       <span v-if="v.db_warning" class="fwmc-badge fwmc-badge--dbwarn">
@@ -499,6 +509,15 @@ export default defineComponent({
     },
     screenshots(): string[] {
       return this.detail?.listing?.screenshots || [];
+    },
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    plans(): any[] {
+      return Array.isArray(this.detail?.plans) ? this.detail.plans : [];
+    },
+    // Something to say about the licence next to the button: a licence, a trial or none yet.
+    licenseState(): boolean {
+      const { row } = this;
+      return !!row && (!!row.license || !!row.needsLicense);
     },
     latestVersionInfo(): any {
       return (this.detail?.versions || [])[0] || null;

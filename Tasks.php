@@ -6,6 +6,7 @@ use Piwik\Container\StaticContainer;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\AutoApplyPolicy;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\DbChangeDetector;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\DbChangePlan;
+use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\ZipFiles;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\MarketplaceCache;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\MarketplaceApiClient;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\MatomoMajor;
@@ -42,7 +43,7 @@ class Tasks extends \Piwik\Plugin\Tasks
             $url = MarketplaceClientFactory::url();
             $token = (string) $settings->instanceToken->getValue();
             $now = self::$now ?? time();
-            if ($url === '' || $token === '' || ! Licensing::trialEndedWithin(self::ENDED_TRIAL_WINDOW, $now)) {
+            if ($url === '' || $token === '' || ! InternetFeatures::enabled() || ! Licensing::trialEndedWithin(self::ENDED_TRIAL_WINDOW, $now)) {
                 return;
             }
             $cache = new MarketplaceCache(MarketplaceClientFactory::make($url, $token), new OptionCacheStore());
@@ -64,8 +65,8 @@ class Tasks extends \Piwik\Plugin\Tasks
     /** Finish a Matomo major change: retry hourly for a day, then daily, until every plugin is switched. */
     public function runPendingSwap(): void
     {
-        if (MatomoForWordPress::detected()) {
-            return;   // WordPress updates the plugins after a Matomo update there
+        if (MatomoForWordPress::detected() || ! InternetFeatures::enabled()) {
+            return;   // WordPress updates the plugins after a Matomo update there; without internet features: "Switch now"
         }
         try {
             $pending = UpgradeWatcher::pending();
@@ -91,6 +92,10 @@ class Tasks extends \Piwik\Plugin\Tasks
             }
 
             UpgradeWatcher::observe();
+            // Matomo's internet features are off: no automatic check, update or readiness question; Refresh still works.
+            if (! InternetFeatures::enabled()) {
+                return;
+            }
 
             $client = MarketplaceClientFactory::make($url, $token);
 
@@ -110,6 +115,7 @@ class Tasks extends \Piwik\Plugin\Tasks
                 $installed[] = ['slug' => $slug, 'version' => $version];
             }
             HeldDbUpdates::prune(array_column($installed, 'version', 'slug'));
+            UnmetRequirements::prune(array_column($installed, 'version', 'slug'));
             ActivateLater::prune(array_column($installed, 'slug'));
 
             $env = [
@@ -172,6 +178,7 @@ class Tasks extends \Piwik\Plugin\Tasks
     {
         $applied = [];
         $held = HeldDbUpdates::all();
+        $state = UnmetRequirements::state($installedVersions);
 
         foreach ($updates as $update) {
             $slug = (string) ($update['slug'] ?? '');
@@ -187,6 +194,10 @@ class Tasks extends \Piwik\Plugin\Tasks
             $version = (string) ($update['latest'] ?? '');
             // Held already at this version: no download again (each one counts at the store as an install).
             if ($version === '' || ($held[$slug] ?? null) === $version) {
+                continue;
+            }
+            // Refused for a missing plugin requirement before, and nothing changed here since: no download again.
+            if (UnmetRequirements::stillUnmet($slug, $version, $state)) {
                 continue;
             }
 
@@ -208,8 +219,21 @@ class Tasks extends \Piwik\Plugin\Tasks
                     continue;
                 }
 
+                // Another plugin it needs is missing or too old: Matomo's installer would refuse it. It waits until
+                // something changes here (UnmetRequirements::state), without a download every day.
+                $manifest = ZipFiles::available() ? ZipFiles::manifest($artifact->bytes, $tmp) : null;
+                $missing = UnmetRequirements::missing((array) ($manifest['require'] ?? []));
+                if ($missing !== []) {
+                    UnmetRequirements::remember($slug, $version, $state);
+                    MarketplaceLog::failure('the automatic update of '.$slug, new \RuntimeException('it needs '.implode(', ', array_map(
+                        fn ($m) => ($m['requirement'] ?? '?').' '.($m['requiredVersion'] ?? ''), $missing)).', which this Matomo does not have yet'));
+
+                    continue;
+                }
+
                 // An update keeps the plugin switched on or off as it was, like a click (an off plugin used to be switched on).
                 (new PluginInstallerBridge())->install($artifact, \Piwik\Plugin\Manager::getInstance()->isPluginActivated($slug), $slug, $version);
+                UnmetRequirements::forget($slug);
                 HeldDbUpdates::release($slug);
                 ActivateLater::afterInstall($slug);   // the swap gave up on it although it was active
                 $applied[] = $slug;
