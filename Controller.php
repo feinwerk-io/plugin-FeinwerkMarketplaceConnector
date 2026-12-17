@@ -1336,11 +1336,6 @@ class Controller extends \Piwik\Plugin\ControllerAdmin
         return PluginOperations::displayName($slug);
     }
 
-    private function hasPendingDbUpdates(): bool
-    {
-        return PluginOperations::hasPendingDbUpdates();
-    }
-
     /** Whether a pending Feinwerk update changes raw data tables; in doubt yes. */
     private static function heavyUpdatePending(): bool
     {

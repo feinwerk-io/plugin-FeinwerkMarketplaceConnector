@@ -248,6 +248,7 @@ final class Promotions
     {
         try {
             // ?? keeps a settings object without the field from raising a PHP warning in Matomo's log.
+            // @phpstan-ignore nullCoalesce.property (an older settings object, during an update of the connector, may lack the field)
             $setting = StaticContainer::get(SystemSettings::class)->showPromotions ?? null;
 
             return ! is_object($setting) || (bool) $setting->getValue();

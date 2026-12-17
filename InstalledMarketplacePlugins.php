@@ -127,13 +127,41 @@ final class InstalledMarketplacePlugins
 
     /**
      * The same columns, each with its type ("log_visit.<column> <TYPE>", DbChangePlan::logColumnDefinition), so an
-     * update that changes a type is seen as well.
+     * update that changes a type is seen as well. A type the file does not write as a literal (a constant) stays unknown
+     * ("?"), and the version Matomo stored when it created or last changed the column (the option "version_" plus the column, e.g. version_log_visit.x,
+     * the very value its update compares) is added beside it: a new build that writes that same type as a literal
+     * then changes nothing, and one that keeps the constant still compares "?" with "?".
      *
      * @return list<string>
      */
     public static function logColumnDefinitions(string $slug): array
     {
-        return self::columnsOf($slug, [DbChangePlan::class, 'logColumnDefinition']);
+        $definitions = [];
+        foreach (self::columnsOf($slug, [DbChangePlan::class, 'logColumnDefinition']) as $definition) {
+            $definitions[] = $definition;
+            if (str_ends_with($definition, ' '.DbChangePlan::UNKNOWN_TYPE)) {
+                $column = substr($definition, 0, -strlen(' '.DbChangePlan::UNKNOWN_TYPE));
+                $stored = self::storedColumnVersion($column);
+                if ($stored !== null) {
+                    $definitions[] = $column.' '.$stored;
+                }
+            }
+        }
+        sort($definitions);
+
+        return array_values(array_unique($definitions));
+    }
+
+    /** Matomo's stored version of a log table column ("log_visit.x"), null when there is none. No query when stored (autoloaded). */
+    private static function storedColumnVersion(string $column): ?string
+    {
+        try {
+            $value = \Piwik\Option::get('version_'.$column);
+        } catch (\Throwable $e) {
+            return null;
+        }
+
+        return is_string($value) && trim($value) !== '' ? $value : null;
     }
 
     /**

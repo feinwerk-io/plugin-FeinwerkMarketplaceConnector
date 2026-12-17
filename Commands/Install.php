@@ -51,7 +51,7 @@ class Install extends ConsoleCommand
         $activate = ! $input->getOption('no-activate');
         $operations = new PluginOperations();
         $problems = 0;
-        foreach (array_values(array_filter((array) $input->getArgument('plugins'), 'strlen')) as $name) {
+        foreach (array_values(array_filter((array) $input->getArgument('plugins'), fn ($name) => is_string($name) && $name !== '')) as $name) {
             $row = $rows[strtolower($name)] ?? null;
             if ($row === null) {
                 $out->writeln("<error>$name: not a Feinwerk plugin</error>");

@@ -276,11 +276,11 @@ final class MarketplaceApiClient
         $this->ensureOk($response);
         $body = $response->jsonBody();
         // The store sends the details inside `data` (its WordPressController::show); a bare object is read too.
-        if (is_array($body) && is_array($body['data'] ?? null)) {
+        if (is_array($body['data'] ?? null)) {
             $body = $body['data'];
         }
         $package = $body['package'] ?? null;
-        if (! is_array($body) || ! is_string($package) || preg_match('#^https://#i', $package) !== 1 || ! is_string($body['version'] ?? null)) {
+        if (! is_string($package) || preg_match('#^https://#i', $package) !== 1 || ! is_string($body['version'] ?? null)) {
             throw new MarketplaceException('The marketplace sent no usable WordPress package.');
         }
 

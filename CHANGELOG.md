@@ -1,5 +1,10 @@
 # Changelog
 
+## 5.14.1
+
+- No false database warning any more when a plugin's update only writes a column type differently that Matomo already
+  uses (seen with Channel Grouping 6.2.0): the connector now compares with the column version Matomo itself stored.
+
 ## 5.14.0
 
 - An automatic update that needs a newer version of another plugin (for example Sentinel Pro needing a newer Sentinel)

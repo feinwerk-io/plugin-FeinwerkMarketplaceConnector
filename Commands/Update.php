@@ -21,6 +21,7 @@ class Update extends ConsoleCommand
     {
         $this->setName('feinwerkmarketplaceconnector:update');
         $this->setDescription('Updates Feinwerk plugins from plugins.feinwerk.io');
+        // @phpstan-ignore argument.type (an argument that takes several values has a list as its default, as Symfony allows)
         $this->addOptionalArgument('plugins', 'Technical names of the plugins, for example FeinwerkSearchReport', [], true);
         $this->addNoValueOption('all', null, 'Update every Feinwerk plugin that has an update (not the connector itself)');
         $this->addNoValueOption('no-refresh', null, 'Use the plugin list stored in Matomo instead of loading it again');
@@ -42,7 +43,7 @@ class Update extends ConsoleCommand
 
             return 1;
         }
-        $names = array_values(array_filter((array) $input->getArgument('plugins'), 'strlen'));
+        $names = array_values(array_filter((array) $input->getArgument('plugins'), fn ($name) => is_string($name) && $name !== ''));
         $all = (bool) $input->getOption('all');
         if ($names === [] && ! $all) {
             $out->writeln('<error>Name the plugins to update, or use --all.</error>');
