@@ -6,10 +6,11 @@
     :class="{ 'fwmc-plan--highlight': plan.highlight, 'fwmc-plan--busy': busy }"
   >
     <span class="fwmc-plan-name">{{ name }}</span>
-    <span class="fwmc-plan-price">
-      {{ amount(shownPrice) }} € / {{ intervalLabel(plan.interval) }}
+    <!-- No price for a period unknown here: it would read as a one-time price. -->
+    <span class="fwmc-plan-price" v-if="period">
+      {{ amount(shownPrice) }} € / {{ period }}
     </span>
-    <span class="fwmc-meta" v-if="vatLine">{{ vatLine }}</span>
+    <span class="fwmc-meta" v-if="period && vatLine">{{ vatLine }}</span>
     <span class="fwmc-meta" v-if="plan.max_users">
       {{ translate('FeinwerkMarketplaceConnector_MaxUsers', plan.max_users) }}
     </span>
@@ -17,7 +18,7 @@
     <span v-if="buy" class="fwmc-plan-buy-cue">
       {{ busy
         ? translate('FeinwerkMarketplaceConnector_Working')
-        : translate('FeinwerkMarketplaceConnector_PlanBuy') }}
+        : translate(`FeinwerkMarketplaceConnector_${period ? 'PlanBuy' : 'ViewInStore'}`) }}
     </span>
   </span>
 </template>
@@ -41,6 +42,9 @@ export default defineComponent({
   computed: {
     name(): string {
       return inAdminLanguage(this.plan.name_en, this.plan.name_de);
+    },
+    period(): string {
+      return intervalLabel(String(this.plan.interval || ''));
     },
     note(): string|null {
       return inAdminLanguage(this.plan.note_en, this.plan.note_de);
@@ -66,7 +70,6 @@ export default defineComponent({
   },
   methods: {
     translate,
-    intervalLabel,
     amount,
   },
 });

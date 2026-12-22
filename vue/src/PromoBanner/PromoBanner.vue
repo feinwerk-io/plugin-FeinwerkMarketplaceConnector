@@ -24,7 +24,17 @@
     <div class="fwmc-promo-body">
       <span class="fwmc-promo-label">{{ tr('PromoLabel') }}</span>
       <h3 class="fwmc-promo-title">{{ promo.name }}</h3>
-      <p v-if="promo.description" class="fwmc-promo-text">{{ promo.description }}</p>
+      <!-- div, not p: Matomo's "#content p" would change size and gaps on the plugin screen. -->
+      <div v-if="promo.description" class="fwmc-promo-text">{{ promo.description }}</div>
+      <!-- The free trial is the offer, above the button; the price stands small beside it. An
+           admin of a site cannot start it (the store page is no way to it): the text says who can,
+           and where. -->
+      <div v-if="promo.trialDays" class="fwmc-promo-trial">
+        <span class="fwmc-promo-trial-text">{{ promo.forAdmin
+          ? tr('PromoTrialAdmin', String(promo.trialDays))
+          : tr('PromoTrial', String(promo.trialDays)) }}</span>{{ ' ' }}
+        <span v-if="price" class="fwmc-promo-price fwmc-promo-price--small">{{ price }}</span>
+      </div>
       <div class="fwmc-promo-actions">
         <!-- An admin (not a super user): the store page in a new tab; the super user installs. -->
         <a
@@ -43,8 +53,10 @@
         <a v-else class="btn fwmc-promo-cta" :href="screenUrl">
           {{ tr('PromoCta') }} <span aria-hidden="true">→</span>
         </a>
-        <span v-if="price" class="fwmc-promo-price">{{ price }}</span>
-        <span v-if="promo.forAdmin" class="fwmc-promo-note">{{ tr('PromoAdminNote') }}</span>
+        <span v-if="price && !promo.trialDays" class="fwmc-promo-price">{{ price }}</span>
+        <span v-if="promo.forAdmin && !promo.trialDays" class="fwmc-promo-note">
+          {{ tr('PromoAdminNote') }}
+        </span>
         <button
           v-if="!promo.forAdmin && promo.offUrl && promo.offNonce"
           type="button"
@@ -125,8 +137,8 @@ export default defineComponent({
   },
   methods: {
     proxied,
-    tr(key: string): string {
-      return translate(`FeinwerkMarketplaceConnector_${key}`);
+    tr(key: string, ...args: string[]): string {
+      return translate(`FeinwerkMarketplaceConnector_${key}`, ...args);
     },
     // One click switches all recommendations off (the setting "Show recommendations"); General
     // settings switch them on again. If that fails, the settings page opens instead.

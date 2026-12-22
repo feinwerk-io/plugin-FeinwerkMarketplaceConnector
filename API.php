@@ -77,8 +77,9 @@ class API extends \Piwik\Plugin\API
      *     kind: connection_auth (the store rejects the token), connection_offline (the store did not answer),
      *     db_update (Matomo has a database update of Feinwerk plugins pending, components names them), switch_pending
      *     (the switch after a Matomo major update is not finished), license_missing (an installed plugin has no
-     *     licence), trial_ended (the free trial of an installed plugin is over), trial_paused (it waits until the
-     *     e-mail address of the customer account is confirmed), trial_confirm (the address has to be confirmed by
+     *     licence), trial_ended (the free trial of an installed plugin is over), trial_paused (a free
+     *     trial, also of a plugin that is not installed, waits until the e-mail address of the Feinwerk account is
+     *     confirmed), trial_confirm (the address has to be confirmed by
      *     date, else the trial pauses), db_held (an automatic update waits for a click because of a database change), self_update (a new
      *     connector version), update (a plugin update), trial_ending (a free trial ends within 7 days),
      *     license_expiring (a licence ends within 30 days), license_claimable (a licence seat can be assigned);

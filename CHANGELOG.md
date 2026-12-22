@@ -1,5 +1,16 @@
 # Changelog
 
+## 5.16.0
+
+- The recommendation of a paid plugin names the free trial first ("Try it free for 30 days, no payment details"), with the
+  price small beside it, when the trial is possible in this Matomo. Admins without super user access read that their super
+  user can start it in Matomo.
+- While a free trial waits for the confirmed e-mail address or is paused, the connector also says where to get the link:
+  by e-mail, and at any time in your Feinwerk account. The button for it is now called "Confirm e-mail address".
+- A paused trial stays in the task list also when the plugin has not been installed yet.
+- A price whose billing period this version does not know is no longer shown as a price per month.
+- For the other Feinwerk plugins: they can ask whether a free trial of a plugin is possible in this Matomo, and for how long.
+
 ## 5.15.0
 
 - The first look comes before the account: "Show Feinwerk plugins" is the first button on a Matomo that is not connected,

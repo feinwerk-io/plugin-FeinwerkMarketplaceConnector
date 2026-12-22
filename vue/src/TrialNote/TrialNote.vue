@@ -41,7 +41,7 @@ export default defineComponent({
       } = this.trial;
       const tr = (key: string, ...args: string[]) => translate(`FeinwerkMarketplaceConnector_${key}`, ...args);
       if (state === 'paused') {
-        return this.brief ? [] : [tr('TrialPausedNote', formatDay(ends))];
+        return this.brief ? [] : [tr('TrialPausedNote'), tr('TrialPausedNext', formatDay(ends))];
       }
       if (state === 'running' && confirmBy) {
         return this.brief ? [] : [tr('TrialConfirmBy', formatDay(confirmBy))];

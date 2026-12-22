@@ -673,7 +673,7 @@ class FeinwerkMarketplaceConnector extends \Piwik\Plugin
      */
     /** The texts of the recommendation card on the administration home (PromoBanner and its price line). */
     private const CARD_TEXTS = ['PromoAdminNote', 'PromoClose', 'PromoCta', 'PromoLabel', 'PromoOffDone', 'PromoOffUndo',
-        'PromoSettings', 'PromoStoreCta', 'Working', 'PriceFrom', 'PriceFromNet', 'PriceFromVat',
+        'PromoSettings', 'PromoStoreCta', 'PromoTrial', 'PromoTrialAdmin', 'Working', 'PriceFrom', 'PriceFromNet', 'PriceFromVat',
         'IntervalMonthly', 'IntervalYearly', 'IntervalTwoYears', 'IntervalOnce'];
 
     public function getClientSideTranslationKeys(array &$translationKeys): void

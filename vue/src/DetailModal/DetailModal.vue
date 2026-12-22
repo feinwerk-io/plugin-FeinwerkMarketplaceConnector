@@ -223,7 +223,7 @@
               {{ trialReasonText }}
               <a v-if="trialReasonAccount" :href="trialReasonAccount" target="_blank"
                  rel="noreferrer noopener">
-                {{ translate('FeinwerkMarketplaceConnector_LicensesAccount') }} ↗
+                {{ translate('FeinwerkMarketplaceConnector_Task_confirm_address') }} ↗
               </a>
             </p>
           </div>

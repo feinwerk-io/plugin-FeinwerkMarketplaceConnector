@@ -39,11 +39,13 @@ export function percent(rate: number): string {
   return `${rate}\u00a0%`;
 }
 
-// "from 59,00 € / month plus VAT" with the store's VAT rate and net amount, as the store shows it
+// "from 590,00 € / year plus VAT" with the store's VAT rate and net amount, as the store shows it
 // (net large, gross small); a rate without a net amount: the gross "incl.
-// VAT"; no rate (an older store): the plain amount.
+// VAT"; no rate (an older store): the plain amount. '' for a period unknown here: a price for the
+// wrong period would be a false offer.
 export function priceFromText(price: Price|null|undefined): string {
-  if (!price) {
+  const interval = price ? intervalLabel(String(price.interval || '')) : '';
+  if (!price || !interval) {
     return '';
   }
   const vat = vatRate(price) !== null;
@@ -57,6 +59,6 @@ export function priceFromText(price: Price|null|undefined): string {
   return translate(
     `FeinwerkMarketplaceConnector_${key}`,
     amount(net ? price.amount_net_eur : price.amount_eur),
-    intervalLabel(String(price.interval || '')),
+    interval,
   );
 }

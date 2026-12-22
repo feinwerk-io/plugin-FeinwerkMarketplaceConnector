@@ -278,6 +278,8 @@
         "TrialEnded": "Essai terminé le %s",
         "PromoStoreCta": "Voir dans la boutique Feinwerk",
         "PromoAdminNote": "Votre super utilisateur peut l’installer dans Matomo.",
+        "PromoTrial": "Essai gratuit de %s jours, sans données de paiement",
+        "PromoTrialAdmin": "Votre super utilisateur peut l’essayer gratuitement pendant %s jours dans Matomo, sans données de paiement.",
         "WordPressRefused": "%s : dans Matomo for WordPress, les plugins s’installent et se mettent à jour dans WordPress, pas ici.",
         "WordPressNote": "Ce Matomo fonctionne dans Matomo for WordPress. Les plugins s’y installent et se mettent à jour dans WordPress : les plugins gratuits via Matomo Analytics › Marketplace. Les plugins Feinwerk payants ne sont pas encore disponibles pour Matomo for WordPress.",
         "WordPressMarketplace": "Ouvrir Matomo Analytics › Marketplace",
@@ -311,7 +313,7 @@
         "PriceFromVat": "à partir de %1$s € / %2$s TTC",
         "NoAccountNext": "Ensuite, vous pourrez acheter des plugins et les tester gratuitement.",
         "TrialPitch": "Testez gratuitement et sans données de paiement. Vous n’achetez une licence que si vous souhaitez garder le plugin.",
-        "TrialReasonEmailUnverified": "Confirmez l’adresse e-mail de votre compte client Feinwerk pour tester ce plugin gratuitement.",
+        "TrialReasonEmailUnverified": "Confirmez l’adresse e-mail de votre compte Feinwerk pour tester ce plugin gratuitement. Vous recevez le lien par e-mail. Dans votre compte Feinwerk, vous pouvez le demander à tout moment.",
         "TrialReasonNoAccount": "Connectez ce Matomo à votre compte Feinwerk pour tester ce plugin gratuitement.",
         "TrialReasonUsed": "L’essai gratuit de ce plugin a déjà été utilisé pour ce Matomo.",
         "PriceFromNet": "à partir de %1$s € / %2$s HT",
@@ -328,8 +330,9 @@
         "ViewInStore": "Voir sur plugins.feinwerk.io",
         "OpenPlugin": "Ouvrir le plugin",
         "TrialPaused": "Essai en pause",
-        "TrialConfirmBy": "Confirmez l’adresse e-mail de votre compte Feinwerk au plus tard le %s, sinon l’essai est mis en pause. Vous avez reçu le lien par e-mail.",
-        "TrialPausedNote": "L’essai est en pause, car l’adresse e-mail de votre compte Feinwerk n’est pas encore confirmée. Dès que vous la confirmez, l’essai continue jusqu’au %s. Toutes les données sont conservées.",
+        "TrialConfirmBy": "Confirmez l’adresse e-mail de votre compte Feinwerk au plus tard le %s, sinon l’essai est mis en pause. Vous recevez le lien par e-mail. Dans votre compte Feinwerk, vous pouvez le demander à tout moment.",
+        "TrialPausedNote": "L’essai est en pause, car l’adresse e-mail de votre compte Feinwerk n’est pas encore confirmée. Toutes les données sont conservées.",
+        "TrialPausedNext": "Vous recevez le lien de confirmation par e-mail. Dans votre compte Feinwerk, vous pouvez le demander à tout moment. Dès que vous confirmez l’adresse, l’essai continue jusqu’au %s.",
         "TrialEndNote": "Ensuite, sans licence, en pause : %s.",
         "TrialEndNoteGeneral": "Ensuite, le plugin est mis en pause jusqu’à l’achat d’une licence.",
         "TrialEndedNote": "En pause sans licence : %s.",
@@ -338,8 +341,8 @@
         "TrialPrice": "Licence : %s",
         "TrialReasonTestInstance": "Ce Matomo est considéré comme une instance de test et n’a pas d’essai propre. Les instances de test utilisent les licences de votre compte Feinwerk ; vous pouvez essayer le plugin gratuitement dans votre Matomo de production.",
         "Task_trial_ended": "L’essai gratuit de %1$s est terminé depuis le %2$s.",
-        "Task_trial_paused": "L’essai de %1$s est en pause, car l’adresse e-mail de votre compte Feinwerk n’est pas encore confirmée. Après la confirmation, il continue jusqu’au %2$s. Vous avez reçu le lien par e-mail.",
-        "Task_trial_confirm": "Confirmez l’adresse e-mail de votre compte Feinwerk au plus tard le %2$s, sinon l’essai de %1$s est mis en pause. Vous avez reçu le lien par e-mail.",
-        "Task_confirm_address": "Vers le compte Feinwerk"
+        "Task_trial_paused": "L’essai de %1$s est en pause, car l’adresse e-mail de votre compte Feinwerk n’est pas encore confirmée. Après la confirmation, il continue jusqu’au %2$s. Vous recevez le lien par e-mail. Dans votre compte Feinwerk, vous pouvez le demander à tout moment.",
+        "Task_trial_confirm": "Confirmez l’adresse e-mail de votre compte Feinwerk au plus tard le %2$s, sinon l’essai de %1$s est mis en pause. Vous recevez le lien par e-mail. Dans votre compte Feinwerk, vous pouvez le demander à tout moment.",
+        "Task_confirm_address": "Confirmer l’adresse e-mail"
     }
 }

@@ -278,6 +278,8 @@
         "TrialEnded": "Testphase beendet am %s",
         "PromoStoreCta": "Im Feinwerk-Store ansehen",
         "PromoAdminNote": "Ihr Hauptadministrator kann es in Matomo installieren.",
+        "PromoTrial": "%s Tage kostenlos testen, ohne Zahlungsdaten",
+        "PromoTrialAdmin": "Ihr Hauptadministrator kann es in Matomo %s Tage kostenlos testen, ohne Zahlungsdaten.",
         "WordPressRefused": "%s: In Matomo for WordPress werden Plugins in WordPress installiert und aktualisiert, nicht hier.",
         "WordPressNote": "Dieses Matomo läuft in Matomo for WordPress. Plugins werden dort in WordPress installiert und aktualisiert: kostenlose Plugins über Matomo Analytics › Marketplace. Kostenpflichtige Feinwerk Plugins gibt es für Matomo for WordPress noch nicht.",
         "WordPressMarketplace": "Matomo Analytics › Marketplace öffnen",
@@ -311,7 +313,7 @@
         "PriceFromVat": "ab %1$s € / %2$s inkl. MwSt.",
         "NoAccountNext": "Danach können Sie Plugins kaufen und kostenlos testen.",
         "TrialPitch": "Testen Sie kostenlos und ohne Zahlungsdaten. Eine Lizenz kaufen Sie erst, wenn Sie das Plugin behalten möchten.",
-        "TrialReasonEmailUnverified": "Bestätigen Sie die E-Mail-Adresse Ihres Feinwerk-Kundenkontos, dann können Sie dieses Plugin kostenlos testen.",
+        "TrialReasonEmailUnverified": "Bestätigen Sie die E-Mail-Adresse Ihres Feinwerk-Kontos, dann können Sie dieses Plugin kostenlos testen. Den Link dazu erhalten Sie per E-Mail. In Ihrem Feinwerk-Konto können Sie ihn jederzeit anfordern.",
         "TrialReasonNoAccount": "Verbinden Sie dieses Matomo mit Ihrem Feinwerk-Konto, dann können Sie dieses Plugin kostenlos testen.",
         "TrialReasonUsed": "Die kostenlose Testphase dieses Plugins wurde für dieses Matomo schon genutzt.",
         "PriceFromNet": "ab %1$s € / %2$s zzgl. MwSt.",
@@ -328,8 +330,9 @@
         "ViewInStore": "Auf plugins.feinwerk.io ansehen",
         "OpenPlugin": "Plugin öffnen",
         "TrialPaused": "Testphase pausiert",
-        "TrialConfirmBy": "Bestätigen Sie bis zum %s die E-Mail-Adresse Ihres Feinwerk-Kontos, sonst pausiert die Testphase. Den Link dazu haben Sie per E-Mail bekommen.",
-        "TrialPausedNote": "Die Testphase pausiert, weil die E-Mail-Adresse Ihres Feinwerk-Kontos noch nicht bestätigt ist. Sobald Sie sie bestätigen, läuft der Test bis zum %s weiter. Alle Daten bleiben erhalten.",
+        "TrialConfirmBy": "Bestätigen Sie bis zum %s die E-Mail-Adresse Ihres Feinwerk-Kontos, sonst pausiert die Testphase. Den Link dazu erhalten Sie per E-Mail. In Ihrem Feinwerk-Konto können Sie ihn jederzeit anfordern.",
+        "TrialPausedNote": "Die Testphase pausiert, weil die E-Mail-Adresse Ihres Feinwerk-Kontos noch nicht bestätigt ist. Alle Daten bleiben erhalten.",
+        "TrialPausedNext": "Den Link zum Bestätigen erhalten Sie per E-Mail. In Ihrem Feinwerk-Konto können Sie ihn jederzeit anfordern. Nach der Bestätigung läuft der Test bis zum %s weiter.",
         "TrialEndNote": "Danach ohne Lizenz pausiert: %s.",
         "TrialEndNoteGeneral": "Danach pausiert das Plugin, bis Sie eine Lizenz kaufen.",
         "TrialEndedNote": "Ohne Lizenz pausiert: %s.",
@@ -338,8 +341,8 @@
         "TrialPrice": "Lizenz: %s",
         "TrialReasonTestInstance": "Dieses Matomo gilt als Testinstanz und bekommt keinen eigenen Test. Testinstanzen nutzen die Lizenzen Ihres Feinwerk-Kontos; kostenlos testen können Sie in Ihrem produktiven Matomo.",
         "Task_trial_ended": "Die kostenlose Testphase von %1$s ist seit dem %2$s beendet.",
-        "Task_trial_paused": "Die Testphase von %1$s pausiert, weil die E-Mail-Adresse Ihres Feinwerk-Kontos noch nicht bestätigt ist. Nach der Bestätigung läuft sie bis zum %2$s weiter. Den Link dazu haben Sie per E-Mail bekommen.",
-        "Task_trial_confirm": "Bestätigen Sie bis zum %2$s die E-Mail-Adresse Ihres Feinwerk-Kontos, sonst pausiert die Testphase von %1$s. Den Link dazu haben Sie per E-Mail bekommen.",
-        "Task_confirm_address": "Zum Feinwerk-Konto"
+        "Task_trial_paused": "Die Testphase von %1$s pausiert, weil die E-Mail-Adresse Ihres Feinwerk-Kontos noch nicht bestätigt ist. Nach der Bestätigung läuft sie bis zum %2$s weiter. Den Link dazu erhalten Sie per E-Mail. In Ihrem Feinwerk-Konto können Sie ihn jederzeit anfordern.",
+        "Task_trial_confirm": "Bestätigen Sie bis zum %2$s die E-Mail-Adresse Ihres Feinwerk-Kontos, sonst pausiert die Testphase von %1$s. Den Link dazu erhalten Sie per E-Mail. In Ihrem Feinwerk-Konto können Sie ihn jederzeit anfordern.",
+        "Task_confirm_address": "E-Mail-Adresse bestätigen"
     }
 }

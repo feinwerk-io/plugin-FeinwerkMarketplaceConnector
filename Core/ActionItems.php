@@ -66,6 +66,10 @@ final class ActionItems
                     TrialState::ENDED => self::item('trial_ended', self::WARNING, $row->slug, $row->trial['ends']),
                     default => self::item('license_missing', self::WARNING, $row->slug),
                 };
+            } elseif (! $installed && $trialState === TrialState::PAUSED && ! $row->licenseClaimable) {
+                // Started but not installed: the task must not go away at the moment the trial pauses. Only a hint, as
+                // nothing stopped working here; with a bought license to assign, that is the way instead.
+                $hints[] = self::item('trial_paused', self::INFO, $row->slug, $row->trial['ends']);
             } elseif ($confirmBy !== null && $confirmBy >= $today) {
                 $warnings[] = self::item('trial_confirm', self::WARNING, $row->slug, $confirmBy);
             }

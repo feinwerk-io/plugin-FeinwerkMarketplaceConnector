@@ -1,6 +1,6 @@
 import { translate } from 'CoreHome';
 
-/** Human label for a plan interval (monthly | yearly | two_years | once). */
+/** Label of a plan interval (monthly | yearly | two_years | once), '' for one unknown here. */
 export default function intervalLabel(interval: string): string {
   const map: Record<string, string> = {
     monthly: 'FeinwerkMarketplaceConnector_IntervalMonthly',
@@ -8,5 +8,5 @@ export default function intervalLabel(interval: string): string {
     two_years: 'FeinwerkMarketplaceConnector_IntervalTwoYears',
     once: 'FeinwerkMarketplaceConnector_IntervalOnce',
   };
-  return translate(map[interval] || 'FeinwerkMarketplaceConnector_IntervalMonthly');
+  return map[interval] ? translate(map[interval]) : '';
 }

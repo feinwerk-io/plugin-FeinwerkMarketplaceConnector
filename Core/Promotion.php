@@ -13,7 +13,7 @@ final class Promotion
      * @param  list<array<string, mixed>>  $plugins  the cached store list
      * @param  array<string, string>  $installed  slug => installed version
      * @param  int  $day  days since the epoch, so the pick changes once a day
-     * @return array{slug: string, name: string, description: string, artworkUrl: ?string, tier: string, priceFrom: ?array}|null
+     * @return array{slug: string, name: string, description: string, artworkUrl: ?string, tier: string, priceFrom: ?array, trialDays: int}|null
      */
     public static function pick(array $plugins, array $installed, string $selfSlug, int $day, bool $demo = false, string $language = 'en'): ?array
     {
@@ -46,6 +46,7 @@ final class Promotion
             'artworkUrl' => $artwork,
             'tier' => (string) ($plugin['tier'] ?? 'free'),
             'priceFrom' => is_array($plugin['price_from'] ?? null) ? $plugin['price_from'] : null,
+            'trialDays' => TrialOffer::days($plugin, $demo),
         ];
     }
 }

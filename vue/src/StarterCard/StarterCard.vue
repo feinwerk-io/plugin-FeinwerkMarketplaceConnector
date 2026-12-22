@@ -15,7 +15,7 @@
     <div class="fwmc-promo-body">
       <span class="fwmc-promo-label">{{ tr('StarterLabel') }}</span>
       <h3 class="fwmc-promo-title">{{ starter.name }}</h3>
-      <p class="fwmc-promo-text">{{ starter.line }}</p>
+      <div class="fwmc-promo-text">{{ starter.line }}</div>
       <div class="fwmc-promo-actions">
         <InstallForm
           :action-url="installUrl"

@@ -25,7 +25,7 @@
         <span class="fwmc-badge fwmc-badge--license-ok" v-if="licensed">
           {{ translate('FeinwerkMarketplaceConnector_LicenseActive') }}
         </span>
-        <span class="fwmc-price" v-else-if="row.priceFrom">{{ priceFromText(row.priceFrom) }}</span>
+        <span class="fwmc-price" v-else-if="price">{{ price }}</span>
         <span class="fwmc-meta fwmc-card-na" v-if="row.availableHere === false">
           {{ translate('FeinwerkMarketplaceConnector_NotAvailableHere') }}
         </span>
@@ -89,6 +89,9 @@ export default defineComponent({
     licensed(): boolean {
       return !!this.row.license && this.row.license.trial !== true;
     },
+    price(): string {
+      return priceFromText(this.row.priceFrom);
+    },
     // Offered to this Matomo, or, without a connection, named by the public list for its version.
     trialText(): string {
       const { row } = this;
@@ -105,7 +108,6 @@ export default defineComponent({
     },
   },
   methods: {
-    priceFromText,
     translate,
     proxied,
   },

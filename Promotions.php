@@ -5,6 +5,7 @@ namespace Piwik\Plugins\FeinwerkMarketplaceConnector;
 use Piwik\Container\StaticContainer;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\PluginName;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\PromotionSwitch;
+use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\TrialOffer;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\UpdateMapper;
 
 /**
@@ -39,13 +40,13 @@ final class Promotions
     /**
      * Shared interface for the promotion placements of the other Feinwerk plugins (PageFilterReport, CampaignScore):
      * up to $max paid Feinwerk plugins this Matomo does not have, in the store's order, from the cached plugin list only
-     * (no request). Each entry: slug, name (the store's display name), description and price ("from 59,00 € / month") in
-     * the admin's language ('' without), image (the connector's image proxy for the artwork, '' without one), url (the
-     * plugin's window on the Feinwerk Plugins screen). Both links need a super user, so the list is empty for anyone
+     * (no request). Each entry: slug, name (the store's display name), description and price ("from 590,00 € / year") in
+     * the admin's language ('' without), trialDays (as trialDays(): 0 when no free trial can start here), image (the
+     * connector's image proxy for the artwork, '' without one), url (the plugin's window on the Feinwerk Plugins screen). Both links need a super user, so the list is empty for anyone
      * else, when promotions are off (areEnabled) or before the connector is connected. Never throws; released plugins
      * call it: never rename it or change its meaning. For admins as well: paidPluginRecommendations().
      *
-     * @return list<array{slug: string, name: string, description: string, price: string, image: string, url: string}>
+     * @return list<array{slug: string, name: string, description: string, price: string, trialDays: int, image: string, url: string}>
      */
     public static function paidPluginsNotInstalled(int $max = 3): array
     {
@@ -59,6 +60,7 @@ final class Promotions
                 'name' => $c['name'],
                 'description' => $c['description'],
                 'price' => $c['price'],
+                'trialDays' => $c['trialDays'],
                 'image' => $c['image'],
                 'url' => $c['installUrl'],
             ], self::candidates($max, true));
@@ -70,13 +72,15 @@ final class Promotions
     /**
      * Shared interface: admins see the recommendations too (the super user is often the IT administrator, who does not
      * work with the numbers): the same plugins as paidPluginsNotInstalled() for every
-     * user with admin access to at least one site. Each entry: slug, name, description, price, image (the image proxy,
+     * user with admin access to at least one site. Each entry: slug, name, description, price, trialDays, image (the image proxy,
      * super users only, else ''), storeUrl (the plugin's public store page in the user's language), installUrl (the
-     * plugin's window on the Feinwerk Plugins screen, super users only, else ''). Empty for users without admin access,
+     * plugin's window on the Feinwerk Plugins screen, super users only, else ''). The free trial of trialDays starts only
+     * in that window: with installUrl '' say that the super user can start it in Matomo, and do not offer storeUrl as
+     * the way to it. Empty for users without admin access,
      * when promotions are off or before the connector is connected. From the cached list only, never throws; released
      * plugins will call it: never rename it or change its meaning.
      *
-     * @return list<array{slug: string, name: string, description: string, price: string, image: string, storeUrl: string, installUrl: string}>
+     * @return list<array{slug: string, name: string, description: string, price: string, trialDays: int, image: string, storeUrl: string, installUrl: string}>
      */
     public static function paidPluginRecommendations(int $max = 3): array
     {
@@ -127,6 +131,36 @@ final class Promotions
     }
 
     /**
+     * Shared interface for the hints of the other Feinwerk plugins: how many days the free trial of one Feinwerk plugin
+     * lasts when it can start in this Matomo now, e.g. 30, for "Try it free for 30 days"; else 0. Only a super user can
+     * start it, in the plugin's window on the Feinwerk Plugins screen: tell an admin of a site that their super user can,
+     * and do not present the store page as the way to it. The store decides: 0
+     * when the plugin was bought or tested before, on a test instance and for a free plugin; also 0 without admin access
+     * to a site, when promotions are off, before the connector is connected and in Matomo for WordPress. Demo mode: the
+     * plugin's trial length in any case. From the cached list only, no request, never throws; released plugins will call
+     * it: never rename it or change its meaning.
+     *
+     * @param  string  $slug  the plugin's technical name, e.g. "FeinwerkSearchReport"
+     */
+    public static function trialDays(string $slug): int
+    {
+        try {
+            if ($slug === '' || ! \Piwik\Piwik::isUserHasSomeAdminAccess() || ! self::areEnabled() || MatomoForWordPress::detected()) {
+                return 0;
+            }
+            foreach (PendingUpdates::cachedPlugins() as $plugin) {   // empty without an instance token
+                if (is_array($plugin) && ($plugin['slug'] ?? null) === $slug) {
+                    return TrialOffer::days($plugin, self::demo());
+                }
+            }
+
+            return 0;
+        } catch (\Throwable $e) {
+            return 0;
+        }
+    }
+
+    /**
      * Shared interface for the promotion placements of the other Feinwerk plugins: true when the recommendations above
      * come from the store's own list, so an empty answer means the store has nothing to recommend on this Matomo (show
      * nothing then, not a built-in list). True when promotions are on, this Matomo is connected and the plugin list has
@@ -144,7 +178,7 @@ final class Promotions
     /**
      * Paid Feinwerk plugins this Matomo lacks (has a build, not installed, not the connector), store order, cached list.
      *
-     * @return list<array{slug: string, name: string, description: string, price: string, image: string, storeUrl: string, installUrl: string}>
+     * @return list<array{slug: string, name: string, description: string, price: string, trialDays: int, image: string, storeUrl: string, installUrl: string}>
      */
     private static function candidates(int $max, bool $superUser): array
     {
@@ -172,6 +206,7 @@ final class Promotions
                 'name' => PluginName::of($plugin),
                 'description' => (string) $mapper->describe($plugin),
                 'price' => self::priceFrom($plugin['price_from'] ?? null),
+                'trialDays' => TrialOffer::days($plugin, $demo),
                 'image' => $superUser && preg_match('#^https?://#i', $artwork)
                     ? 'index.php?module=FeinwerkMarketplaceConnector&action=image&src='.rawurlencode($artwork) : '',
                 'storeUrl' => $store.'/'.$lang.'/plugins/'.rawurlencode($slug),
@@ -185,13 +220,20 @@ final class Promotions
         return $out;
     }
 
-    /** "from 59,00 € / month plus VAT" (net, with the store's VAT rate) in the admin's language, '' without a price. */
+    /**
+     * "from 590,00 € / year plus VAT" (net, with the store's VAT rate) in the admin's language; '' without a price or when
+     * the store names a period this version does not know (a price for the wrong period would be a false offer).
+     */
     private static function priceFrom($price): string
     {
         if (! is_array($price) || ! is_numeric($price['amount_eur'] ?? null)) {
             return '';
         }
         $intervals = ['monthly' => 'IntervalMonthly', 'yearly' => 'IntervalYearly', 'two_years' => 'IntervalTwoYears', 'once' => 'IntervalOnce'];
+        $interval = is_string($price['interval'] ?? null) ? ($intervals[$price['interval']] ?? null) : null;
+        if ($interval === null) {
+            return '';
+        }
         // The store's amount_eur is gross. With its VAT rate the store also sends the net amount, which it shows large
         // (the gross small): the net price plus VAT; a rate without a net amount keeps the
         // gross with "incl. VAT"; no rate (an older store) keeps the plain amount.
@@ -207,7 +249,7 @@ final class Promotions
 
         return \Piwik\Piwik::translate('FeinwerkMarketplaceConnector_'.$key, [
             $amount,
-            \Piwik\Piwik::translate('FeinwerkMarketplaceConnector_'.($intervals[$price['interval'] ?? ''] ?? 'IntervalMonthly')),
+            \Piwik\Piwik::translate('FeinwerkMarketplaceConnector_'.$interval),
         ]);
     }
 

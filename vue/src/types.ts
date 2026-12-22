@@ -76,6 +76,8 @@ export interface Promo {
   artworkUrl: string|null;
   tier: string;
   priceFrom: { amount_eur: string, interval: string, vat_rate?: number }|null;
+  // days of the free trial that can start here, 0 without one
+  trialDays?: number;
   // "Switch recommendations off" right here (Recommendation::current).
   offUrl?: string;
   offNonce?: string;

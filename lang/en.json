@@ -278,6 +278,8 @@
         "TrialEnded": "Trial ended on %s",
         "PromoStoreCta": "View in the Feinwerk store",
         "PromoAdminNote": "Your super user can install it in Matomo.",
+        "PromoTrial": "Try it free for %s days, no payment details",
+        "PromoTrialAdmin": "Your super user can try it free for %s days in Matomo, no payment details.",
         "WordPressRefused": "%s: in Matomo for WordPress, plugins are installed and updated in WordPress, not here.",
         "WordPressNote": "This Matomo runs in Matomo for WordPress. Plugins are installed and updated there in WordPress: free plugins from Matomo Analytics › Marketplace. Paid Feinwerk plugins are not yet available for Matomo for WordPress.",
         "WordPressMarketplace": "Open Matomo Analytics › Marketplace",
@@ -311,7 +313,7 @@
         "PriceFromVat": "from %1$s € / %2$s incl. VAT",
         "NoAccountNext": "After connecting you can buy plugins and test them for free.",
         "TrialPitch": "Test it free and without payment details. You buy a license only if you want to keep the plugin.",
-        "TrialReasonEmailUnverified": "Confirm the e-mail address of your Feinwerk customer account to test this plugin for free.",
+        "TrialReasonEmailUnverified": "Confirm the e-mail address of your Feinwerk account to test this plugin for free. You get the link by e-mail. In your Feinwerk account you can request it at any time.",
         "TrialReasonNoAccount": "Connect this Matomo with your Feinwerk account to test this plugin for free.",
         "TrialReasonUsed": "The free trial of this plugin has already been used for this Matomo.",
         "PriceFromNet": "from %1$s € / %2$s plus VAT",
@@ -328,8 +330,9 @@
         "ViewInStore": "View on plugins.feinwerk.io",
         "OpenPlugin": "Open plugin",
         "TrialPaused": "Trial paused",
-        "TrialConfirmBy": "Confirm the e-mail address of your Feinwerk account by %s, otherwise the trial pauses. You received the link by e-mail.",
-        "TrialPausedNote": "The trial is paused because the e-mail address of your Feinwerk account is not confirmed yet. Once you confirm it, the trial continues until %s. All data is kept.",
+        "TrialConfirmBy": "Confirm the e-mail address of your Feinwerk account by %s, otherwise the trial pauses. You get the link by e-mail. In your Feinwerk account you can request it at any time.",
+        "TrialPausedNote": "The trial is paused because the e-mail address of your Feinwerk account is not confirmed yet. All data is kept.",
+        "TrialPausedNext": "You get the confirmation link by e-mail. In your Feinwerk account you can request it at any time. Once you confirm the address, the trial continues until %s.",
         "TrialEndNote": "After that paused without a license: %s.",
         "TrialEndNoteGeneral": "After that the plugin pauses until you buy a license.",
         "TrialEndedNote": "Paused without a license: %s.",
@@ -338,8 +341,8 @@
         "TrialPrice": "License: %s",
         "TrialReasonTestInstance": "This Matomo counts as a test instance and gets no trial of its own. Test instances use the licenses of your Feinwerk account; you can try the plugin for free in your production Matomo.",
         "Task_trial_ended": "The free trial of %1$s ended on %2$s.",
-        "Task_trial_paused": "The trial of %1$s is paused because the e-mail address of your Feinwerk account is not confirmed yet. After the confirmation it continues until %2$s. You received the link by e-mail.",
-        "Task_trial_confirm": "Confirm the e-mail address of your Feinwerk account by %2$s, otherwise the trial of %1$s pauses. You received the link by e-mail.",
-        "Task_confirm_address": "To the Feinwerk account"
+        "Task_trial_paused": "The trial of %1$s is paused because the e-mail address of your Feinwerk account is not confirmed yet. After the confirmation it continues until %2$s. You get the link by e-mail. In your Feinwerk account you can request it at any time.",
+        "Task_trial_confirm": "Confirm the e-mail address of your Feinwerk account by %2$s, otherwise the trial of %1$s pauses. You get the link by e-mail. In your Feinwerk account you can request it at any time.",
+        "Task_confirm_address": "Confirm e-mail address"
     }
 }
