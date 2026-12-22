@@ -4,7 +4,7 @@
     <p class="fwmc-licenses-intro">
       {{ translate('FeinwerkMarketplaceConnector_LicensesIntro') }}
       <a v-if="safeAccountUrl" :href="safeAccountUrl" target="_blank" rel="noreferrer noopener">
-        {{ translate('FeinwerkMarketplaceConnector_LicensesAccount') }} ↗
+        {{ translate('FeinwerkMarketplaceConnector_LicensesAccount') }} <NewTab />
       </a>
     </p>
     <p v-if="!paid.length" class="fwmc-empty">
@@ -106,11 +106,12 @@ import { defineComponent, PropType } from 'vue';
 import { translate } from 'CoreHome';
 import { PluginRow } from '../types';
 import LicenseActions from '../LicenseActions/LicenseActions.vue';
+import NewTab from '../NewTab/NewTab.vue';
 import trialLabel, { quietBuy, trialRunning } from '../trial';
 import { formatDay } from '../labels';
 
 export default defineComponent({
-  components: { LicenseActions },
+  components: { LicenseActions, NewTab },
   emits: ['open'],
   props: {
     rows: { type: Array as PropType<PluginRow[]>, required: true },

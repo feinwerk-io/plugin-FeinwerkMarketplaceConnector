@@ -139,7 +139,7 @@
           {{ translate('FeinwerkMarketplaceConnector_StateReload') }}
         </a>
       </div>
-      <div class="fwmc-selfupdate" v-if="selfUpdate">
+      <div class="fwmc-selfupdate" v-if="selfUpdate && !hasTask('self_update')">
         <span>{{ translate(
           'FeinwerkMarketplaceConnector_SelfUpdateAvailable',
           selfUpdate.installedVersion,
@@ -157,7 +157,12 @@
           <input type="hidden" name="nonce" :value="formNonce" />
           <input type="hidden" name="slug" :value="selfUpdate.slug" />
           <input type="hidden" name="version" :value="selfUpdate.latestVersion" />
-          <button type="submit" class="btn fwmc-primary" :disabled="busyForm === 'self'">
+          <!-- quiet on Manage: the connector's row there has the same button -->
+          <button
+            type="submit"
+            :class="tab === 'verwaltung' ? 'btn btn-outline' : 'btn fwmc-primary'"
+            :disabled="busyForm === 'self'"
+          >
             {{ busyForm === 'self'
               ? translate('FeinwerkMarketplaceConnector_Working')
               : translate('FeinwerkMarketplaceConnector_UpdateTo', selfUpdate.latestVersion) }}
@@ -179,7 +184,7 @@
             target="_blank"
             rel="noreferrer noopener"
           >
-            {{ translate('FeinwerkMarketplaceConnector_OfflineLink') }} ↗
+            {{ translate('FeinwerkMarketplaceConnector_OfflineLink') }} <NewTab />
           </a>
         </template>
         <template v-else>
@@ -188,7 +193,7 @@
             : 'FeinwerkMarketplaceConnector_CachedNote') }}
         </template>
         <form
-          v-if="refreshErrorKind === 'auth'"
+          v-if="refreshErrorKind === 'auth' && !hasTask('connection_auth')"
           method="post"
           :action="connectUrl"
           class="fwmc-note-action"
@@ -311,6 +316,7 @@ import PromoBanner from '../PromoBanner/PromoBanner.vue';
 import StarterCard from '../StarterCard/StarterCard.vue';
 import DetailModal from '../DetailModal/DetailModal.vue';
 import FeedbackBar from '../FeedbackBar/FeedbackBar.vue';
+import NewTab from '../NewTab/NewTab.vue';
 import { formatMoment } from '../labels';
 import {
   ActionItem, FeedbackSettings, PluginRow, Promo, Starter,
@@ -326,6 +332,7 @@ export default defineComponent({
     LicenseTable,
     PromoBanner,
     StarterCard,
+    NewTab,
   },
   props: {
     rows: { type: Array as PropType<PluginRow[]>, required: true },
@@ -516,6 +523,10 @@ export default defineComponent({
     },
   },
   methods: {
+    // The Tasks tab has this step as a task with its own button: not a second one above the list.
+    hasTask(kind: string): boolean {
+      return this.tab === 'aufgaben' && this.actionItems.some((item) => item.kind === kind);
+    },
     formatMoment,
     translate,
     // The plugin window gets its own history entry (same address), so the browser's Back button

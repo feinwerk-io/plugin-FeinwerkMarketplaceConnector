@@ -415,6 +415,7 @@ class FeinwerkMarketplaceConnector extends \Piwik\Plugin
             return;
         }
         UpgradeWatcher::observe();
+        InstallWatch::check();
 
         if (! in_array(Piwik::getModule(), self::NOTICE_MODULES, true)) {
             return;
@@ -672,7 +673,7 @@ class FeinwerkMarketplaceConnector extends \Piwik\Plugin
      * carry the same key set, so this list is exhaustive for both.
      */
     /** The texts of the recommendation card on the administration home (PromoBanner and its price line). */
-    private const CARD_TEXTS = ['PromoAdminNote', 'PromoClose', 'PromoCta', 'PromoLabel', 'PromoOffDone', 'PromoOffUndo',
+    private const CARD_TEXTS = ['OpensNewTab', 'PromoAdminNote', 'PromoClose', 'PromoCta', 'PromoLabel', 'PromoOffDone', 'PromoOffUndo',
         'PromoSettings', 'PromoStoreCta', 'PromoTrial', 'PromoTrialAdmin', 'Working', 'PriceFrom', 'PriceFromNet', 'PriceFromVat',
         'IntervalMonthly', 'IntervalYearly', 'IntervalTwoYears', 'IntervalOnce'];
 

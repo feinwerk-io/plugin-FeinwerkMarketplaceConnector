@@ -24,7 +24,7 @@
         :title="label(choice)"
         :aria-label="label(choice)"
         :aria-pressed="vote === choice ? 'true' : 'false'"
-        @click="send(choice)"
+        @click="send(choice, $event)"
       >
         <svg
           viewBox="0 0 24 24"
@@ -41,6 +41,7 @@
     </template>
     <a
       v-if="feedback.supportUrl"
+      ref="support"
       class="fwmc-feedback-support"
       :href="feedback.supportUrl"
       target="_blank"
@@ -120,11 +121,22 @@ export default defineComponent({
     label(choice: Vote): string {
       return choice === 'up' ? this.tr('FeedbackYes') : this.tr('FeedbackNo');
     },
-    send(vote: Vote) {
+    send(vote: Vote, event: MouseEvent) {
       if (this.vote) {
         return;
       }
       this.vote = vote;
+      // The thumb is gone now: who voted by keyboard goes on at the support link, not at the top of
+      // the page. A click by keyboard counts no mouse clicks, one by a screen reader names no
+      // pointer.
+      if (event.detail === 0 || (event as PointerEvent).pointerType === '') {
+        this.$nextTick(() => {
+          const support = this.$refs.support as HTMLElement|undefined;
+          if (support) {
+            support.focus({ preventScroll: true });
+          }
+        });
+      }
       try {
         const stored = { version: this.feedback.version, vote };
         window.localStorage.setItem(storageKey(this.topic), JSON.stringify(stored));

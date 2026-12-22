@@ -97,13 +97,14 @@ final class LicenseEndNotice
     {
         $lang = str_starts_with((string) \Piwik\Plugins\LanguagesManager\LanguagesManager::getLanguageCodeForCurrentUser(), 'de') ? 'de' : 'en';
         $store = rtrim(MarketplaceClientFactory::url(), '/');
+        $newTab = htmlspecialchars(trim(Piwik::translate('FeinwerkMarketplaceConnector_OpensNewTab'), '()'), ENT_QUOTES);
         $items = [];
         foreach ($lapsed as $slug => $endedAt) {
             // A super user renews in the plugin window (buying there refreshes the list, so the warning goes at once);
             // an admin gets the store page.
             $link = $superUser
                 ? '<a href="'.htmlspecialchars('index.php?module=FeinwerkMarketplaceConnector&action=index&fwmc_open='.rawurlencode((string) $slug), ENT_QUOTES).'">'
-                : '<a href="'.htmlspecialchars($store.'/'.$lang.'/plugins/'.rawurlencode((string) $slug), ENT_QUOTES).'" target="_blank" rel="noopener noreferrer">';
+                : '<a href="'.htmlspecialchars($store.'/'.$lang.'/plugins/'.rawurlencode((string) $slug), ENT_QUOTES).'" target="_blank" rel="noopener noreferrer" title="'.$newTab.'">';
             $items[] = Piwik::translate('FeinwerkMarketplaceConnector_LicenseEndedItem', [
                 htmlspecialchars(PluginName::of($rows[$slug] ?? ['slug' => $slug]), ENT_QUOTES),
                 htmlspecialchars(Date::factory($endedAt)->getLocalized(Date::DATE_FORMAT_SHORT), ENT_QUOTES),

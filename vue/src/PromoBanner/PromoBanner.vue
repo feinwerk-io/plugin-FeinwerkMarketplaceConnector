@@ -43,7 +43,7 @@
           :href="safeStoreUrl"
           target="_blank"
           rel="noopener noreferrer"
-        >{{ tr('PromoStoreCta') }} <span aria-hidden="true">↗</span></a>
+        >{{ tr('PromoStoreCta') }} <NewTab /></a>
         <button
           v-else-if="inline"
           type="button"
@@ -85,6 +85,7 @@
 import { defineComponent, PropType } from 'vue';
 import { translate } from 'CoreHome';
 import FeinwerkLogo from '../FeinwerkLogo/FeinwerkLogo.vue';
+import NewTab from '../NewTab/NewTab.vue';
 import proxied from '../proxied';
 import { Promo } from '../types';
 import { priceFromText } from '../vat';
@@ -96,7 +97,7 @@ function storageKey(slug: string): string {
 }
 
 export default defineComponent({
-  components: { FeinwerkLogo },
+  components: { FeinwerkLogo, NewTab },
   emits: ['open'],
   props: {
     promo: { type: Object as PropType<Promo|null>, default: null },

@@ -54,6 +54,7 @@ class PluginInstallerBridge
             $installer = new PluginInstaller();
             $metadata = $installer->installOrUpdatePluginFromFile($zipPath);
             $pluginName = $metadata->name;
+            InstallWatch::remember($pluginName);
 
             if ($activate) {
                 Manager::getInstance()->activatePlugin($pluginName);

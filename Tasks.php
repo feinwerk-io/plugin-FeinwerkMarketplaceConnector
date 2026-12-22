@@ -24,6 +24,7 @@ class Tasks extends \Piwik\Plugin\Tasks
         $this->daily('checkForUpdates', null, self::LOW_PRIORITY);
         $this->hourly('runPendingSwap', null, self::LOW_PRIORITY);
         $this->hourly('refreshAfterEndedTrial', null, self::LOW_PRIORITY);
+        $this->hourly('checkInstalledVersions', null, self::LOW_PRIORITY);
     }
 
     /** For tests: the current time. */
@@ -73,6 +74,12 @@ class Tasks extends \Piwik\Plugin\Tasks
     private static function outdateWindows(string $url, string $token): void
     {
         (new PluginDetailCache(MarketplaceClientFactory::make($url, $token), new OptionCacheStore()))->invalidateAll();
+    }
+
+    /** An update whose new version Matomo has not noticed yet (InstallWatch). Asks nothing of the store. */
+    public function checkInstalledVersions(): void
+    {
+        InstallWatch::check();
     }
 
     /** Finish a Matomo major change: retry hourly for a day, then daily, until every plugin is switched. */

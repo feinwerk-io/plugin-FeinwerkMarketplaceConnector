@@ -1,7 +1,7 @@
 <template>
   <div class="fwmc-manage">
     <BatchUpdate
-      v-if="batchCandidates.length > 1 && batchNonce"
+      v-if="batchShown"
       :candidates="batchCandidates"
       :selected="selected"
       :nonce="batchNonce"
@@ -71,7 +71,7 @@
                       rel="noreferrer noopener"
                       class="fwmc-learn"
                     >
-                      {{ translate('FeinwerkMarketplaceConnector_LearnMore') }} ↗
+                      {{ translate('FeinwerkMarketplaceConnector_LearnMore') }} <NewTab />
                     </a>
                   </div>
                 </div>
@@ -152,7 +152,7 @@
                   :label="actionFor(row) || ''"
                   :plugin-name="row.displayName"
                   :is-update="row.status === 'update_available'"
-                  :quiet="row.status !== 'update_available'"
+                  :quiet="batchShown || row.status !== 'update_available'"
                   :db-change="row.dbChange || null"
                   :held="dbHeld.includes(row.slug) && row.status === 'update_available'"
                 />
@@ -212,6 +212,7 @@ import { translate } from 'CoreHome';
 import InstallForm from '../InstallForm/InstallForm.vue';
 import LicenseActions from '../LicenseActions/LicenseActions.vue';
 import BatchUpdate from '../BatchUpdate/BatchUpdate.vue';
+import NewTab from '../NewTab/NewTab.vue';
 import canBatch from '../batch';
 import activateLink from '../activate';
 import trialLabel, { quietBuy, trialRunning } from '../trial';
@@ -221,7 +222,9 @@ import { PluginRow } from '../types';
 type Row = PluginRow;
 
 export default defineComponent({
-  components: { InstallForm, LicenseActions, BatchUpdate },
+  components: {
+    InstallForm, LicenseActions, BatchUpdate, NewTab,
+  },
   inject: { wordpress: { from: 'fwmcWordPress', default: false } },
   props: {
     rows: { type: Array as () => Row[], required: true },
@@ -247,6 +250,10 @@ export default defineComponent({
     return { selected: [] as string[] };
   },
   computed: {
+    // "Update all" is the one filled button then, the single updates are quiet.
+    batchShown(): boolean {
+      return this.batchCandidates.length > 1 && !!this.batchNonce;
+    },
     // Matomo for WordPress updates one plugin at a time: no selection column there.
     batchCandidates(): Row[] {
       if (this.wordpress === true) return [];

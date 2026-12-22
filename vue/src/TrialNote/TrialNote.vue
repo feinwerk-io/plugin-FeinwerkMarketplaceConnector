@@ -6,7 +6,7 @@
     <template v-else><p v-for="line in lines" :key="line">{{ line }}</p></template>
     <a v-if="needsConfirmation && safeAccountUrl" :href="safeAccountUrl" target="_blank"
        rel="noreferrer noopener">
-      {{ translate('FeinwerkMarketplaceConnector_Task_confirm_address') }} ↗
+      {{ translate('FeinwerkMarketplaceConnector_Task_confirm_address') }} <NewTab />
     </a>
   </div>
 </template>
@@ -14,11 +14,13 @@
 <script lang="ts">
 import { defineComponent, PropType } from 'vue';
 import { translate } from 'CoreHome';
+import NewTab from '../NewTab/NewTab.vue';
 import { formatDay } from '../labels';
 import { priceFromText } from '../vat';
 import { PluginRow, Trial } from '../types';
 
 export default defineComponent({
+  components: { NewTab },
   props: {
     row: { type: Object as PropType<PluginRow>, required: true },
     // The trial as it is now (the window may know more than the page's row).

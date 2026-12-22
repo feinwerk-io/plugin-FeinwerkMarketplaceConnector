@@ -1,5 +1,17 @@
 # Changelog
 
+## 5.17.0
+
+- After an update with a database change Matomo shows its database update screen reliably, also when another page was
+  being loaded during the update.
+- When several updates wait, "Update all" is highlighted and the buttons of the single updates are quiet. The task list no
+  longer shows the update of the connector and "Connect again" twice.
+- The feedback row says after a thumbs down in one short sentence where to write to us. After a vote by keyboard the
+  focus goes to the support link instead of the top of the page.
+- Screen readers announce links that open in a new tab.
+- The plans say "up to 4 Matomo users" instead of "up to 4 users".
+- The plugin descriptions of the store also pass Matomo's own HTML filter before they are shown.
+
 ## 5.16.0
 
 - The recommendation of a paid plugin names the free trial first ("Try it free for 30 days, no payment details"), with the

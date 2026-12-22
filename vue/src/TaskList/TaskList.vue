@@ -2,7 +2,7 @@
   <!-- The "Aufgaben" tab: Core/ActionItems, each kind with its text and its button. -->
   <div class="fwmc-tasks">
     <BatchUpdate
-      v-if="batchCandidates.length > 1 && batchNonce"
+      v-if="batchShown"
       :candidates="batchCandidates"
       :nonce="batchNonce"
       :update-url="batchUpdateUrl"
@@ -37,7 +37,7 @@
             :href="offlineDocsUrl"
             target="_blank"
             rel="noreferrer noopener"
-          >{{ tr('OfflineLink') }} ↗</a>
+          >{{ tr('OfflineLink') }} <NewTab /></a>
           <a
             v-else-if="item.kind === 'db_update'"
             class="btn fwmc-primary"
@@ -65,6 +65,7 @@
             :is-update="true"
             :db-change="plugin.dbChange || null"
             :held="item.kind === 'db_held'"
+            :quiet="batchShown"
           />
           <a
             v-else-if="['trial_confirm', 'trial_paused'].includes(item.kind) && safe(accountUrl)"
@@ -72,7 +73,7 @@
             :href="accountUrl"
             target="_blank"
             rel="noreferrer noopener"
-          >{{ tr('Task_confirm_address') }} ↗</a>
+          >{{ tr('Task_confirm_address') }} <NewTab /></a>
           <template v-else-if="buyKinds.includes(item.kind) && plugin">
             <LicenseActions
               v-if="licensingAvailable && plugin.licenseClaimable"
@@ -95,7 +96,7 @@
               target="_blank"
               rel="noreferrer noopener"
             >
-              {{ tr('LearnMore') }} ↗
+              {{ tr('LearnMore') }} <NewTab />
             </a>
           </template>
           <a
@@ -103,7 +104,7 @@
             :href="accountUrl"
             target="_blank"
             rel="noreferrer noopener"
-          >{{ tr('Task_renew') }} ↗</a>
+          >{{ tr('Task_renew') }} <NewTab /></a>
           <button
             v-else-if="item.kind === 'license_claimable'"
             type="button"
@@ -124,6 +125,7 @@ import InstallForm from '../InstallForm/InstallForm.vue';
 import LicenseActions from '../LicenseActions/LicenseActions.vue';
 import TrialNote from '../TrialNote/TrialNote.vue';
 import BatchUpdate from '../BatchUpdate/BatchUpdate.vue';
+import NewTab from '../NewTab/NewTab.vue';
 import canBatch from '../batch';
 import { formatDay } from '../labels';
 import { claimSubmit } from '../actionContext';
@@ -132,9 +134,10 @@ const PREFIX = 'FeinwerkMarketplaceConnector_';
 
 export default defineComponent({
   components: {
-    InstallForm, LicenseActions, BatchUpdate, TrialNote,
+    InstallForm, LicenseActions, BatchUpdate, NewTab, TrialNote,
   },
   emits: ['open'],
+  inject: { wordpress: { from: 'fwmcWordPress', default: false } },
   props: {
     items: { type: Array as PropType<ActionItem[]>, required: true },
     rows: { type: Array as PropType<PluginRow[]>, required: true },
@@ -165,8 +168,14 @@ export default defineComponent({
     entries(): { item: ActionItem, plugin: PluginRow|null }[] {
       return this.items.map((item) => ({ item, plugin: this.row(item) }));
     },
-    // The updates of the list (plain and held for their database change), as rows.
+    // "Update all" is the one filled button then, the single updates are quiet.
+    batchShown(): boolean {
+      return this.batchCandidates.length > 1 && !!this.batchNonce;
+    },
+    // The updates of the list (plain and held for their database change), as rows. Matomo for
+    // WordPress updates one plugin at a time.
     batchCandidates(): PluginRow[] {
+      if (this.wordpress === true) return [];
       const slugs = this.items.filter((i) => i.kind === 'update' || i.kind === 'db_held').map((i) => i.slug);
       return this.rows.filter((r) => slugs.includes(r.slug) && canBatch(r, this.selfSlug));
     },

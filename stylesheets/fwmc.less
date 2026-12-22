@@ -881,6 +881,17 @@
   .fwmc-starter .fwmc-promo-actions form { margin: 0; }
 
   .fwmc-promo-price { color: @text; font-weight: 600; font-size: 13px; }
+  // Words for a screen reader only (NewTab).
+  .fwmc-newtab { position: relative; white-space: nowrap; }
+  .fwmc-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
   .fwmc-promo-trial { margin: 0 0 14px; color: @text; font-weight: 600; font-size: 14px; line-height: 1.4; }
   .fwmc-promo-trial-text { margin-right: 4px; }   // here, not on the price: it may start a line of its own
   .fwmc-promo-price--small { color: @muted; font-weight: 400; font-size: 12px; white-space: nowrap; }

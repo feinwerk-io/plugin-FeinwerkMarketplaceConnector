@@ -110,7 +110,7 @@
                 />
                 <a v-if="paused" class="btn fwmc-primary" :href="safeAccountUrl" target="_blank"
                    rel="noreferrer noopener">
-                  {{ translate('FeinwerkMarketplaceConnector_Task_confirm_address') }} ↗
+                  {{ translate('FeinwerkMarketplaceConnector_Task_confirm_address') }} <NewTab />
                 </a>
                 <LicenseActions
                   kind="buy"
@@ -127,7 +127,7 @@
                 rel="noreferrer noopener"
                 class="fwmc-buy-link"
               >
-                {{ translate('FeinwerkMarketplaceConnector_BuyOnMarketplace') }} ↗
+                {{ translate('FeinwerkMarketplaceConnector_BuyOnMarketplace') }} <NewTab />
               </a>
               <span
                 v-else-if="cta === 'dev'"
@@ -211,7 +211,7 @@
               <p v-if="priceLine">{{ priceLine }}</p>
               <a v-if="safeStorefrontUrl" :href="safeStorefrontUrl" target="_blank"
                  rel="noreferrer noopener">
-                {{ translate('FeinwerkMarketplaceConnector_ViewInStore') }} ↗
+                {{ translate('FeinwerkMarketplaceConnector_ViewInStore') }} <NewTab />
               </a>
             </div>
             <p v-else-if="cta === 'buyhere' && trialOffered" class="fwmc-trial-pitch">
@@ -223,7 +223,7 @@
               {{ trialReasonText }}
               <a v-if="trialReasonAccount" :href="trialReasonAccount" target="_blank"
                  rel="noreferrer noopener">
-                {{ translate('FeinwerkMarketplaceConnector_Task_confirm_address') }} ↗
+                {{ translate('FeinwerkMarketplaceConnector_Task_confirm_address') }} <NewTab />
               </a>
             </p>
           </div>
@@ -231,8 +231,8 @@
 
         <div class="fwmc-modal-columns">
           <div class="fwmc-modal-main">
-            <!-- Trusted only because the store sanitizes both fields (html_input strip). -->
-            <div v-if="longDescription" v-html="longDescription"></div>
+            <!-- The store cleans both fields already; Matomo's own filter is the second lock. -->
+            <div v-if="longDescription" v-html="$sanitize(longDescription)"></div>
             <template v-if="screenshots.length">
               <h3>{{ translate('FeinwerkMarketplaceConnector_Screenshots') }}</h3>
               <div class="fwmc-shots">
@@ -286,7 +286,7 @@
                 </form>
                 <a v-else-if="safeStorefrontUrl" :href="safeStorefrontUrl" target="_blank"
                    rel="noreferrer noopener" class="fwmc-plan-link">
-                  <PlanCard :plan="plan" />
+                  <PlanCard :plan="plan" /><NewTab words-only />
                 </a>
                 <PlanCard v-else :plan="plan" />
               </template>
@@ -371,7 +371,7 @@
               />
               <a v-if="paused" class="btn fwmc-primary" :href="safeAccountUrl" target="_blank"
                  rel="noreferrer noopener">
-                {{ translate('FeinwerkMarketplaceConnector_Task_confirm_address') }} ↗
+                {{ translate('FeinwerkMarketplaceConnector_Task_confirm_address') }} <NewTab />
               </a>
               <LicenseActions
                 kind="buy"
@@ -388,7 +388,7 @@
               rel="noreferrer noopener"
               class="fwmc-buy-link"
             >
-              {{ translate('FeinwerkMarketplaceConnector_BuyOnMarketplace') }} ↗
+              {{ translate('FeinwerkMarketplaceConnector_BuyOnMarketplace') }} <NewTab />
             </a>
             <span
               v-else-if="cta === 'dev'"
@@ -456,6 +456,7 @@ import BugReportForm from '../BugReportForm/BugReportForm.vue';
 import ConnectActions from '../ConnectActions/ConnectActions.vue';
 import InstallForm from '../InstallForm/InstallForm.vue';
 import LicenseActions from '../LicenseActions/LicenseActions.vue';
+import NewTab from '../NewTab/NewTab.vue';
 import PlanCard from '../PlanCard/PlanCard.vue';
 import TrialNote from '../TrialNote/TrialNote.vue';
 import { addActionContext, claimSubmit } from '../actionContext';
@@ -469,7 +470,14 @@ import { Trial } from '../types';
 
 export default defineComponent({
   components: {
-    MatomoDialog, BugReportForm, ConnectActions, InstallForm, LicenseActions, PlanCard, TrialNote,
+    MatomoDialog,
+    BugReportForm,
+    ConnectActions,
+    InstallForm,
+    LicenseActions,
+    NewTab,
+    PlanCard,
+    TrialNote,
   },
   // Forms in this window tell the server to reopen it after their action (actionContext.ts).
   provide: { fwmcInWindow: true },
