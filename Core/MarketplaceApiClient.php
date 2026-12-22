@@ -173,9 +173,10 @@ final class MarketplaceApiClient
         // A whole ZIP: on curl hosts the timeout covers the full transfer, so the short default of the list calls would
         // fail on a slow or distant server.
         $response = $this->transport->get($url, $this->authHeaders(), self::DOWNLOAD_TIMEOUT);
-        // The download's only 403 is the license check (a revoked token answers 403 on every call, so the update check
-        // fails first). Matched on the status of this call, not on the message text.
-        if ($response->status === 403) {
+        // The store's only 403 here is the license check (a revoked token answers 403 on every call, so the update check
+        // fails first). Matched on the status of this call, not on the message text; the 403 page of a web filter that
+        // blocks ZIP files is no license answer.
+        if ($response->status === 403 && self::fromStore($response)) {
             throw new MarketplaceLicenseException("No valid license for {$slug} on this Matomo instance (HTTP 403). "
                 .'Renew or assign the license in your account on plugins.feinwerk.io.'.$this->reason($response));
         }
@@ -267,7 +268,7 @@ final class MarketplaceApiClient
     {
         $query = http_build_query(['locale' => $lang === 'de' ? 'de' : 'en'] + array_intersect_key($env, ['matomo_version' => 1, 'php_version' => 1]));
         $response = $this->transport->get($this->baseUrl.'/api/v1/wordpress/plugins/'.rawurlencode($slug).'?'.$query, $this->authHeaders());
-        if ($response->status === 403) {
+        if ($response->status === 403 && self::fromStore($response)) {
             throw new MarketplaceLicenseException('No licence for this plugin on this instance (HTTP 403).');
         }
         if ($response->status === 404) {
@@ -369,13 +370,34 @@ final class MarketplaceApiClient
             throw new MarketplaceUnreachableException('Marketplace not reachable (HTTP 0).'.$this->transportReason($response));
         }
 
-        if ($response->status === 401) {
-            throw new MarketplaceAuthException('Marketplace rejected the instance token (HTTP 401). Check the token in the settings.');
+        // 401: no known token, 403: a revoked one (its instance was removed in the account). A proxy's own page with
+        // that status says nothing about the token.
+        $denied = in_array($response->status, [401, 403], true);
+        if ($denied && self::fromStore($response)) {
+            throw new MarketplaceAuthException("Marketplace rejected the instance token (HTTP {$response->status}). Check the token in the settings.");
         }
 
         if ($response->status < 200 || $response->status >= 300) {
-            throw new MarketplaceException("Marketplace API error (HTTP {$response->status}).".$this->reason($response));
+            throw new MarketplaceException("Marketplace API error (HTTP {$response->status}).".($denied
+                ? ' The answer is not from plugins.feinwerk.io: a proxy or firewall in front of this server may block the request.'
+                : $this->reason($response)));
         }
+    }
+
+    /**
+     * True for an error the store wrote itself: JSON with a message or a code. The block page of a proxy or firewall is
+     * not, so its status must not be read as an answer about the license or the token.
+     */
+    private static function fromStore(HttpResponse $response): bool
+    {
+        $body = $response->jsonBody();
+        foreach (['message', 'code', 'error'] as $key) {
+            if (is_string($body[$key] ?? null) && trim($body[$key]) !== '') {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /** What the transport reported about a failed request, one line, never the token. */

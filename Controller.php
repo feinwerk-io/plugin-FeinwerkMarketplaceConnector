@@ -3,6 +3,7 @@
 namespace Piwik\Plugins\FeinwerkMarketplaceConnector;
 
 use Piwik\Container\StaticContainer;
+use Piwik\Date;
 use Piwik\Nonce;
 use Piwik\Notification;
 use Piwik\Notification\Manager as NotificationManager;
@@ -13,6 +14,8 @@ use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\ConnectFlow;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\ConnectSource;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\MatomoMajor;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\Dto\CachedPlugins;
+use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\Dto\PluginStatusRow;
+use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\Exceptions\MarketplaceAuthException;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\Exceptions\MarketplaceFeatureMissingException;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\FeedbackVote;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\Exceptions\MarketplaceLicenseException;
@@ -368,11 +371,39 @@ class Controller extends \Piwik\Plugin\ControllerAdmin
                 new OptionCacheStore()
             );
             $result = $cache->get($slug);
+            if ($this->trialIsNewsToTheList($settings, $slug, $result)) {
+                $this->refreshLists($settings); // never throws
+            }
         }
 
         \Piwik\Common::sendHeader('Content-Type: application/json; charset=utf-8');
 
         return (string) json_encode($result);
+    }
+
+    /**
+     * The window's fresh answer offers a free trial that the older stored list does not know yet, for example because the
+     * customer confirmed the account's e-mail address in between. startTrial() reads the list, so it has to catch up.
+     *
+     * @param  array{url: string, token: string}  $settings
+     * @param  array{data: ?array, fetchedAt: ?int, stale: bool, error: ?string, errorKind: ?string}  $detail
+     */
+    private function trialIsNewsToTheList(array $settings, string $slug, array $detail): bool
+    {
+        if (($detail['data']['trial_available'] ?? null) !== true || $detail['stale']) {
+            return false;
+        }
+        $list = $this->marketplaceCache($settings)->cached();
+        if ($list->fetchedAt === null || $list->fetchedAt >= (int) $detail['fetchedAt']) {
+            return false;
+        }
+        foreach ($list->plugins as $plugin) {
+            if (($plugin['slug'] ?? null) === $slug) {
+                return ($plugin['trial_available'] ?? false) !== true;
+            }
+        }
+
+        return false;
     }
 
     /**
@@ -748,14 +779,23 @@ class Controller extends \Piwik\Plugin\ControllerAdmin
 
         $slug = \Piwik\Common::getRequestVar('slug', '', 'string', $_POST);
         $settings = $this->settings();
-        $row = null;
         // In Matomo for WordPress only for the plugins that install through WordPress (WordPress mode).
-        $rows = $this->isSlug($slug) && $settings['token'] !== '' && (! MatomoForWordPress::detected() || WordPressMode::isAvailable($slug))
-            ? PluginOperations::rows($this->marketplaceCache($settings)->cached(), $this->adminLang())
-            : [];
-        foreach ($rows as $candidate) {
-            if ($candidate->slug === $slug && $candidate->trialAvailable) {
-                $row = $candidate;
+        $possible = $this->isSlug($slug) && $settings['token'] !== '' && (! MatomoForWordPress::detected() || WordPressMode::isAvailable($slug));
+        $row = $possible ? $this->listedRow($slug, $this->marketplaceCache($settings)->cached()) : null;
+        if ($row !== null && ! $row->trialAvailable) {
+            // The button came from a newer or an older answer than the stored list: ask once more, then say why not.
+            $list = $this->refreshLists($settings);
+            $row = $this->listedRow($slug, $list);
+            if ($row === null || ! $row->trialAvailable) {
+                [$message, $notice] = match ($list->errorKind) {
+                    CachedPlugins::ERROR_AUTH => [Piwik::translate('FeinwerkMarketplaceConnector_AuthErrorNote'), self::RESULT_NOTICE_CONNECT],
+                    CachedPlugins::ERROR_OFFLINE => [Piwik::translate('FeinwerkMarketplaceConnector_Offline'), self::RESULT_NOTICE],
+                    default => [Piwik::translate('FeinwerkMarketplaceConnector_TrialRefused', [$this->displayName($slug)]), self::RESULT_NOTICE],
+                };
+                $this->notify($message, Notification::CONTEXT_WARNING, $notice);
+                $this->backToScreen($slug);
+
+                return '';
             }
         }
         if ($row === null) {
@@ -772,10 +812,13 @@ class Controller extends \Piwik\Plugin\ControllerAdmin
 
             return '';
         }
-        // A beta is installed only by its own labelled click (5.6.0): the trial starts, the window offers the install.
-        [$sentence, $context] = $this->beginTrial($settings, $slug, $row->beta);
-        if ($context !== Notification::CONTEXT_SUCCESS || $row->installedVersion !== null || $row->latestVersion === null || $row->beta) {
-            $this->notify($sentence, $context);
+        // Two builds are installed only by their own click: the trial starts, the window offers the install. A beta, which
+        // is labelled there, and a build with a database change: its install button shows what changes first and leaves
+        // the activation to the console on a large instance (InstallForm).
+        $ownClick = $row->beta || $row->dbChange !== null;
+        [$sentence, $context, $notice] = $this->beginTrial($settings, $slug, $ownClick && $row->installedVersion === null);
+        if ($context !== Notification::CONTEXT_SUCCESS || $row->installedVersion !== null || $row->latestVersion === null || $ownClick) {
+            $this->notify($sentence, $context, $notice);
             $this->backToScreen($slug);
 
             return '';
@@ -800,11 +843,24 @@ class Controller extends \Piwik\Plugin\ControllerAdmin
         return '';
     }
 
+    /** The plugin's row of the screen from that list; null when the list does not name it. */
+    private function listedRow(string $slug, CachedPlugins $list): ?PluginStatusRow
+    {
+        foreach (PluginOperations::rows($list, $this->adminLang()) as $row) {
+            if ($row->slug === $slug) {
+                return $row;
+            }
+        }
+
+        return null;
+    }
+
     /**
-     * Asks the store for the trial and refreshes the list. Returns the sentence for the admin and its notice context.
+     * Asks the store for the trial and refreshes the list. Returns the sentence for the admin, its notice context and
+     * the notice's id (the one with the Connect button when the store rejects the instance token).
      *
      * @param  array{url: string, token: string}  $settings
-     * @return array{0: string, 1: string}
+     * @return array{0: string, 1: string, 2: string}
      */
     private function beginTrial(array $settings, string $slug, bool $installNext): array
     {
@@ -812,17 +868,19 @@ class Controller extends \Piwik\Plugin\ControllerAdmin
         try {
             $trial = $this->client($settings)->startTrial($slug, $this->adminLang());
             $this->refreshLists($settings);
-            $until = substr($trial['valid_until'], 0, 10);
+            $until = Date::factory(substr($trial['valid_until'], 0, 10))->getLocalized(Date::DATE_FORMAT_SHORT);
 
-            return [Piwik::translate($installNext ? 'FeinwerkMarketplaceConnector_TrialStartedInstallNow' : 'FeinwerkMarketplaceConnector_TrialStarted', [$name, $until]), Notification::CONTEXT_SUCCESS];
+            return [Piwik::translate($installNext ? 'FeinwerkMarketplaceConnector_TrialStartedInstallNow' : 'FeinwerkMarketplaceConnector_TrialStarted', [$name, $until]), Notification::CONTEXT_SUCCESS, self::RESULT_NOTICE];
         } catch (MarketplaceTrialRefusedException $e) {
             $sentence = Piwik::translate('FeinwerkMarketplaceConnector_TrialRefused', [$name]);
 
-            return [$e->storeMessage !== '' ? $sentence.' '.$e->storeMessage : $sentence, Notification::CONTEXT_WARNING];
+            return [$e->storeMessage !== '' ? $sentence.' '.$e->storeMessage : $sentence, Notification::CONTEXT_WARNING, self::RESULT_NOTICE];
         } catch (MarketplaceUnreachableException $e) {
-            return [Piwik::translate('FeinwerkMarketplaceConnector_Offline'), Notification::CONTEXT_WARNING];
+            return [Piwik::translate('FeinwerkMarketplaceConnector_Offline'), Notification::CONTEXT_WARNING, self::RESULT_NOTICE];
+        } catch (MarketplaceAuthException $e) {
+            return [Piwik::translate('FeinwerkMarketplaceConnector_AuthErrorNote'), Notification::CONTEXT_WARNING, self::RESULT_NOTICE_CONNECT];
         } catch (\Throwable $e) {
-            return [Piwik::translate('FeinwerkMarketplaceConnector_LicensingFailed', [$name, $e->getMessage()]), Notification::CONTEXT_ERROR];
+            return [Piwik::translate('FeinwerkMarketplaceConnector_LicensingFailed', [$name, $e->getMessage()]), Notification::CONTEXT_ERROR, self::RESULT_NOTICE];
         }
     }
 
@@ -1031,6 +1089,10 @@ class Controller extends \Piwik\Plugin\ControllerAdmin
             return;
         } elseif ($e instanceof MarketplaceUnreachableException) {
             $this->notify(Piwik::translate('FeinwerkMarketplaceConnector_Offline'), Notification::CONTEXT_WARNING);
+
+            return;
+        } elseif ($e instanceof MarketplaceAuthException) {
+            $this->notify(Piwik::translate('FeinwerkMarketplaceConnector_AuthErrorNote'), Notification::CONTEXT_WARNING, self::RESULT_NOTICE_CONNECT);
 
             return;
         }

@@ -1,5 +1,23 @@
 # Changelog
 
+## 5.14.2
+
+- Visits that arrive late are no longer missing from Matomo's own reports when a Feinwerk plugin builds its reports for the
+  same day again. The connector takes care of this for all Feinwerk plugins, older versions included.
+- "Try it free" no longer skips the database warning: a plugin that adds columns to Matomo's raw data tables (Channel
+  Grouping, Tracking Spam Score) starts its trial, and the install is a click of its own that first shows what changes.
+  On large instances the activation stays on the console, as with "Install".
+- A download blocked by a firewall is no longer reported as a missing license: when a web filter answers with its own
+  page (HTTP 403), the connector says so. After a Matomo major update it tries again up to three times instead of
+  leaving the plugin switched off with "no license" at once.
+- When the instance was removed in your customer account, the Feinwerk Plugins screen now says that the instance token
+  is rejected and offers "Connect again"; until now it only said that it shows cached data. The buttons for buying,
+  licenses and trials say so too.
+- "Try it free" appears in the plugin window as soon as you have confirmed the e-mail address of a new customer account
+  and come back to Matomo. Before, the window kept asking for the confirmation for up to an hour, and the button was
+  missing for up to a day. A click on a trial that is no longer available now says so.
+- The notice after starting a trial writes its last day in your language's date format.
+
 ## 5.14.1
 
 - No false database warning any more when a plugin's update only writes a column type differently that Matomo already

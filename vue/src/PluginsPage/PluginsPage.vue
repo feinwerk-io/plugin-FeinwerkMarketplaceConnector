@@ -249,6 +249,7 @@
       :notice="detailSlug && detailSlug === openSlug ? pageNotice : null"
       :connect-url="connectUrl"
       :account-url="accountUrl"
+      :internet-off="isInternetOff"
       @close="closeDetail"
     />
   </div>

@@ -447,6 +447,8 @@ export default defineComponent({
     buyUrl: { type: String, default: '' },
     trialUrl: { type: String, default: '' },
     licensingAvailable: { type: Boolean, default: false },
+    // Matomo's internet features are off: the window asks the store only on a click.
+    internetOff: { type: Boolean, default: false },
   },
   data() {
     return {
@@ -461,6 +463,7 @@ export default defineComponent({
       lightbox: null as string|null,
       artworkFailed: false,
       requestSeq: 0,
+      trialCheckedAt: 0,
     };
   },
   watch: {
@@ -482,7 +485,11 @@ export default defineComponent({
       }
     },
   },
+  mounted() {
+    window.addEventListener('focus', this.recheckTrial);
+  },
   beforeUnmount() {
+    window.removeEventListener('focus', this.recheckTrial);
     this.stopGuard();
     window.removeEventListener('keydown', this.onLightboxKeydown, true);
   },
@@ -560,9 +567,12 @@ export default defineComponent({
       return this.detail?.trial_unavailable_reason === 'email_unverified'
         && /^https?:\/\//i.test(this.accountUrl) ? this.accountUrl : '';
     },
-    // The store offers a free trial of this plugin here.
+    // The store offers a free trial of this plugin here. The window's own answer may be newer than
+    // the page's row (in WordPress the row decides: it knows what installs there).
     trialOffered(): boolean {
-      return !!(this.row && this.row.trialAvailable && this.trialUrl);
+      const { wordpress } = this as unknown as { wordpress: boolean };
+      const fresh = !wordpress && !this.stale && this.detail?.trial_available === true;
+      return !!(this.row && this.trialUrl && (this.row.trialAvailable || fresh));
     },
     // A bought licence is active (a row carries only an active one, UpdateMapper): the plans
     // are information only.
@@ -642,6 +652,31 @@ export default defineComponent({
       } finally {
         window.clearTimeout(timer);
         if (seq === this.requestSeq) this.loading = false;
+      }
+    },
+    // Back from the customer account, where the e-mail address was to be confirmed: ask the store
+    // again, so that the free trial shows without reloading the page.
+    async recheckTrial() {
+      const { slug } = this;
+      if (!slug || this.loading || this.internetOff || Date.now() - this.trialCheckedAt < 10000
+        || this.detail?.trial_unavailable_reason !== 'email_unverified') {
+        return;
+      }
+      this.trialCheckedAt = Date.now();
+      const seq = this.requestSeq;
+      try {
+        const response = await fetch(
+          `index.php?module=FeinwerkMarketplaceConnector&action=detail&slug=${encodeURIComponent(slug)}`,
+          { credentials: 'same-origin', headers: { Accept: 'application/json' } },
+        );
+        const payload = await response.json();
+        if (seq === this.requestSeq && this.slug === slug && payload.data && !payload.stale) {
+          this.detail = payload.data;
+          this.stale = false;
+          this.errorKind = null;
+        }
+      } catch (e) {
+        // offline or logged out: the window stays as it is
       }
     },
     // The window starts at the plugin's name. Matomo focuses every

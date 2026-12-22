@@ -44,9 +44,17 @@ class FeinwerkMarketplaceConnector extends \Piwik\Plugin
             'Controller.CoreHome.markNotificationAsRead.end' => 'onNotificationRead',
             'TwoFactorAuth.requiresTwoFactorAuthentication' => 'onRequiresTwoFactorAuth',
             'UsersManager.deleteUser' => 'onDeleteUser',
+            // After listeners that add websites (a roll-up's parents): their notes stay too.
+            'Archiving.getIdSitesToMarkArchivesAsInvalidated' => ['function' => 'onMarkArchivesAsInvalidated', 'after' => true],
             // Before the plugins' kit banners: the recommendation card goes first and claims the admin home (one banner).
             'Template.beforeContent' => ['function' => 'onBeforeContent', 'before' => true],
         ];
+    }
+
+    /** A Feinwerk plugin's reports are built again: Matomo's notes of late visits stay (LateVisitNotes). Never throws. */
+    public function onMarkArchivesAsInvalidated(&$idSites, $dates = [], $period = null, $segment = null, $name = null): void
+    {
+        LateVisitNotes::keep($idSites, $dates, $period, $segment, $name);
     }
 
     /** The recommendation banner on the Administration home page (Recommendation). Never throws. */
