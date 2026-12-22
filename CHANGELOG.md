@@ -1,5 +1,19 @@
 # Changelog
 
+## 5.15.0
+
+- The first look comes before the account: "Show Feinwerk plugins" is the first button on a Matomo that is not connected,
+  and a plugin opens in a window right here instead of on the store's website. Its button connects this Matomo and
+  brings you back to the same plugin, also after a cancelled connection. For a first registration there is an hour now.
+- "Try it free for 30 days": the card and the button say how long the free trial lasts, that it needs no payment details
+  and ends by itself.
+- A free trial starts before you have confirmed the e-mail address of a new customer account. The connector says until
+  when to confirm it; after that the trial pauses, and it continues once you have.
+- The end of a trial is announced in Matomo: what pauses, what stays and what a license costs, with the button to buy
+  one. After the end the task says that the trial is over instead of "no valid license".
+- "Open plugin" in the plugin window leads to the plugin's first useful screen.
+- A Matomo that counts as a test instance now says why it gets no trial.
+
 ## 5.14.2
 
 - Visits that arrive late are no longer missing from Matomo's own reports when a Feinwerk plugin builds its reports for the

@@ -7,11 +7,13 @@ use Piwik\Date;
 use Piwik\Nonce;
 use Piwik\Notification;
 use Piwik\Notification\Manager as NotificationManager;
+use Piwik\Option;
 use Piwik\Piwik;
 use Piwik\Version;
 use Piwik\Plugin\Manager;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\ConnectFlow;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\ConnectSource;
+use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\Landing;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\MatomoMajor;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\Dto\CachedPlugins;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\Dto\PluginStatusRow;
@@ -25,6 +27,7 @@ use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\Exceptions\MarketplaceUnreac
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\MarketplaceEndpoint;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\PluginName;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\PurchaseLink;
+use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\TrialState;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\MarketplaceCache;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\PluginDetailCache;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\MarketplaceApiClient;
@@ -37,6 +40,9 @@ class Controller extends \Piwik\Plugin\ControllerAdmin
 {
     /** The result notice of an action (install, update, licence); the second asks to connect a customer account. */
     private const RESULT_NOTICE = 'FeinwerkMarketplaceConnector_result';
+    /** When the screen last asked the store whether the account's address is confirmed (state()). */
+    private const CONFIRM_ASKED = 'fwmc.confirm_asked';
+
     private const RESULT_NOTICE_CONNECT = 'FeinwerkMarketplaceConnector_resultConnect';
 
     /** "Update several at once": its own nonce (every step verifies it, the finish spends it) and its results. */
@@ -132,23 +138,29 @@ class Controller extends \Piwik\Plugin\ControllerAdmin
             // Not connected, but the admin asked to see the Feinwerk plugins (browse without an account, 5.3.0): the
             // public list the click loaded, read only. Which of them have a build for this Matomo comes from `lines`.
             $installed = InstalledMarketplacePlugins::versions($public['data']);
+            $major = MatomoMajor::of(Version::VERSION);
             $rows = (new UpdateMapper($this->adminLang()))->map(
-                $public['data'],
+                array_map(fn ($plugin) => is_array($plugin) ? ['trial_days' => PublicCatalog::trialDays($plugin, $major)] + $plugin : [], $public['data']),
                 $installed,
                 InstalledMarketplacePlugins::devCheckouts($public['data']),
                 [],
                 [],
                 InstalledMarketplacePlugins::inactive(array_keys($installed))
             );
-            $major = MatomoMajor::of(Version::VERSION);
+            $wanted = \Piwik\Common::getRequestVar('fwmc_open', '', 'string');
             foreach ($public['data'] as $plugin) {
                 if (is_array($plugin) && is_string($plugin['slug'] ?? null) && is_array($plugin['lines'] ?? null)) {
                     $linesBySlug[$plugin['slug']] = array_map('intval', $plugin['lines']);
+                }
+                // Back from a cancelled connection: the plugin the admin wanted opens again.
+                if ($wanted !== '' && is_array($plugin) && ($plugin['slug'] ?? null) === $wanted && ! $wordpress) {
+                    $openSlug = $wanted;
                 }
             }
             $browseFetchedAt = gmdate('Y-m-d H:i', $public['fetchedAt']);
         }
 
+        $here = http_build_query(['idSite' => self::website(), 'period' => 'day', 'date' => 'yesterday']);
         $wordpressLists = $this->wordpressLists($wordpress && $connected ? PendingUpdates::cachedPlugins() : []);
 
         return $this->renderTemplate('index', [
@@ -159,6 +171,10 @@ class Controller extends \Piwik\Plugin\ControllerAdmin
             // this Matomo (browse without an account; connected, the list already answers for this Matomo).
             'rows' => array_map(fn ($r) => array_merge(get_object_vars($r), [
                 'availableHere' => $major === null || ! isset($linesBySlug[$r->slug]) || in_array($major, $linesBySlug[$r->slug], true),
+                // The store writes what pauses in German and English only: every other language gets the general sentence.
+                'trialPauses' => in_array(self::userLanguage(), ['de', 'en'], true) ? $r->trialPauses : null,
+                // "Open plugin" in the window of an installed plugin that is switched on.
+                'openUrl' => $r->installedVersion !== null && ! $r->inactive && ! $wordpress ? Landing::url($r->landing, $r->slug, $here) : null,
                 // A trial installs the plugin: in Matomo for WordPress only where WordPress installs it (WordPress mode).
                 'trialAvailable' => $r->trialAvailable && (! $wordpress || in_array($r->slug, $wordpressLists['available'], true)),
             ]), $rows),
@@ -314,6 +330,19 @@ class Controller extends \Piwik\Plugin\ControllerAdmin
         \Piwik\Common::sendHeader('Content-Type: application/json; charset=utf-8');
         \Piwik\Common::sendHeader('Cache-Control: no-store');
 
+        // Back on the page while a trial waits for the confirmed address of the customer account: ask the store, at most
+        // once a minute, so the task goes as soon as it is done.
+        $settings = $this->settings();
+        if ($settings['token'] !== '' && InternetFeatures::enabled()) {
+            $list = $this->marketplaceCache($settings)->cached();
+            // The last attempt counts too: a store that does not answer leaves the list's date as it was.
+            if (time() - (int) $list->fetchedAt >= 60 && TrialState::waits($list->plugins, time())
+                && time() - (int) Option::get(self::CONFIRM_ASKED) >= 60) {
+                Option::set(self::CONFIRM_ASKED, (string) time());
+                $this->refreshLists($settings); // never throws
+            }
+        }
+
         return (string) json_encode(['state' => ScreenState::fingerprint()]);
     }
 
@@ -363,7 +392,10 @@ class Controller extends \Piwik\Plugin\ControllerAdmin
         $slug = \Piwik\Common::getRequestVar('slug', '', 'string');
         $settings = $this->settings();
 
-        if ($slug === '' || $settings['url'] === '' || $settings['token'] === '') {
+        if ($settings['token'] === '' && $settings['url'] !== '' && ($public = PublicCatalog::detail($slug, $this->adminLang())) !== null) {
+            // Not connected: the public details of a plugin of the list the admin asked for.
+            $result = ['data' => $public, 'fetchedAt' => time(), 'stale' => false, 'error' => null, 'errorKind' => null];
+        } elseif ($slug === '' || $settings['url'] === '' || $settings['token'] === '') {
             $result = ['data' => null, 'fetchedAt' => null, 'stale' => false, 'error' => 'Connector is not configured.', 'errorKind' => null];
         } else {
             $cache = new PluginDetailCache(
@@ -371,7 +403,7 @@ class Controller extends \Piwik\Plugin\ControllerAdmin
                 new OptionCacheStore()
             );
             $result = $cache->get($slug);
-            if ($this->trialIsNewsToTheList($settings, $slug, $result)) {
+            if ($this->isNewsToTheList($settings, $slug, $result)) {
                 $this->refreshLists($settings); // never throws
             }
         }
@@ -382,24 +414,23 @@ class Controller extends \Piwik\Plugin\ControllerAdmin
     }
 
     /**
-     * The window's fresh answer offers a free trial that the older stored list does not know yet, for example because the
-     * customer confirmed the account's e-mail address in between. startTrial() reads the list, so it has to catch up.
+     * The window's fresh answer says something about the licence or the free trial that the older stored list does not know
+     * yet, for example because the customer confirmed the account's e-mail address in between. The rows, the tasks and
+     * startTrial() read the list, so it has to catch up.
      *
      * @param  array{url: string, token: string}  $settings
      * @param  array{data: ?array, fetchedAt: ?int, stale: bool, error: ?string, errorKind: ?string}  $detail
      */
-    private function trialIsNewsToTheList(array $settings, string $slug, array $detail): bool
+    private function isNewsToTheList(array $settings, string $slug, array $detail): bool
     {
-        if (($detail['data']['trial_available'] ?? null) !== true || $detail['stale']) {
-            return false;
-        }
+        $says = fn (array $plugin): array => [($plugin['trial_available'] ?? false) === true, $plugin['license'] ?? null];
         $list = $this->marketplaceCache($settings)->cached();
-        if ($list->fetchedAt === null || $list->fetchedAt >= (int) $detail['fetchedAt']) {
+        if (! is_array($detail['data']) || $detail['stale'] || $list->fetchedAt === null || $list->fetchedAt >= (int) $detail['fetchedAt']) {
             return false;
         }
         foreach ($list->plugins as $plugin) {
-            if (($plugin['slug'] ?? null) === $slug) {
-                return ($plugin['trial_available'] ?? false) !== true;
+            if (is_array($plugin) && ($plugin['slug'] ?? null) === $slug) {
+                return $says($plugin) !== $says($detail['data']);
             }
         }
 
@@ -684,12 +715,13 @@ class Controller extends \Piwik\Plugin\ControllerAdmin
         }
 
         $pending = ConnectFlow::begin(time());
-        // "Try it free" on a Matomo that is not connected yet: after the return the trial starts (connectReturn). Kept in
-        // the stored state, bound to it; nothing from the return address is trusted.
+        // From a plugin's window on a Matomo that is not connected yet: after the return its window opens again, with
+        // "Try it free" the trial starts first (connectReturn). Kept in the stored state, bound to it; nothing from the
+        // return address is trusted.
         $intent = \Piwik\Common::getRequestVar('intent', '', 'string', $_POST);
         $plugin = \Piwik\Common::getRequestVar('plugin', '', 'string', $_POST);
-        if ($intent === 'trial' && $this->isSlug($plugin)) {
-            $pending['then'] = ['intent' => 'trial', 'plugin' => $plugin];
+        if (in_array($intent, ['trial', 'open'], true) && $this->isSlug($plugin)) {
+            $pending['then'] = ['intent' => $intent, 'plugin' => $plugin];
         }
         ConnectState::put($pending);
 
@@ -698,7 +730,7 @@ class Controller extends \Piwik\Plugin\ControllerAdmin
         $siteUrl = \Piwik\SettingsPiwik::getPiwikUrl() ?: $base;
 
         $source = ConnectSource::of(__DIR__, InstalledMarketplacePlugins::isDevCheckout($this->pluginName));
-        \Piwik\Url::redirectToUrl(ConnectFlow::authorizeUrl(MarketplaceClientFactory::url(), $pending, $returnUrl, $siteUrl, $this->adminLang(), $source, $pending['then'] ?? null));
+        \Piwik\Url::redirectToUrl(ConnectFlow::authorizeUrl(MarketplaceClientFactory::url(), $pending, $returnUrl, $siteUrl, $this->adminLang(), $source, $pending['then'] ?? null, MatomoMajor::of(Version::VERSION)));
 
         return '';
     }
@@ -718,7 +750,10 @@ class Controller extends \Piwik\Plugin\ControllerAdmin
             fn (?array $stored): bool => ConnectFlow::accepts($stored, $state, $now),
             fn (?array $stored): bool => ConnectFlow::stale($stored, $now)
         );
-        $open = [];
+        $then = is_array($pending['then'] ?? null) ? $pending['then'] : [];
+        $thenSlug = $this->isSlug((string) ($then['plugin'] ?? '')) ? (string) $then['plugin'] : '';
+        // The plugin the admin wanted, also after a cancelled or failed connection.
+        $open = $thenSlug !== '' ? ['fwmc_open' => $thenSlug] : [];
 
         if ($pending === null) {
             $this->notify(Piwik::translate('FeinwerkMarketplaceConnector_ConnectExpired'), Notification::CONTEXT_WARNING);
@@ -738,9 +773,7 @@ class Controller extends \Piwik\Plugin\ControllerAdmin
                 (new PluginDetailCache($this->client($settings), new OptionCacheStore()))->invalidateAll(); // never throws
 
                 $done = Piwik::translate('FeinwerkMarketplaceConnector_ConnectDone', $result['label'] ?? '?');
-                $then = $pending['then'] ?? null;
-                $thenSlug = is_array($then) ? (string) ($then['plugin'] ?? '') : '';
-                if (is_array($then) && ($then['intent'] ?? null) === 'trial' && $this->isSlug($thenSlug)
+                if (($then['intent'] ?? null) === 'trial' && $thenSlug !== ''
                     && (! MatomoForWordPress::detected() || WordPressMode::isAvailable($thenSlug))) {
                     // The trial starts now; its window opens with the install button: an install keeps its nonce
                     // (it installs code), and this return has none. In WordPress only when WordPress could install it.
@@ -748,9 +781,10 @@ class Controller extends \Piwik\Plugin\ControllerAdmin
                     $refusal = MatomoForWordPress::detected() ? WordPressMode::refusal($slug) : null;
                     [$sentence, $context] = $refusal !== null ? [$refusal, Notification::CONTEXT_WARNING] : $this->beginTrial($settings, $slug, true);
                     $this->notify($done.' '.$sentence, $context === Notification::CONTEXT_SUCCESS ? Notification::CONTEXT_SUCCESS : Notification::CONTEXT_WARNING);
-                    $open = ['fwmc_open' => $slug];
                 } else {
-                    StarterCard::begin(); // the first-step card on Discover (store `starter`)
+                    if ($thenSlug === '') {
+                        StarterCard::begin(); // the first-step card on Discover (store `starter`)
+                    }
                     $this->notify($done, Notification::CONTEXT_SUCCESS);
                 }
             } catch (\Throwable $e) {
@@ -868,9 +902,11 @@ class Controller extends \Piwik\Plugin\ControllerAdmin
         try {
             $trial = $this->client($settings)->startTrial($slug, $this->adminLang());
             $this->refreshLists($settings);
-            $until = Date::factory(substr($trial['valid_until'], 0, 10))->getLocalized(Date::DATE_FORMAT_SHORT);
+            $day = fn (string $time): string => Date::factory(substr($time, 0, 10))->getLocalized(Date::DATE_FORMAT_SHORT);
+            // The window opens with this notice and says itself until when a new account's address has to be confirmed.
+            $sentence = Piwik::translate($installNext ? 'FeinwerkMarketplaceConnector_TrialStartedInstallNow' : 'FeinwerkMarketplaceConnector_TrialStarted', [$name, $day($trial['ends_at'])]);
 
-            return [Piwik::translate($installNext ? 'FeinwerkMarketplaceConnector_TrialStartedInstallNow' : 'FeinwerkMarketplaceConnector_TrialStarted', [$name, $until]), Notification::CONTEXT_SUCCESS, self::RESULT_NOTICE];
+            return [$sentence, Notification::CONTEXT_SUCCESS, self::RESULT_NOTICE];
         } catch (MarketplaceTrialRefusedException $e) {
             $sentence = Piwik::translate('FeinwerkMarketplaceConnector_TrialRefused', [$name]);
 
@@ -1098,6 +1134,20 @@ class Controller extends \Piwik\Plugin\ControllerAdmin
         }
 
         $this->notify(Piwik::translate('FeinwerkMarketplaceConnector_LicensingFailed', [$name, $e->getMessage()]), Notification::CONTEXT_ERROR);
+    }
+
+    /** The website of this page, else the one Matomo opens for the user (a link from a mail names none). Never throws. */
+    private static function website(): int
+    {
+        $idSite = (int) \Piwik\Common::getRequestVar('idSite', 0, 'int');
+        if ($idSite > 0) {
+            return $idSite;
+        }
+        try {
+            return max(1, (int) (new \Piwik\Plugins\UsersManager\UserPreferences())->getDefaultWebsiteId());
+        } catch (\Throwable $e) {
+            return 1;
+        }
     }
 
     /** The current user's Matomo language code ("de", "fr", "en" ...); "en" when it cannot be read. Never throws. */

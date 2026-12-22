@@ -48,10 +48,10 @@
         </span>
         <span
           class="fwmc-badge fwmc-badge--trial"
-          v-if="row.trialAvailable && row.status === 'not_installed'"
-          :title="translate('FeinwerkMarketplaceConnector_TrialStartHint')"
+          v-if="trialText"
+          :title="translate('FeinwerkMarketplaceConnector_TrialPitch')"
         >
-          {{ translate('FeinwerkMarketplaceConnector_CardTrial') }}
+          {{ trialText }}
         </span>
         <span
           class="fwmc-badge fwmc-badge--beta"
@@ -76,6 +76,8 @@ export default defineComponent({
   props: {
     row: { type: Object as () => any, required: true },
     categoryLabel: { type: String, default: '' },
+    // The public list of a Matomo without a connection.
+    browsing: { type: Boolean, default: false },
   },
   data() {
     return { artworkFailed: false };
@@ -86,6 +88,16 @@ export default defineComponent({
     },
     licensed(): boolean {
       return !!this.row.license && this.row.license.trial !== true;
+    },
+    // Offered to this Matomo, or, without a connection, named by the public list for its version.
+    trialText(): string {
+      const { row } = this;
+      if (row.status !== 'not_installed' || !(row.trialAvailable || (this.browsing && row.trialDays))) {
+        return '';
+      }
+      return row.trialDays
+        ? translate('FeinwerkMarketplaceConnector_CardTrialDays', String(row.trialDays))
+        : translate('FeinwerkMarketplaceConnector_CardTrial');
     },
     tierLabel(): string {
       return translate(this.row.tier === 'paid'

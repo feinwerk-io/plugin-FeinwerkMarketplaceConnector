@@ -23,11 +23,12 @@ As with every plugin, keep a backup before large updates.
 
 __What data leaves my server?__
 
-Nothing before you connect, except the request for the public plugin list when you click Show Feinwerk plugins. After
-connecting: once a day the instance token, the Matomo and PHP version, the address of this Matomo, the number of users
-and the installed Feinwerk plugins with their versions; for up to 30 days after a free trial ended, once an hour the
-token and the Matomo and PHP version, to fetch the plugin list; when you use the screen, the plugin concerned. Never
-visitor data or reports. The plugin description lists it in full.
+Nothing before you connect, except the request for the public plugin list when you click Show Feinwerk plugins and for
+the public description of a plugin you open there. After connecting: once a day the instance token, the Matomo and PHP
+version, the address of this Matomo, the number of users and the installed Feinwerk plugins with their versions; for
+up to 30 days after a free trial ended, and while a trial waits for the confirmed e-mail address of your account, once
+an hour the token and the Matomo and PHP version, to fetch the plugin list; when you use the screen, the plugin
+concerned. Never visitor data or reports. The plugin description lists it in full.
 
 __Can I look around before I create an account?__
 
@@ -42,8 +43,8 @@ log in or sign up, pick the instance, and you are back in Matomo.
 
 __Does the connector slow down Matomo?__
 
-No. It checks for updates once a day in Matomo's scheduled tasks (after a free trial ended, it fetches the plugin list
-once an hour for up to 30 days) and sends nothing beyond the cases listed in the description. Its texts load only on its
+No. It checks for updates once a day in Matomo's scheduled tasks (after a free trial ended, for up to 30 days, and while
+a trial waits for the confirmed e-mail address of your account, it fetches the plugin list once an hour) and sends nothing beyond the cases listed in the description. Its texts load only on its
 own pages and, for the recommendation card, on the Administration home; its script and style come with Matomo's shared
 files, which the browser keeps in its cache. The connector does not touch tracking.
 

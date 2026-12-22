@@ -11,7 +11,7 @@ namespace Piwik\Plugins\FeinwerkMarketplaceConnector\Core;
 final class ConnectFlow
 {
     /** How long a started connection may take, login on the store included. */
-    public const TTL_SECONDS = 900;
+    public const TTL_SECONDS = 3600;
 
     /** @return array{state: string, verifier: string, created_at: int} */
     public static function begin(int $now): array
@@ -26,7 +26,7 @@ final class ConnectFlow
     }
 
     /** @param array{state: string, verifier: string, created_at: int} $pending */
-    public static function authorizeUrl(string $baseUrl, array $pending, string $returnUrl, mixed $siteUrl, string $lang, ?string $source = null, ?array $then = null): string
+    public static function authorizeUrl(string $baseUrl, array $pending, string $returnUrl, mixed $siteUrl, string $lang, ?string $source = null, ?array $then = null, ?int $matomoMajor = null): string
     {
         $query = [
             'state' => $pending['state'],
@@ -46,6 +46,10 @@ final class ConnectFlow
         if (($then['intent'] ?? null) === 'trial' && is_string($then['plugin'] ?? null)) {
             $query['intent'] = 'trial';
             $query['plugin'] = $then['plugin'];
+            // So the page can say before the click that the plugin has no trial for this Matomo.
+            if ($matomoMajor !== null) {
+                $query['matomo_major'] = $matomoMajor;
+            }
         }
 
         return rtrim($baseUrl, '/').'/connect?'.http_build_query($query);

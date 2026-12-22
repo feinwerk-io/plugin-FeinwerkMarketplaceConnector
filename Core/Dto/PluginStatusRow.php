@@ -50,5 +50,13 @@ final class PluginStatusRow
         // The day a trial of this plugin ended, when the store lists it as {status: expired, trial: true};
         // $license is null then: only an active licence counts.
         public readonly ?string $trialEndedOn = null,
+        // How many days a free trial of this plugin lasts (store field trial_days); null when the store names no trial.
+        public readonly ?int $trialDays = null,
+        // The free trial of this plugin here, running, paused or ended (TrialState::of), null without one.
+        public readonly ?array $trial = null,
+        // What pauses when a trial ends, in the admin's language (store field trial_pauses), null when the store does not say.
+        public readonly ?string $trialPauses = null,
+        // The plugin's first useful screen as the store names it (Core/Landing checks it before it becomes a link).
+        public readonly mixed $landing = null,
     ) {}
 }

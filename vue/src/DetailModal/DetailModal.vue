@@ -70,8 +70,14 @@
             </p>
 
             <div class="fwmc-cta fwmc-cta--top">
+              <ConnectActions
+                v-if="cta === 'connect'"
+                :connect-url="connectUrl"
+                :nonce="nonce"
+                :row="row"
+              />
               <InstallForm
-                v-if="cta === 'install' || cta === 'update'"
+                v-else-if="cta === 'install' || cta === 'update'"
                 :action-url="actionUrl"
                 :nonce="nonce"
                 :slug="slug"
@@ -100,13 +106,18 @@
                   :url="trialUrl"
                   :nonce="nonce"
                   :slug="slug"
+                  :days="row.trialDays || 0"
                 />
+                <a v-if="paused" class="btn fwmc-primary" :href="safeAccountUrl" target="_blank"
+                   rel="noreferrer noopener">
+                  {{ translate('FeinwerkMarketplaceConnector_Task_confirm_address') }} ↗
+                </a>
                 <LicenseActions
                   kind="buy"
                   :url="buyUrl"
                   :nonce="nonce"
                   :slug="slug"
-                  :quiet="trialOffered"
+                  :quiet="trialOffered || paused"
                 />
               </template>
               <a
@@ -135,15 +146,18 @@
                 :href="activateHref"
                 :title="translate('FeinwerkMarketplaceConnector_StatusInactiveHint')"
               >{{ translate('FeinwerkMarketplaceConnector_Activate') }}</a>
+              <a v-else-if="cta === 'current' && row.openUrl" class="btn fwmc-primary"
+                 :href="row.openUrl">{{ translate('FeinwerkMarketplaceConnector_OpenPlugin') }}</a>
               <span v-else-if="cta === 'current'" class="fwmc-badge fwmc-status--installed">
                 {{ translate('FeinwerkMarketplaceConnector_StatusCurrent') }}
               </span>
               <span v-else class="fwmc-meta">
-                {{ translate('FeinwerkMarketplaceConnector_NoVersionYet') }}
+                {{ noVersionText }}
               </span>
               <LicenseActions
                 v-if="buyDuringTrial"
                 kind="buy"
+                quiet
                 :url="buyUrl"
                 :nonce="nonce"
                 :slug="slug"
@@ -162,6 +176,10 @@
                     ) }}
                   </template>
                 </span>
+                <span v-else-if="trial && trial.state === 'paused'"
+                      class="fwmc-badge fwmc-badge--license-missing">
+                  {{ translate('FeinwerkMarketplaceConnector_TrialPaused') }}
+                </span>
                 <span
                   v-else-if="row && row.needsLicense && row.trialEndedOn"
                   class="fwmc-badge fwmc-badge--license-missing"
@@ -179,9 +197,24 @@
                 </span>
               </div>
             </div>
+            <TrialNote
+              v-if="trial && trialNote"
+              :row="row"
+              :trial="trial"
+              :account-url="accountUrl"
+            />
             <!-- Trying comes before paying: the trial is promoted instead of
                  "Buy a license". -->
-            <p v-if="cta === 'buyhere' && trialOffered" class="fwmc-trial-pitch">
+            <!-- The explanation right at the button, the store's page after it. -->
+            <div v-if="cta === 'connect'" class="fwmc-trial-pitch">
+              <p>{{ connectPitch }}</p>
+              <p v-if="priceLine">{{ priceLine }}</p>
+              <a v-if="safeStorefrontUrl" :href="safeStorefrontUrl" target="_blank"
+                 rel="noreferrer noopener">
+                {{ translate('FeinwerkMarketplaceConnector_ViewInStore') }} ↗
+              </a>
+            </div>
+            <p v-else-if="cta === 'buyhere' && trialOffered" class="fwmc-trial-pitch">
               {{ translate('FeinwerkMarketplaceConnector_TrialPitch') }}
             </p>
             <!-- No trial here: why, when the admin can change it (store field
@@ -270,7 +303,10 @@
               <PlanCard v-for="plan in plans" :key="plan.name_en" :plan="plan" />
             </div>
           </details>
-          <details class="fwmc-versions" v-if="detail.versions && detail.versions.length">
+          <details
+            v-if="connected && detail.versions && detail.versions.length"
+            class="fwmc-versions"
+          >
             <summary>{{ translate('FeinwerkMarketplaceConnector_Versions') }}</summary>
             <div class="fwmc-tablewrap">
               <table class="fwmc-table entityTable">
@@ -295,8 +331,14 @@
           </details>
 
           <div class="fwmc-cta">
+            <ConnectActions
+              v-if="cta === 'connect'"
+              :connect-url="connectUrl"
+              :nonce="nonce"
+              :row="row"
+            />
             <InstallForm
-              v-if="cta === 'install' || cta === 'update'"
+              v-else-if="cta === 'install' || cta === 'update'"
               :action-url="actionUrl"
               :nonce="nonce"
               :slug="slug"
@@ -325,13 +367,18 @@
                 :url="trialUrl"
                 :nonce="nonce"
                 :slug="slug"
+                :days="row.trialDays || 0"
               />
+              <a v-if="paused" class="btn fwmc-primary" :href="safeAccountUrl" target="_blank"
+                 rel="noreferrer noopener">
+                {{ translate('FeinwerkMarketplaceConnector_Task_confirm_address') }} ↗
+              </a>
               <LicenseActions
                 kind="buy"
                 :url="buyUrl"
                 :nonce="nonce"
                 :slug="slug"
-                :quiet="trialOffered"
+                :quiet="trialOffered || paused"
               />
             </template>
             <a
@@ -360,22 +407,25 @@
               :href="activateHref"
               :title="translate('FeinwerkMarketplaceConnector_StatusInactiveHint')"
             >{{ translate('FeinwerkMarketplaceConnector_Activate') }}</a>
+            <a v-else-if="cta === 'current' && row.openUrl" class="btn fwmc-primary"
+               :href="row.openUrl">{{ translate('FeinwerkMarketplaceConnector_OpenPlugin') }}</a>
             <span v-else-if="cta === 'current'" class="fwmc-badge fwmc-status--installed">
               {{ translate('FeinwerkMarketplaceConnector_StatusCurrent') }}
             </span>
             <span v-else class="fwmc-meta">
-              {{ translate('FeinwerkMarketplaceConnector_NoVersionYet') }}
+              {{ noVersionText }}
             </span>
             <LicenseActions
               v-if="buyDuringTrial"
               kind="buy"
+              quiet
               :url="buyUrl"
               :nonce="nonce"
               :slug="slug"
             />
           </div>
 
-          <BugReportForm v-if="slug" :slug="slug" :nonce="nonce" />
+          <BugReportForm v-if="slug && connected" :slug="slug" :nonce="nonce" />
         </div>
 
         <!-- Teleported to <body>: Materialize gives the modal a transform, which makes it the
@@ -403,19 +453,23 @@ import { translate, MatomoDialog } from 'CoreHome';
 import proxied from '../proxied';
 import activateLink from '../activate';
 import BugReportForm from '../BugReportForm/BugReportForm.vue';
+import ConnectActions from '../ConnectActions/ConnectActions.vue';
 import InstallForm from '../InstallForm/InstallForm.vue';
 import LicenseActions from '../LicenseActions/LicenseActions.vue';
 import PlanCard from '../PlanCard/PlanCard.vue';
+import TrialNote from '../TrialNote/TrialNote.vue';
 import { addActionContext, claimSubmit } from '../actionContext';
 import trialLabel, { trialRunning } from '../trial';
 import failureText from '../failure';
+import { priceFromText } from '../vat';
 import {
   tierLabel, categoryLabel, channelLabel, formatDay, inAdminLanguage,
 } from '../labels';
+import { Trial } from '../types';
 
 export default defineComponent({
   components: {
-    MatomoDialog, BugReportForm, InstallForm, LicenseActions, PlanCard,
+    MatomoDialog, BugReportForm, ConnectActions, InstallForm, LicenseActions, PlanCard, TrialNote,
   },
   // Forms in this window tell the server to reopen it after their action (actionContext.ts).
   provide: { fwmcInWindow: true },
@@ -424,7 +478,7 @@ export default defineComponent({
     wordpress: { from: 'fwmcWordPress', default: false },
     wordpressAvailable: { from: 'fwmcWordPressAvailable', default: () => [] },
   },
-  emits: ['close'],
+  emits: ['close', 'outdated'],
   props: {
     slug: { type: String, default: null },
     // {context, message, connect} from the page (Controller::takeResultNotice), or null.
@@ -433,6 +487,8 @@ export default defineComponent({
       default: null,
     },
     connectUrl: { type: String, default: '' },
+    // false: no instance token yet, the window shows the public details and connects.
+    connected: { type: Boolean, default: true },
     accountUrl: { type: String, default: '' },
     row: { type: Object as () => any, default: null },
     nonce: { type: String, required: true },
@@ -526,7 +582,9 @@ export default defineComponent({
       const { row } = this;
       return !!row && (!!row.license || !!row.needsLicense);
     },
+    // Without a connection the store cannot know this Matomo's build: no version then.
     latestVersionInfo(): any {
+      if (!this.connected) return null;
       return (this.detail?.versions || [])[0] || null;
     },
     targetHasDbWarning(): boolean {
@@ -560,8 +618,36 @@ export default defineComponent({
         email_unverified: 'TrialReasonEmailUnverified',
         no_account: 'TrialReasonNoAccount',
         trial_used: 'TrialReasonUsed',
+        test_instance: 'TrialReasonTestInstance',
       } as Record<string, string>)[String(this.detail?.trial_unavailable_reason || '')];
-      return key ? translate(`FeinwerkMarketplaceConnector_${key}`) : '';
+      // A trial that ran here says more itself (TrialNote).
+      return key && !this.trialNote
+        ? translate(`FeinwerkMarketplaceConnector_${key}`) : '';
+    },
+    // Paused until the address is confirmed: that is free, so it is the button, not buying.
+    paused(): boolean {
+      return this.trial?.state === 'paused' && this.safeAccountUrl !== '';
+    },
+    safeAccountUrl(): string {
+      return /^https?:\/\//i.test(this.accountUrl) ? this.accountUrl : '';
+    },
+    // Without the plan cards (a store without public details) the price of the list.
+    priceLine(): string {
+      const price = this.plans.length ? '' : priceFromText(this.row?.priceFrom);
+      return price ? translate('FeinwerkMarketplaceConnector_TrialPrice', price) : '';
+    },
+    // Nothing pauses where the plugin was never installed: after such a trial the reason line
+    // says that it is over.
+    trialNote(): boolean {
+      return !!this.trial && (this.trial.state !== 'ended' || !!this.row?.installedVersion);
+    },
+    // The trial of this plugin: the page's row, or running on when the window already knows that
+    // the address is confirmed.
+    trial(): Trial|null {
+      const trial: Trial|null = this.row?.trial || null;
+      const license = this.stale ? null : this.detail?.license;
+      return trial && trial.confirmBy && license && license.status === 'active' && !license.confirm_by
+        ? { ...trial, state: 'running', confirmBy: null } : trial;
     },
     trialReasonAccount(): string {
       return this.detail?.trial_unavailable_reason === 'email_unverified'
@@ -587,7 +673,8 @@ export default defineComponent({
     },
     cta(): string {
       const { row } = this;
-      if (!row || !row.latestVersion) return 'none';
+      if (!row || !row.latestVersion || row.availableHere === false) return 'none';
+      if (!this.connected) return 'connect';
       if (row.devCheckout && row.status !== 'not_installed') return row.status === 'update_available' ? 'dev' : 'current';
       if (row.switching) return 'switching';
       if (this.licensingAvailable && row.licenseClaimable) return 'claim';
@@ -596,6 +683,22 @@ export default defineComponent({
       if (row.status === 'update_available') return 'update';
       if (row.inactive && this.activateUrl) return 'activate';
       return 'current';
+    },
+    noVersionText(): string {
+      return translate(this.row && this.row.latestVersion && this.row.availableHere === false
+        ? 'FeinwerkMarketplaceConnector_NotAvailableHere'
+        : 'FeinwerkMarketplaceConnector_NoVersionYet');
+    },
+    // What the connect button leads to, said before the click.
+    connectPitch(): string {
+      const { row } = this;
+      let key = row?.tier === 'free' ? 'ConnectPitchFree' : 'ConnectPitchPaid';
+      if (row && row.status !== 'not_installed') {
+        key = 'ConnectIntro';
+      } else if (row?.trialDays) {
+        key = 'ConnectPitchTrial';
+      }
+      return translate(`FeinwerkMarketplaceConnector_${key}`);
     },
     activateHref(): string {
       return activateLink(this.activateUrl, this.slug || '');
@@ -643,6 +746,7 @@ export default defineComponent({
           this.stale = !!payload.stale;
           this.errorKind = payload.errorKind || null;
           this.showTop();
+          this.checkRow();
         } else {
           this.errorMessage = payload.error || '';
         }
@@ -654,12 +758,22 @@ export default defineComponent({
         if (seq === this.requestSeq) this.loading = false;
       }
     },
+    // The store knows a licence the page's row lacks (a trial that goes on, a purchase elsewhere):
+    // the page loads again with this window, so that its buttons fit.
+    checkRow() {
+      if (this.connected && !this.stale && this.row && !this.row.license
+        && this.detail?.license?.status === 'active') {
+        this.$emit('outdated', this.slug);
+      }
+    },
     // Back from the customer account, where the e-mail address was to be confirmed: ask the store
     // again, so that the free trial shows without reloading the page.
     async recheckTrial() {
       const { slug } = this;
-      if (!slug || this.loading || this.internetOff || Date.now() - this.trialCheckedAt < 10000
-        || this.detail?.trial_unavailable_reason !== 'email_unverified') {
+      const waiting = this.detail?.trial_unavailable_reason === 'email_unverified'
+        || !!this.detail?.license?.confirm_by;
+      if (!slug || !waiting || this.loading || this.internetOff
+        || Date.now() - this.trialCheckedAt < 10000) {
         return;
       }
       this.trialCheckedAt = Date.now();
@@ -674,6 +788,7 @@ export default defineComponent({
           this.detail = payload.data;
           this.stale = false;
           this.errorKind = null;
+          this.checkRow();
         }
       } catch (e) {
         // offline or logged out: the window stays as it is

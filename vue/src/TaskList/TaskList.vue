@@ -24,6 +24,8 @@
             :title="tr('BetaHint')"
           >{{ tr('Beta') }}</span>
           <code v-if="item.kind === 'db_update'" class="fwmc-task-code">{{ consoleCommand }}</code>
+          <TrialNote v-if="plugin && plugin.trial && item.kind.startsWith('trial_')" brief
+                     :row="plugin" :trial="plugin.trial" />
         </div>
         <div class="fwmc-task-action">
           <form v-if="item.kind === 'connection_auth'" method="post" :action="connectUrl">
@@ -64,7 +66,14 @@
             :db-change="plugin.dbChange || null"
             :held="item.kind === 'db_held'"
           />
-          <template v-else-if="item.kind === 'license_missing' && plugin">
+          <a
+            v-else-if="['trial_confirm', 'trial_paused'].includes(item.kind) && safe(accountUrl)"
+            class="btn fwmc-primary"
+            :href="accountUrl"
+            target="_blank"
+            rel="noreferrer noopener"
+          >{{ tr('Task_confirm_address') }} ↗</a>
+          <template v-else-if="buyKinds.includes(item.kind) && plugin">
             <LicenseActions
               v-if="licensingAvailable && plugin.licenseClaimable"
               kind="claim"
@@ -78,6 +87,7 @@
               :url="buyUrl"
               :nonce="nonce"
               :slug="plugin.slug"
+              :quiet="item.kind === 'trial_ending'"
             />
             <a
               v-else-if="plugin.url && safe(plugin.url)"
@@ -94,12 +104,6 @@
             target="_blank"
             rel="noreferrer noopener"
           >{{ tr('Task_renew') }} ↗</a>
-          <button
-            v-else-if="item.kind === 'trial_ending'"
-            type="button"
-            class="btn btn-outline"
-            @click="$emit('open', item.slug)"
-          >{{ tr('Task_view') }}</button>
           <button
             v-else-if="item.kind === 'license_claimable'"
             type="button"
@@ -118,6 +122,7 @@ import { translate } from 'CoreHome';
 import { ActionItem, PluginRow } from '../types';
 import InstallForm from '../InstallForm/InstallForm.vue';
 import LicenseActions from '../LicenseActions/LicenseActions.vue';
+import TrialNote from '../TrialNote/TrialNote.vue';
 import BatchUpdate from '../BatchUpdate/BatchUpdate.vue';
 import canBatch from '../batch';
 import { formatDay } from '../labels';
@@ -126,7 +131,9 @@ import { claimSubmit } from '../actionContext';
 const PREFIX = 'FeinwerkMarketplaceConnector_';
 
 export default defineComponent({
-  components: { InstallForm, LicenseActions, BatchUpdate },
+  components: {
+    InstallForm, LicenseActions, BatchUpdate, TrialNote,
+  },
   emits: ['open'],
   props: {
     items: { type: Array as PropType<ActionItem[]>, required: true },
@@ -147,7 +154,11 @@ export default defineComponent({
     batchFinishUrl: { type: String, default: '' },
   },
   data() {
-    return { switching: false };
+    return {
+      switching: false,
+      // Tasks a licence solves: claim a free seat, else buy.
+      buyKinds: ['license_missing', 'trial_ended', 'trial_ending'],
+    };
   },
   computed: {
     // Each item with its plugin row (null for items without one, such as the connection).
@@ -208,7 +219,10 @@ export default defineComponent({
         case 'license_expiring':
           return this.tr('Task_license_expiring', this.name(item), this.date(item.date || ''));
         case 'trial_ending':
-          return this.tr('Task_trial_ending', this.name(item), this.date(item.date || ''));
+        case 'trial_ended':
+        case 'trial_paused':
+        case 'trial_confirm':
+          return this.tr(`Task_${item.kind}`, this.name(item), this.date(item.date || ''));
         default:
           return this.tr(`Task_${item.kind}`, this.name(item));
       }

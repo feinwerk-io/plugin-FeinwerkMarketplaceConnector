@@ -4,6 +4,15 @@
       <div>
         <h2>{{ translate('FeinwerkMarketplaceConnector_MenuTitle') }}</h2>
       </div>
+      <!-- Who has an account already connects right here; everybody else starts with a plugin. -->
+      <div class="fwmc-head-actions" v-if="!isConnected && browseInfo.loaded && !isWordPress">
+        <form method="post" :action="connectUrl" @submit="onFormSubmit($event, 'connect')">
+          <input type="hidden" name="nonce" :value="formNonce" />
+          <button type="submit" class="btn btn-outline" :disabled="busyForm === 'connect'">
+            {{ translate('FeinwerkMarketplaceConnector_ConnectButton') }}
+          </button>
+        </form>
+      </div>
       <div class="fwmc-head-actions" v-if="isConnected">
         <span class="fwmc-meta" v-if="lastUpdated">
           {{ translate('FeinwerkMarketplaceConnector_Updated', formatMoment(lastUpdated)) }}
@@ -36,33 +45,49 @@
     </div>
 
     <template v-if="!isConnected">
-    <div class="fwmc-connect">
-      <h3>{{ translate('FeinwerkMarketplaceConnector_ConnectTitle') }}</h3>
-      <p>{{ translate('FeinwerkMarketplaceConnector_ConnectIntro') }}</p>
-      <form method="post" :action="connectUrl">
-        <input type="hidden" name="nonce" :value="formNonce" />
-        <button type="submit" class="btn fwmc-primary">
-          {{ translate('FeinwerkMarketplaceConnector_ConnectButton') }}
-        </button>
-      </form>
-      <p class="fwmc-meta">
-        {{ translate('FeinwerkMarketplaceConnector_ConnectManual') }}
-        <a :href="settingsUrl">{{ translate('FeinwerkMarketplaceConnector_ConnectManualLink') }}</a>
-      </p>
-      <!-- Browse without an account (5.3.0): the click loads the public list. -->
-      <!-- Second way, below the connect button: before the first load only. -->
-      <div class="fwmc-browse-offer" v-if="browseInfo.url && !browseInfo.loaded">
-        <form
-          method="post"
-          :action="browseInfo.url"
-          @submit="onFormSubmit($event, 'browse')"
-        >
+    <!-- First look: the plugins come before the account. In Matomo for WordPress the account
+         comes first, plugins are not installed from this screen there. -->
+    <div class="fwmc-connect" v-if="!browseInfo.loaded || isWordPress">
+      <template v-if="!isWordPress">
+        <h3>{{ translate('FeinwerkMarketplaceConnector_StartTitle') }}</h3>
+        <p>{{ translate('FeinwerkMarketplaceConnector_StartIntro') }}</p>
+        <form method="post" :action="browseInfo.url" @submit="onFormSubmit($event, 'browse')">
+          <input type="hidden" name="nonce" :value="formNonce" />
+          <button type="submit" class="btn fwmc-primary" :disabled="busyForm === 'browse'">
+            {{ translate(busyForm === 'browse'
+              ? 'FeinwerkMarketplaceConnector_Working'
+              : 'FeinwerkMarketplaceConnector_BrowseButton') }}
+          </button>
+        </form>
+        <p class="fwmc-meta">{{ translate('FeinwerkMarketplaceConnector_BrowseHint') }}</p>
+      </template>
+      <template v-else>
+        <h3>{{ translate('FeinwerkMarketplaceConnector_ConnectTitle') }}</h3>
+        <p>{{ translate('FeinwerkMarketplaceConnector_ConnectIntro') }}</p>
+      </template>
+      <div :class="{ 'fwmc-browse-offer': !isWordPress }">
+        <p v-if="!isWordPress">{{ translate('FeinwerkMarketplaceConnector_StartAccount') }}</p>
+        <form method="post" :action="connectUrl" @submit="onFormSubmit($event, 'connect')">
           <input type="hidden" name="nonce" :value="formNonce" />
           <button
             type="submit"
-            class="btn btn-outline"
-            :disabled="busyForm === 'browse'"
+            :class="isWordPress ? 'btn fwmc-primary' : 'btn btn-outline'"
+            :disabled="busyForm === 'connect'"
           >
+            {{ translate('FeinwerkMarketplaceConnector_ConnectButton') }}
+          </button>
+        </form>
+        <p class="fwmc-meta">
+          {{ translate('FeinwerkMarketplaceConnector_ConnectManual') }}
+          <a :href="settingsUrl">
+            {{ translate('FeinwerkMarketplaceConnector_ConnectManualLink') }}
+          </a>
+        </p>
+      </div>
+      <div class="fwmc-browse-offer" v-if="isWordPress && !browseInfo.loaded">
+        <form method="post" :action="browseInfo.url" @submit="onFormSubmit($event, 'browse')">
+          <input type="hidden" name="nonce" :value="formNonce" />
+          <button type="submit" class="btn btn-outline" :disabled="busyForm === 'browse'">
             {{ translate(busyForm === 'browse'
               ? 'FeinwerkMarketplaceConnector_Working'
               : 'FeinwerkMarketplaceConnector_BrowseButton') }}
@@ -72,24 +97,39 @@
       </div>
     </div>
     <div class="fwmc-public" v-if="browseInfo.loaded">
-      <div class="fwmc-meta fwmc-browse-intro">
-        {{ translate(isWordPress
-          ? 'FeinwerkMarketplaceConnector_BrowseIntroWordPress'
-          : 'FeinwerkMarketplaceConnector_BrowseIntro', formatMoment(browseInfo.fetchedAt)) }}
-        <form
-          method="post"
-          :action="browseInfo.url"
-          @submit="onFormSubmit($event, 'browse')"
-        >
-          <input type="hidden" name="nonce" :value="formNonce" />
-          <button type="submit" class="fwmc-textbtn" :disabled="busyForm === 'browse'">
-            {{ translate(busyForm === 'browse'
-              ? 'FeinwerkMarketplaceConnector_Working'
-              : 'FeinwerkMarketplaceConnector_BrowseRefresh') }}
-          </button>
-        </form>
-      </div>
-      <BrowseGrid :rows="browseRows" @open="openStorePage" />
+      <p>{{ translate(isWordPress
+        ? 'FeinwerkMarketplaceConnector_BrowseIntroWordPress'
+        : 'FeinwerkMarketplaceConnector_BrowseIntro') }}</p>
+      <BrowseGrid
+        :rows="browseRows"
+        browsing
+        @open="isWordPress ? openStorePage($event) : openDetail($event)"
+      >
+        <template #count>
+          · {{ translate(
+            'FeinwerkMarketplaceConnector_Updated',
+            formatMoment(browseInfo.fetchedAt),
+          ) }}
+          <form
+            method="post"
+            :action="browseInfo.url"
+            @submit="onFormSubmit($event, 'browse')"
+          >
+            <input type="hidden" name="nonce" :value="formNonce" />
+            <button type="submit" class="fwmc-textbtn" :disabled="busyForm === 'browse'">
+              {{ translate(busyForm === 'browse'
+                ? 'FeinwerkMarketplaceConnector_Working'
+                : 'FeinwerkMarketplaceConnector_BrowseRefresh') }}
+            </button>
+          </form>
+        </template>
+      </BrowseGrid>
+      <p class="fwmc-meta" v-if="!isWordPress">
+        {{ translate('FeinwerkMarketplaceConnector_ConnectManual') }}
+        <a :href="settingsUrl">
+          {{ translate('FeinwerkMarketplaceConnector_ConnectManualLink') }}
+        </a>
+      </p>
     </div>
     </template>
     <template v-else>
@@ -248,9 +288,11 @@
       :licensing-available="licensingOn"
       :notice="detailSlug && detailSlug === openSlug ? pageNotice : null"
       :connect-url="connectUrl"
+      :connected="isConnected"
       :account-url="accountUrl"
       :internet-off="isInternetOff"
       @close="closeDetail"
+      @outdated="reopen"
     />
   </div>
 </template>
@@ -486,7 +528,7 @@ export default defineComponent({
         // no history API: the window still opens
       }
     },
-    // Without a connection the plugin window has no data: the card opens the store page.
+    // Matomo for WordPress without a connection: the card opens the store page.
     openStorePage(slug: string) {
       const row = (this.rows as any[]).find((r: any) => r.slug === slug);
       if (row && typeof row.url === 'string' && /^https?:\/\//.test(row.url)) {
@@ -572,6 +614,19 @@ export default defineComponent({
     },
     reload() {
       window.location.reload();
+    },
+    // The window learned something the page's rows do not know: load the page with it open. A
+    // form just sent brings a new page anyway; a bug report being written is never thrown away,
+    // the page's note offers to load it again then.
+    reopen(slug: string) {
+      if (submitted()) return;
+      if (document.querySelector('.fwmc-bugreport-form') || !this.mayReload()) {
+        this.stateChanged = true;
+        return;
+      }
+      const url = new URL(window.location.href);
+      url.searchParams.set('fwmc_open', slug);
+      window.location.replace(url.toString());
     },
     // After an action the address carries fwmc_open (and old links fwmc_tab): drop them, so a
     // reload does not reopen the window. The tab is the page's own action since 5.1.0.

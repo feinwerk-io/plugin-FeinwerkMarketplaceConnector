@@ -108,6 +108,7 @@ final class StatusReport
             'needsLicense' => $row->needsLicense,
             'license' => $row->license,
             'trialEndedOn' => $row->trialEndedOn,
+            'trial' => $row->trial,
             'licenseClaimable' => $row->licenseClaimable,
             'trialAvailable' => $row->trialAvailable,
             'databaseUpdate' => $change !== null,

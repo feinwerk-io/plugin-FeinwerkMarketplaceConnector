@@ -90,6 +90,12 @@
                   </template>
                 </span>
                 <span
+                  v-else-if="row.trial && row.trial.state === 'paused'"
+                  class="fwmc-badge fwmc-badge--license-missing"
+                >
+                  {{ translate('FeinwerkMarketplaceConnector_TrialPaused') }}
+                </span>
+                <span
                   v-else-if="row.needsLicense && row.trialEndedOn"
                   class="fwmc-badge fwmc-badge--license-missing"
                 >
@@ -172,7 +178,7 @@
                     :url="buyUrl"
                     :nonce="nonce"
                     :slug="row.slug"
-                    :quiet="!!(row.trialAvailable && trialUrl)"
+                    :quiet="quietBuy(row, !!trialUrl)"
                   />
                 </div>
                 <a
@@ -208,7 +214,7 @@ import LicenseActions from '../LicenseActions/LicenseActions.vue';
 import BatchUpdate from '../BatchUpdate/BatchUpdate.vue';
 import canBatch from '../batch';
 import activateLink from '../activate';
-import trialLabel, { trialRunning } from '../trial';
+import trialLabel, { quietBuy, trialRunning } from '../trial';
 import { tierLabel, formatDay } from '../labels';
 import { PluginRow } from '../types';
 
@@ -278,6 +284,7 @@ export default defineComponent({
     },
   },
   methods: {
+    quietBuy,
     translate,
     tierLabel,
     formatDay,

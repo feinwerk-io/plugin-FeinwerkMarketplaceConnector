@@ -183,7 +183,8 @@
         &::after { content: ""; position: absolute; inset: 0; }
         &:focus, &:focus-visible { outline: none; }
     }
-    .fwmc-count { margin: -6px 0 12px; color: @muted; font-size: 13px; }
+    .fwmc-count { margin: -6px 0 12px; color: @muted; font-size: 13px;
+        form { display: inline; margin: 0 0 0 6px; } }
     .fwmc-empty {
         padding: 32px 16px; text-align: center; color: @muted; border: 1px dashed @line; border-radius: 4px;
         p { margin: 0 0 10px; }
@@ -251,7 +252,6 @@
 
     // A trial licence ("Trial until ...") and the card's "Free trial" (store fields license.trial, trial_available).
     .fwmc-badge--trial { .fwmc-tone-green(); text-transform: none; }
-    .fwmc-card .fwmc-badge--trial { margin-left: 6px; }
     .fwmc-table form .fwmc-badge { margin-left: 8px; }
 
     // Install-status pills (built as `fwmc-status--${status}`).
@@ -375,6 +375,12 @@
     // cutting the window off on the right.
     .fwmc-modal-headtext { flex: 1 1 auto; min-width: 0; }
     .fwmc-trial-pitch { margin: 4px 0 0; color: @muted; font-size: 13px; }
+    .fwmc-trial-note, .fwmc-task .fwmc-trial-note { margin: 6px 0 0; font-size: 13px; color: @text-body;
+        p { margin: 0 0 4px; } p:last-child { margin-bottom: 0; } }
+    // The window on a phone is narrower than a long label ("Mit Feinwerk-Konto verbinden"): it wraps.
+    @media (max-width: 560px) {
+        &.fwmc-modal .fwmc-license-action .btn { white-space: normal; height: auto; line-height: 1.4; padding-top: 8px; padding-bottom: 8px; max-width: 100%; }
+    }
     .fwmc-window-notice { margin: 0 0 16px;
         p { margin: 0 0 8px; } p:last-of-type { margin-bottom: 0; }
         form { margin: 10px 0 0; }

@@ -4,6 +4,7 @@ namespace Piwik\Plugins\FeinwerkMarketplaceConnector;
 
 use Piwik\Option;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\TrialClock;
+use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\TrialState;
 
 /**
  * Shared interface for paid Feinwerk plugins (since 5.6.0; pinned by the connector's contract tests): whether a
@@ -47,6 +48,35 @@ final class Licensing
     public static function trialEnded(string $plugin): bool
     {
         return TrialClock::ended(self::trialEndsAt($plugin), time());
+    }
+
+    /**
+     * True while the plugin's free trial, running or paused, waits for the customer to confirm the e-mail address of the
+     * account. trialEndsAt() is the last day to do so then, not the end of the trial: a plugin's own "trial ends soon" note
+     * stays away, the connector's screen asks for the confirmation. From the cached list only; false on any doubt, never
+     * throws.
+     */
+    public static function trialWaitsForConfirmation(string $plugin): bool
+    {
+        try {
+            return (TrialState::of(self::cachedRows()[$plugin]['license'] ?? null, time())['confirmBy'] ?? null) !== null;
+        } catch (\Throwable $e) {
+            return false;
+        }
+    }
+
+    /**
+     * True while the plugin's free trial only pauses: the customer has not confirmed the e-mail address of the account in
+     * time, and once they do the trial runs on. For the plugin's own note after trialEnded(): "confirm your address"
+     * instead of "buy a license". From the cached list only; false on any doubt, never throws.
+     */
+    public static function trialPaused(string $plugin): bool
+    {
+        try {
+            return (TrialState::of(self::cachedRows()[$plugin]['license'] ?? null, time())['state'] ?? null) === TrialState::PAUSED;
+        } catch (\Throwable $e) {
+            return false;
+        }
     }
 
     /**
@@ -220,7 +250,10 @@ final class Licensing
                 continue;
             }
             $end = TrialClock::endsAt($license['valid_until'] ?? null);
-            if ($end !== null) {
+            // Only a running trial moves its end to a later day (confirmed or extended). One that is over keeps the end it
+            // stopped at: a trial paused since day 7 would otherwise run again for the day of grace after day 30.
+            $running = ($license['status'] ?? 'active') === 'active';
+            if ($end !== null && ($running || ! isset($ends[$slug]) || $end < $ends[$slug])) {
                 $ends[$slug] = $end;
             }
         }

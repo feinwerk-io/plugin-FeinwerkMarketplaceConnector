@@ -140,7 +140,7 @@ if (typeof window !== 'undefined') {
 // EXTERNAL MODULE: external {"commonjs":"vue","commonjs2":"vue","root":"Vue"}
 var external_commonjs_vue_commonjs2_vue_root_Vue_ = __webpack_require__("8bbf");
 
-// CONCATENATED MODULE: ./node_modules/@vue/cli-plugin-babel/node_modules/cache-loader/dist/cjs.js??ref--13-0!./node_modules/@vue/cli-plugin-babel/node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib!./node_modules/@vue/cli-service/node_modules/vue-loader-v16/dist/templateLoader.js??ref--6!./node_modules/@vue/cli-service/node_modules/cache-loader/dist/cjs.js??ref--1-0!./node_modules/@vue/cli-service/node_modules/vue-loader-v16/dist??ref--1-1!./plugins/FeinwerkMarketplaceConnector/vue/src/PluginsPage/PluginsPage.vue?vue&type=template&id=a1ff69b0
+// CONCATENATED MODULE: ./node_modules/@vue/cli-plugin-babel/node_modules/cache-loader/dist/cjs.js??ref--13-0!./node_modules/@vue/cli-plugin-babel/node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib!./node_modules/@vue/cli-service/node_modules/vue-loader-v16/dist/templateLoader.js??ref--6!./node_modules/@vue/cli-service/node_modules/cache-loader/dist/cjs.js??ref--1-0!./node_modules/@vue/cli-service/node_modules/vue-loader-v16/dist??ref--1-1!./plugins/FeinwerkMarketplaceConnector/vue/src/PluginsPage/PluginsPage.vue?vue&type=template&id=131f144c
 
 const _hoisted_1 = ["data-tab"];
 const _hoisted_2 = {
@@ -150,92 +150,108 @@ const _hoisted_3 = {
   key: 0,
   class: "fwmc-head-actions"
 };
-const _hoisted_4 = {
+const _hoisted_4 = ["action"];
+const _hoisted_5 = ["value"];
+const _hoisted_6 = ["disabled"];
+const _hoisted_7 = {
+  key: 1,
+  class: "fwmc-head-actions"
+};
+const _hoisted_8 = {
   key: 0,
   class: "fwmc-meta"
 };
-const _hoisted_5 = ["action"];
-const _hoisted_6 = ["value"];
-const _hoisted_7 = ["disabled"];
-const _hoisted_8 = {
+const _hoisted_9 = ["action"];
+const _hoisted_10 = ["value"];
+const _hoisted_11 = ["disabled"];
+const _hoisted_12 = {
   key: 0,
   class: "fwmc-wp-note",
   role: "note"
 };
-const _hoisted_9 = {
+const _hoisted_13 = {
   key: 0
 };
-const _hoisted_10 = {
+const _hoisted_14 = {
   key: 1
 };
-const _hoisted_11 = ["href"];
-const _hoisted_12 = {
+const _hoisted_15 = ["href"];
+const _hoisted_16 = {
+  key: 0,
   class: "fwmc-connect"
 };
-const _hoisted_13 = ["action"];
-const _hoisted_14 = ["value"];
-const _hoisted_15 = {
-  type: "submit",
-  class: "btn fwmc-primary"
-};
-const _hoisted_16 = {
+const _hoisted_17 = ["action"];
+const _hoisted_18 = ["value"];
+const _hoisted_19 = ["disabled"];
+const _hoisted_20 = {
   class: "fwmc-meta"
 };
-const _hoisted_17 = ["href"];
-const _hoisted_18 = {
-  key: 0,
+const _hoisted_21 = {
+  key: 0
+};
+const _hoisted_22 = ["action"];
+const _hoisted_23 = ["value"];
+const _hoisted_24 = ["disabled"];
+const _hoisted_25 = {
+  class: "fwmc-meta"
+};
+const _hoisted_26 = ["href"];
+const _hoisted_27 = {
+  key: 2,
   class: "fwmc-browse-offer"
 };
-const _hoisted_19 = ["action"];
-const _hoisted_20 = ["value"];
-const _hoisted_21 = ["disabled"];
-const _hoisted_22 = {
+const _hoisted_28 = ["action"];
+const _hoisted_29 = ["value"];
+const _hoisted_30 = ["disabled"];
+const _hoisted_31 = {
   class: "fwmc-meta"
 };
-const _hoisted_23 = {
-  key: 0,
+const _hoisted_32 = {
+  key: 1,
   class: "fwmc-public"
 };
-const _hoisted_24 = {
-  class: "fwmc-meta fwmc-browse-intro"
+const _hoisted_33 = ["action"];
+const _hoisted_34 = ["value"];
+const _hoisted_35 = ["disabled"];
+const _hoisted_36 = {
+  key: 0,
+  class: "fwmc-meta"
 };
-const _hoisted_25 = ["action"];
-const _hoisted_26 = ["value"];
-const _hoisted_27 = ["disabled"];
-const _hoisted_28 = {
+const _hoisted_37 = ["href"];
+const _hoisted_38 = {
   key: 0,
   class: "fwmc-note",
   "aria-live": "polite"
 };
-const _hoisted_29 = {
+const _hoisted_39 = {
   key: 1,
   class: "fwmc-selfupdate"
 };
-const _hoisted_30 = ["title"];
-const _hoisted_31 = ["action"];
-const _hoisted_32 = ["value"];
-const _hoisted_33 = ["value"];
-const _hoisted_34 = ["value"];
-const _hoisted_35 = ["disabled"];
-const _hoisted_36 = {
+const _hoisted_40 = ["title"];
+const _hoisted_41 = ["action"];
+const _hoisted_42 = ["value"];
+const _hoisted_43 = ["value"];
+const _hoisted_44 = ["value"];
+const _hoisted_45 = ["disabled"];
+const _hoisted_46 = {
   key: 2,
   class: "fwmc-note"
 };
-const _hoisted_37 = {
+const _hoisted_47 = {
   key: 3,
   class: "fwmc-note"
 };
-const _hoisted_38 = ["href"];
-const _hoisted_39 = ["action"];
-const _hoisted_40 = ["value"];
-const _hoisted_41 = {
+const _hoisted_48 = ["href"];
+const _hoisted_49 = ["action"];
+const _hoisted_50 = ["value"];
+const _hoisted_51 = {
   type: "submit",
   class: "btn fwmc-primary"
 };
-const _hoisted_42 = {
+const _hoisted_52 = {
   class: "fwmc-tabs"
 };
-const _hoisted_43 = ["href", "aria-current"];
+const _hoisted_53 = ["href", "aria-current"];
 function render(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_BrowseGrid = Object(external_commonjs_vue_commonjs2_vue_root_Vue_["resolveComponent"])("BrowseGrid");
   const _component_TaskList = Object(external_commonjs_vue_commonjs2_vue_root_Vue_["resolveComponent"])("TaskList");
@@ -248,45 +264,38 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
   return Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("div", {
     class: "fwmc",
     "data-tab": _ctx.tab
-  }, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("div", _hoisted_2, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("div", null, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("h2", null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_MenuTitle')), 1)]), _ctx.isConnected ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("div", _hoisted_3, [_ctx.lastUpdated ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", _hoisted_4, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_Updated', _ctx.formatMoment(_ctx.lastUpdated))), 1)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("form", {
+  }, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("div", _hoisted_2, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("div", null, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("h2", null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_MenuTitle')), 1)]), !_ctx.isConnected && _ctx.browseInfo.loaded && !_ctx.isWordPress ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("div", _hoisted_3, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("form", {
     method: "post",
-    action: _ctx.refreshUrl,
-    onSubmit: _cache[0] || (_cache[0] = $event => _ctx.onFormSubmit($event, 'refresh'))
+    action: _ctx.connectUrl,
+    onSubmit: _cache[0] || (_cache[0] = $event => _ctx.onFormSubmit($event, 'connect'))
   }, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("input", {
     type: "hidden",
     name: "nonce",
     value: _ctx.formNonce
-  }, null, 8, _hoisted_6), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("button", {
+  }, null, 8, _hoisted_5), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("button", {
+    type: "submit",
+    class: "btn btn-outline",
+    disabled: _ctx.busyForm === 'connect'
+  }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_ConnectButton')), 9, _hoisted_6)], 40, _hoisted_4)])) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true), _ctx.isConnected ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("div", _hoisted_7, [_ctx.lastUpdated ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", _hoisted_8, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_Updated', _ctx.formatMoment(_ctx.lastUpdated))), 1)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("form", {
+    method: "post",
+    action: _ctx.refreshUrl,
+    onSubmit: _cache[1] || (_cache[1] = $event => _ctx.onFormSubmit($event, 'refresh'))
+  }, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("input", {
+    type: "hidden",
+    name: "nonce",
+    value: _ctx.formNonce
+  }, null, 8, _hoisted_10), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("button", {
     type: "submit",
     class: "btn btn-outline",
     disabled: _ctx.busyForm === 'refresh'
-  }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.busyForm === 'refresh' ? _ctx.translate('FeinwerkMarketplaceConnector_Working') : _ctx.translate('FeinwerkMarketplaceConnector_Refresh')), 9, _hoisted_7)], 40, _hoisted_5)])) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)]), _ctx.wordpress && _ctx.wordpress.detected ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("div", _hoisted_8, [_ctx.wordpress.available && _ctx.wordpress.available.length ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("p", _hoisted_9, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_WordPressMode')), 1)) : (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("p", _hoisted_10, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_WordPressNote')), 1)), _ctx.wordpressMarketplaceUrl ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("a", {
+  }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.busyForm === 'refresh' ? _ctx.translate('FeinwerkMarketplaceConnector_Working') : _ctx.translate('FeinwerkMarketplaceConnector_Refresh')), 9, _hoisted_11)], 40, _hoisted_9)])) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)]), _ctx.wordpress && _ctx.wordpress.detected ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("div", _hoisted_12, [_ctx.wordpress.available && _ctx.wordpress.available.length ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("p", _hoisted_13, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_WordPressMode')), 1)) : (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("p", _hoisted_14, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_WordPressNote')), 1)), _ctx.wordpressMarketplaceUrl ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("a", {
     key: 2,
     href: _ctx.wordpressMarketplaceUrl
-  }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_WordPressMarketplace')), 9, _hoisted_11)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)])) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true), !_ctx.isConnected ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])(external_commonjs_vue_commonjs2_vue_root_Vue_["Fragment"], {
+  }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_WordPressMarketplace')), 9, _hoisted_15)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)])) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true), !_ctx.isConnected ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])(external_commonjs_vue_commonjs2_vue_root_Vue_["Fragment"], {
     key: 1
-  }, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("div", _hoisted_12, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("h3", null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_ConnectTitle')), 1), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("p", null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_ConnectIntro')), 1), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("form", {
-    method: "post",
-    action: _ctx.connectUrl
-  }, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("input", {
-    type: "hidden",
-    name: "nonce",
-    value: _ctx.formNonce
-  }, null, 8, _hoisted_14), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("button", _hoisted_15, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_ConnectButton')), 1)], 8, _hoisted_13), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("p", _hoisted_16, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createTextVNode"])(Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_ConnectManual')) + " ", 1), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("a", {
-    href: _ctx.settingsUrl
-  }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_ConnectManualLink')), 9, _hoisted_17)]), _ctx.browseInfo.url && !_ctx.browseInfo.loaded ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("div", _hoisted_18, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("form", {
-    method: "post",
-    action: _ctx.browseInfo.url,
-    onSubmit: _cache[1] || (_cache[1] = $event => _ctx.onFormSubmit($event, 'browse'))
-  }, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("input", {
-    type: "hidden",
-    name: "nonce",
-    value: _ctx.formNonce
-  }, null, 8, _hoisted_20), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("button", {
-    type: "submit",
-    class: "btn btn-outline",
-    disabled: _ctx.busyForm === 'browse'
-  }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate(_ctx.busyForm === 'browse' ? 'FeinwerkMarketplaceConnector_Working' : 'FeinwerkMarketplaceConnector_BrowseButton')), 9, _hoisted_21)], 40, _hoisted_19), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("p", _hoisted_22, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_BrowseHint')), 1)])) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)]), _ctx.browseInfo.loaded ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("div", _hoisted_23, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("div", _hoisted_24, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createTextVNode"])(Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate(_ctx.isWordPress ? 'FeinwerkMarketplaceConnector_BrowseIntroWordPress' : 'FeinwerkMarketplaceConnector_BrowseIntro', _ctx.formatMoment(_ctx.browseInfo.fetchedAt))) + " ", 1), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("form", {
+  }, [!_ctx.browseInfo.loaded || _ctx.isWordPress ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("div", _hoisted_16, [!_ctx.isWordPress ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])(external_commonjs_vue_commonjs2_vue_root_Vue_["Fragment"], {
+    key: 0
+  }, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("h3", null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_StartTitle')), 1), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("p", null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_StartIntro')), 1), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("form", {
     method: "post",
     action: _ctx.browseInfo.url,
     onSubmit: _cache[2] || (_cache[2] = $event => _ctx.onFormSubmit($event, 'browse'))
@@ -294,51 +303,101 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
     type: "hidden",
     name: "nonce",
     value: _ctx.formNonce
-  }, null, 8, _hoisted_26), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("button", {
+  }, null, 8, _hoisted_18), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("button", {
     type: "submit",
-    class: "fwmc-textbtn",
+    class: "btn fwmc-primary",
     disabled: _ctx.busyForm === 'browse'
-  }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate(_ctx.busyForm === 'browse' ? 'FeinwerkMarketplaceConnector_Working' : 'FeinwerkMarketplaceConnector_BrowseRefresh')), 9, _hoisted_27)], 40, _hoisted_25)]), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createVNode"])(_component_BrowseGrid, {
-    rows: _ctx.browseRows,
-    onOpen: _ctx.openStorePage
-  }, null, 8, ["rows", "onOpen"])])) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)], 64)) : (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])(external_commonjs_vue_commonjs2_vue_root_Vue_["Fragment"], {
-    key: 2
-  }, [_ctx.stateChanged ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("div", _hoisted_28, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createTextVNode"])(Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_StateChanged')) + " ", 1), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("a", {
-    href: "",
-    onClick: _cache[3] || (_cache[3] = Object(external_commonjs_vue_commonjs2_vue_root_Vue_["withModifiers"])((...args) => _ctx.reload && _ctx.reload(...args), ["prevent"]))
-  }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_StateReload')), 1)])) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true), _ctx.selfUpdate ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("div", _hoisted_29, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("span", null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_SelfUpdateAvailable', _ctx.selfUpdate.installedVersion, _ctx.selfUpdate.latestVersion)), 1), _ctx.isWordPress ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", {
-    key: 0,
-    class: "fwmc-badge fwmc-status--not_installed fwmc-wp-action",
-    title: _ctx.translate('FeinwerkMarketplaceConnector_WordPressDelay')
-  }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_WordPressUpdateTo', _ctx.selfUpdate.latestVersion)), 9, _hoisted_30)) : (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("form", {
-    key: 1,
+  }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate(_ctx.busyForm === 'browse' ? 'FeinwerkMarketplaceConnector_Working' : 'FeinwerkMarketplaceConnector_BrowseButton')), 9, _hoisted_19)], 40, _hoisted_17), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("p", _hoisted_20, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_BrowseHint')), 1)], 64)) : (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])(external_commonjs_vue_commonjs2_vue_root_Vue_["Fragment"], {
+    key: 1
+  }, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("h3", null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_ConnectTitle')), 1), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("p", null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_ConnectIntro')), 1)], 64)), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("div", {
+    class: Object(external_commonjs_vue_commonjs2_vue_root_Vue_["normalizeClass"])({
+      'fwmc-browse-offer': !_ctx.isWordPress
+    })
+  }, [!_ctx.isWordPress ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("p", _hoisted_21, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_StartAccount')), 1)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("form", {
     method: "post",
-    action: _ctx.updateUrl,
-    onSubmit: _cache[4] || (_cache[4] = $event => _ctx.onFormSubmit($event, 'self'))
+    action: _ctx.connectUrl,
+    onSubmit: _cache[3] || (_cache[3] = $event => _ctx.onFormSubmit($event, 'connect'))
   }, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("input", {
     type: "hidden",
     name: "nonce",
     value: _ctx.formNonce
-  }, null, 8, _hoisted_32), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("input", {
+  }, null, 8, _hoisted_23), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("button", {
+    type: "submit",
+    class: Object(external_commonjs_vue_commonjs2_vue_root_Vue_["normalizeClass"])(_ctx.isWordPress ? 'btn fwmc-primary' : 'btn btn-outline'),
+    disabled: _ctx.busyForm === 'connect'
+  }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_ConnectButton')), 11, _hoisted_24)], 40, _hoisted_22), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("p", _hoisted_25, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createTextVNode"])(Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_ConnectManual')) + " ", 1), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("a", {
+    href: _ctx.settingsUrl
+  }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_ConnectManualLink')), 9, _hoisted_26)])], 2), _ctx.isWordPress && !_ctx.browseInfo.loaded ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("div", _hoisted_27, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("form", {
+    method: "post",
+    action: _ctx.browseInfo.url,
+    onSubmit: _cache[4] || (_cache[4] = $event => _ctx.onFormSubmit($event, 'browse'))
+  }, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("input", {
+    type: "hidden",
+    name: "nonce",
+    value: _ctx.formNonce
+  }, null, 8, _hoisted_29), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("button", {
+    type: "submit",
+    class: "btn btn-outline",
+    disabled: _ctx.busyForm === 'browse'
+  }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate(_ctx.busyForm === 'browse' ? 'FeinwerkMarketplaceConnector_Working' : 'FeinwerkMarketplaceConnector_BrowseButton')), 9, _hoisted_30)], 40, _hoisted_28), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("p", _hoisted_31, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_BrowseHint')), 1)])) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)])) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true), _ctx.browseInfo.loaded ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("div", _hoisted_32, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("p", null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate(_ctx.isWordPress ? 'FeinwerkMarketplaceConnector_BrowseIntroWordPress' : 'FeinwerkMarketplaceConnector_BrowseIntro')), 1), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createVNode"])(_component_BrowseGrid, {
+    rows: _ctx.browseRows,
+    browsing: "",
+    onOpen: _cache[6] || (_cache[6] = $event => _ctx.isWordPress ? _ctx.openStorePage($event) : _ctx.openDetail($event))
+  }, {
+    count: Object(external_commonjs_vue_commonjs2_vue_root_Vue_["withCtx"])(() => [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createTextVNode"])(" · " + Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_Updated', _ctx.formatMoment(_ctx.browseInfo.fetchedAt))) + " ", 1), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("form", {
+      method: "post",
+      action: _ctx.browseInfo.url,
+      onSubmit: _cache[5] || (_cache[5] = $event => _ctx.onFormSubmit($event, 'browse'))
+    }, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("input", {
+      type: "hidden",
+      name: "nonce",
+      value: _ctx.formNonce
+    }, null, 8, _hoisted_34), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("button", {
+      type: "submit",
+      class: "fwmc-textbtn",
+      disabled: _ctx.busyForm === 'browse'
+    }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate(_ctx.busyForm === 'browse' ? 'FeinwerkMarketplaceConnector_Working' : 'FeinwerkMarketplaceConnector_BrowseRefresh')), 9, _hoisted_35)], 40, _hoisted_33)]),
+    _: 1
+  }, 8, ["rows"]), !_ctx.isWordPress ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("p", _hoisted_36, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createTextVNode"])(Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_ConnectManual')) + " ", 1), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("a", {
+    href: _ctx.settingsUrl
+  }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_ConnectManualLink')), 9, _hoisted_37)])) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)])) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)], 64)) : (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])(external_commonjs_vue_commonjs2_vue_root_Vue_["Fragment"], {
+    key: 2
+  }, [_ctx.stateChanged ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("div", _hoisted_38, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createTextVNode"])(Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_StateChanged')) + " ", 1), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("a", {
+    href: "",
+    onClick: _cache[7] || (_cache[7] = Object(external_commonjs_vue_commonjs2_vue_root_Vue_["withModifiers"])((...args) => _ctx.reload && _ctx.reload(...args), ["prevent"]))
+  }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_StateReload')), 1)])) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true), _ctx.selfUpdate ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("div", _hoisted_39, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("span", null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_SelfUpdateAvailable', _ctx.selfUpdate.installedVersion, _ctx.selfUpdate.latestVersion)), 1), _ctx.isWordPress ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", {
+    key: 0,
+    class: "fwmc-badge fwmc-status--not_installed fwmc-wp-action",
+    title: _ctx.translate('FeinwerkMarketplaceConnector_WordPressDelay')
+  }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_WordPressUpdateTo', _ctx.selfUpdate.latestVersion)), 9, _hoisted_40)) : (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("form", {
+    key: 1,
+    method: "post",
+    action: _ctx.updateUrl,
+    onSubmit: _cache[8] || (_cache[8] = $event => _ctx.onFormSubmit($event, 'self'))
+  }, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("input", {
+    type: "hidden",
+    name: "nonce",
+    value: _ctx.formNonce
+  }, null, 8, _hoisted_42), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("input", {
     type: "hidden",
     name: "slug",
     value: _ctx.selfUpdate.slug
-  }, null, 8, _hoisted_33), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("input", {
+  }, null, 8, _hoisted_43), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("input", {
     type: "hidden",
     name: "version",
     value: _ctx.selfUpdate.latestVersion
-  }, null, 8, _hoisted_34), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("button", {
+  }, null, 8, _hoisted_44), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("button", {
     type: "submit",
     class: "btn fwmc-primary",
     disabled: _ctx.busyForm === 'self'
-  }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.busyForm === 'self' ? _ctx.translate('FeinwerkMarketplaceConnector_Working') : _ctx.translate('FeinwerkMarketplaceConnector_UpdateTo', _ctx.selfUpdate.latestVersion)), 9, _hoisted_35)], 40, _hoisted_31))])) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true), _ctx.isInternetOff ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("div", _hoisted_36, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_InternetOffNote')), 1)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true), _ctx.refreshError ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("div", _hoisted_37, [_ctx.refreshErrorKind === 'offline' ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])(external_commonjs_vue_commonjs2_vue_root_Vue_["Fragment"], {
+  }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.busyForm === 'self' ? _ctx.translate('FeinwerkMarketplaceConnector_Working') : _ctx.translate('FeinwerkMarketplaceConnector_UpdateTo', _ctx.selfUpdate.latestVersion)), 9, _hoisted_45)], 40, _hoisted_41))])) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true), _ctx.isInternetOff ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("div", _hoisted_46, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_InternetOffNote')), 1)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true), _ctx.refreshError ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("div", _hoisted_47, [_ctx.refreshErrorKind === 'offline' ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])(external_commonjs_vue_commonjs2_vue_root_Vue_["Fragment"], {
     key: 0
   }, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createTextVNode"])(Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_OfflineNote')) + " ", 1), _ctx.safeOfflineDocsUrl ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("a", {
     key: 0,
     href: _ctx.safeOfflineDocsUrl,
     target: "_blank",
     rel: "noreferrer noopener"
-  }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_OfflineLink')) + " ↗ ", 9, _hoisted_38)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)], 64)) : (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])(external_commonjs_vue_commonjs2_vue_root_Vue_["Fragment"], {
+  }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_OfflineLink')) + " ↗ ", 9, _hoisted_48)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)], 64)) : (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])(external_commonjs_vue_commonjs2_vue_root_Vue_["Fragment"], {
     key: 1
   }, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createTextVNode"])(Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate(_ctx.refreshErrorKind === 'auth' ? 'FeinwerkMarketplaceConnector_AuthErrorNote' : 'FeinwerkMarketplaceConnector_CachedNote')), 1)], 64)), _ctx.refreshErrorKind === 'auth' ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("form", {
     key: 2,
@@ -349,7 +408,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
     type: "hidden",
     name: "nonce",
     value: _ctx.formNonce
-  }, null, 8, _hoisted_40), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("button", _hoisted_41, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_ConnectAgain')), 1)], 8, _hoisted_39)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)])) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("ul", _hoisted_42, [(Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(true), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])(external_commonjs_vue_commonjs2_vue_root_Vue_["Fragment"], null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["renderList"])(_ctx.tabs, t => {
+  }, null, 8, _hoisted_50), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("button", _hoisted_51, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_ConnectAgain')), 1)], 8, _hoisted_49)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)])) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("ul", _hoisted_52, [(Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(true), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])(external_commonjs_vue_commonjs2_vue_root_Vue_["Fragment"], null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["renderList"])(_ctx.tabs, t => {
     return Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("li", {
       key: t.id,
       class: Object(external_commonjs_vue_commonjs2_vue_root_Vue_["normalizeClass"])({
@@ -360,7 +419,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
       "aria-current": _ctx.tab === t.id ? 'page' : undefined
     }, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createTextVNode"])(Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate(t.label)), 1), t.id === 'aufgaben' && _ctx.actionItems.length ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])(external_commonjs_vue_commonjs2_vue_root_Vue_["Fragment"], {
       key: 0
-    }, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createTextVNode"])(" (" + Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.actionItems.length) + ")", 1)], 64)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)], 8, _hoisted_43)], 2);
+    }, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createTextVNode"])(" (" + Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.actionItems.length) + ")", 1)], 64)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)], 8, _hoisted_53)], 2);
   }), 128))]), _ctx.tab === 'aufgaben' ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createBlock"])(_component_TaskList, {
     key: 4,
     items: _ctx.actionItems,
@@ -439,12 +498,14 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
     "licensing-available": _ctx.licensingOn,
     notice: _ctx.detailSlug && _ctx.detailSlug === _ctx.openSlug ? _ctx.pageNotice : null,
     "connect-url": _ctx.connectUrl,
+    connected: _ctx.isConnected,
     "account-url": _ctx.accountUrl,
     "internet-off": _ctx.isInternetOff,
-    onClose: _ctx.closeDetail
-  }, null, 8, ["slug", "row", "nonce", "install-url", "update-url", "activate-url", "claim-url", "buy-url", "trial-url", "licensing-available", "notice", "connect-url", "account-url", "internet-off", "onClose"])], 8, _hoisted_1);
+    onClose: _ctx.closeDetail,
+    onOutdated: _ctx.reopen
+  }, null, 8, ["slug", "row", "nonce", "install-url", "update-url", "activate-url", "claim-url", "buy-url", "trial-url", "licensing-available", "notice", "connect-url", "connected", "account-url", "internet-off", "onClose", "onOutdated"])], 8, _hoisted_1);
 }
-// CONCATENATED MODULE: ./plugins/FeinwerkMarketplaceConnector/vue/src/PluginsPage/PluginsPage.vue?vue&type=template&id=a1ff69b0
+// CONCATENATED MODULE: ./plugins/FeinwerkMarketplaceConnector/vue/src/PluginsPage/PluginsPage.vue?vue&type=template&id=131f144c
 
 // EXTERNAL MODULE: external "CoreHome"
 var external_CoreHome_ = __webpack_require__("19dc");
@@ -489,135 +550,139 @@ function claimSubmit() {
   sent = true;
   return true;
 }
-// CONCATENATED MODULE: ./node_modules/@vue/cli-plugin-babel/node_modules/cache-loader/dist/cjs.js??ref--13-0!./node_modules/@vue/cli-plugin-babel/node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib!./node_modules/@vue/cli-service/node_modules/vue-loader-v16/dist/templateLoader.js??ref--6!./node_modules/@vue/cli-service/node_modules/cache-loader/dist/cjs.js??ref--1-0!./node_modules/@vue/cli-service/node_modules/vue-loader-v16/dist??ref--1-1!./plugins/FeinwerkMarketplaceConnector/vue/src/ManageTable/ManageTable.vue?vue&type=template&id=3a06ba2c
+// CONCATENATED MODULE: ./node_modules/@vue/cli-plugin-babel/node_modules/cache-loader/dist/cjs.js??ref--13-0!./node_modules/@vue/cli-plugin-babel/node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib!./node_modules/@vue/cli-service/node_modules/vue-loader-v16/dist/templateLoader.js??ref--6!./node_modules/@vue/cli-service/node_modules/cache-loader/dist/cjs.js??ref--1-0!./node_modules/@vue/cli-service/node_modules/vue-loader-v16/dist??ref--1-1!./plugins/FeinwerkMarketplaceConnector/vue/src/ManageTable/ManageTable.vue?vue&type=template&id=36a894b9
 
-const ManageTablevue_type_template_id_3a06ba2c_hoisted_1 = {
+const ManageTablevue_type_template_id_36a894b9_hoisted_1 = {
   class: "fwmc-manage"
 };
-const ManageTablevue_type_template_id_3a06ba2c_hoisted_2 = {
+const ManageTablevue_type_template_id_36a894b9_hoisted_2 = {
   class: "fwmc-tablewrap"
 };
-const ManageTablevue_type_template_id_3a06ba2c_hoisted_3 = {
+const ManageTablevue_type_template_id_36a894b9_hoisted_3 = {
   class: "fwmc-table entityTable"
 };
-const ManageTablevue_type_template_id_3a06ba2c_hoisted_4 = {
+const ManageTablevue_type_template_id_36a894b9_hoisted_4 = {
   key: 0,
   class: "fwmc-select"
 };
-const ManageTablevue_type_template_id_3a06ba2c_hoisted_5 = ["checked", "aria-label"];
-const ManageTablevue_type_template_id_3a06ba2c_hoisted_6 = /*#__PURE__*/Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("span", null, null, -1);
-const ManageTablevue_type_template_id_3a06ba2c_hoisted_7 = /*#__PURE__*/Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("th", null, null, -1);
-const ManageTablevue_type_template_id_3a06ba2c_hoisted_8 = {
+const ManageTablevue_type_template_id_36a894b9_hoisted_5 = ["checked", "aria-label"];
+const ManageTablevue_type_template_id_36a894b9_hoisted_6 = /*#__PURE__*/Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("span", null, null, -1);
+const ManageTablevue_type_template_id_36a894b9_hoisted_7 = /*#__PURE__*/Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("th", null, null, -1);
+const ManageTablevue_type_template_id_36a894b9_hoisted_8 = {
   key: 0,
   class: "fwmc-group"
 };
-const ManageTablevue_type_template_id_3a06ba2c_hoisted_9 = ["colspan"];
-const ManageTablevue_type_template_id_3a06ba2c_hoisted_10 = {
+const ManageTablevue_type_template_id_36a894b9_hoisted_9 = ["colspan"];
+const ManageTablevue_type_template_id_36a894b9_hoisted_10 = {
   key: 0,
   class: "fwmc-select"
 };
-const ManageTablevue_type_template_id_3a06ba2c_hoisted_11 = {
+const ManageTablevue_type_template_id_36a894b9_hoisted_11 = {
   key: 0
 };
-const ManageTablevue_type_template_id_3a06ba2c_hoisted_12 = ["value", "aria-label"];
-const ManageTablevue_type_template_id_3a06ba2c_hoisted_13 = /*#__PURE__*/Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("span", null, null, -1);
-const ManageTablevue_type_template_id_3a06ba2c_hoisted_14 = {
+const ManageTablevue_type_template_id_36a894b9_hoisted_12 = ["value", "aria-label"];
+const ManageTablevue_type_template_id_36a894b9_hoisted_13 = /*#__PURE__*/Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("span", null, null, -1);
+const ManageTablevue_type_template_id_36a894b9_hoisted_14 = {
   class: "fwmc-col-plugin"
 };
-const ManageTablevue_type_template_id_3a06ba2c_hoisted_15 = {
+const ManageTablevue_type_template_id_36a894b9_hoisted_15 = {
   class: "fwmc-plugin-cell"
 };
-const ManageTablevue_type_template_id_3a06ba2c_hoisted_16 = {
+const ManageTablevue_type_template_id_36a894b9_hoisted_16 = {
   class: "fwmc-avatar",
   "aria-hidden": "true"
 };
-const ManageTablevue_type_template_id_3a06ba2c_hoisted_17 = {
+const ManageTablevue_type_template_id_36a894b9_hoisted_17 = {
   class: "fwmc-name"
 };
-const ManageTablevue_type_template_id_3a06ba2c_hoisted_18 = ["title"];
-const ManageTablevue_type_template_id_3a06ba2c_hoisted_19 = ["href"];
-const ManageTablevue_type_template_id_3a06ba2c_hoisted_20 = {
+const ManageTablevue_type_template_id_36a894b9_hoisted_18 = ["title"];
+const ManageTablevue_type_template_id_36a894b9_hoisted_19 = ["href"];
+const ManageTablevue_type_template_id_36a894b9_hoisted_20 = {
   key: 0,
   class: "fwmc-badge fwmc-badge--trial"
 };
-const ManageTablevue_type_template_id_3a06ba2c_hoisted_21 = {
+const ManageTablevue_type_template_id_36a894b9_hoisted_21 = {
   key: 1,
   class: "fwmc-badge fwmc-badge--license-ok"
 };
-const ManageTablevue_type_template_id_3a06ba2c_hoisted_22 = {
+const ManageTablevue_type_template_id_36a894b9_hoisted_22 = {
   key: 2,
   class: "fwmc-badge fwmc-badge--license-missing"
 };
-const ManageTablevue_type_template_id_3a06ba2c_hoisted_23 = {
+const ManageTablevue_type_template_id_36a894b9_hoisted_23 = {
   key: 3,
   class: "fwmc-badge fwmc-badge--license-missing"
 };
-const ManageTablevue_type_template_id_3a06ba2c_hoisted_24 = {
+const ManageTablevue_type_template_id_36a894b9_hoisted_24 = {
   key: 4,
-  class: "fwmc-meta"
+  class: "fwmc-badge fwmc-badge--license-missing"
 };
-const ManageTablevue_type_template_id_3a06ba2c_hoisted_25 = {
-  key: 5
-};
-const ManageTablevue_type_template_id_3a06ba2c_hoisted_26 = {
-  class: "fwmc-version"
-};
-const ManageTablevue_type_template_id_3a06ba2c_hoisted_27 = ["title"];
-const ManageTablevue_type_template_id_3a06ba2c_hoisted_28 = ["title"];
-const ManageTablevue_type_template_id_3a06ba2c_hoisted_29 = ["title"];
-const ManageTablevue_type_template_id_3a06ba2c_hoisted_30 = {
-  key: 2,
-  class: "fwmc-actions"
-};
-const ManageTablevue_type_template_id_3a06ba2c_hoisted_31 = ["href", "title"];
-const ManageTablevue_type_template_id_3a06ba2c_hoisted_32 = ["title"];
-const ManageTablevue_type_template_id_3a06ba2c_hoisted_33 = {
+const ManageTablevue_type_template_id_36a894b9_hoisted_25 = {
   key: 5,
   class: "fwmc-meta"
 };
-function ManageTablevue_type_template_id_3a06ba2c_render(_ctx, _cache, $props, $setup, $data, $options) {
+const ManageTablevue_type_template_id_36a894b9_hoisted_26 = {
+  key: 6
+};
+const ManageTablevue_type_template_id_36a894b9_hoisted_27 = {
+  class: "fwmc-version"
+};
+const ManageTablevue_type_template_id_36a894b9_hoisted_28 = ["title"];
+const ManageTablevue_type_template_id_36a894b9_hoisted_29 = ["title"];
+const ManageTablevue_type_template_id_36a894b9_hoisted_30 = ["title"];
+const ManageTablevue_type_template_id_36a894b9_hoisted_31 = {
+  key: 2,
+  class: "fwmc-actions"
+};
+const ManageTablevue_type_template_id_36a894b9_hoisted_32 = ["href", "title"];
+const ManageTablevue_type_template_id_36a894b9_hoisted_33 = ["title"];
+const ManageTablevue_type_template_id_36a894b9_hoisted_34 = {
+  key: 5,
+  class: "fwmc-meta"
+};
+function ManageTablevue_type_template_id_36a894b9_render(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_BatchUpdate = Object(external_commonjs_vue_commonjs2_vue_root_Vue_["resolveComponent"])("BatchUpdate");
   const _component_InstallForm = Object(external_commonjs_vue_commonjs2_vue_root_Vue_["resolveComponent"])("InstallForm");
   const _component_LicenseActions = Object(external_commonjs_vue_commonjs2_vue_root_Vue_["resolveComponent"])("LicenseActions");
-  return Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("div", ManageTablevue_type_template_id_3a06ba2c_hoisted_1, [_ctx.batchCandidates.length > 1 && _ctx.batchNonce ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createBlock"])(_component_BatchUpdate, {
+  return Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("div", ManageTablevue_type_template_id_36a894b9_hoisted_1, [_ctx.batchCandidates.length > 1 && _ctx.batchNonce ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createBlock"])(_component_BatchUpdate, {
     key: 0,
     candidates: _ctx.batchCandidates,
     selected: _ctx.selected,
     nonce: _ctx.batchNonce,
     "update-url": _ctx.batchUpdateUrl,
     "finish-url": _ctx.batchFinishUrl
-  }, null, 8, ["candidates", "selected", "nonce", "update-url", "finish-url"])) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("div", ManageTablevue_type_template_id_3a06ba2c_hoisted_2, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("table", ManageTablevue_type_template_id_3a06ba2c_hoisted_3, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("thead", null, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("tr", null, [_ctx.batchCandidates.length > 1 ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("th", ManageTablevue_type_template_id_3a06ba2c_hoisted_4, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("label", null, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("input", {
+  }, null, 8, ["candidates", "selected", "nonce", "update-url", "finish-url"])) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("div", ManageTablevue_type_template_id_36a894b9_hoisted_2, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("table", ManageTablevue_type_template_id_36a894b9_hoisted_3, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("thead", null, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("tr", null, [_ctx.batchCandidates.length > 1 ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("th", ManageTablevue_type_template_id_36a894b9_hoisted_4, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("label", null, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("input", {
     type: "checkbox",
     checked: _ctx.allSelected,
     "aria-label": _ctx.translate('FeinwerkMarketplaceConnector_BatchSelectAll'),
     onChange: _cache[0] || (_cache[0] = (...args) => _ctx.toggleAll && _ctx.toggleAll(...args))
-  }, null, 40, ManageTablevue_type_template_id_3a06ba2c_hoisted_5), ManageTablevue_type_template_id_3a06ba2c_hoisted_6])])) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("th", null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_ColumnPlugin')), 1), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("th", null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_ColumnLicense')), 1), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("th", null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_ColumnVersion')), 1), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("th", null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_ColumnStatus')), 1), ManageTablevue_type_template_id_3a06ba2c_hoisted_7])]), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("tbody", null, [(Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(true), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])(external_commonjs_vue_commonjs2_vue_root_Vue_["Fragment"], null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["renderList"])(_ctx.groups, group => {
+  }, null, 40, ManageTablevue_type_template_id_36a894b9_hoisted_5), ManageTablevue_type_template_id_36a894b9_hoisted_6])])) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("th", null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_ColumnPlugin')), 1), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("th", null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_ColumnLicense')), 1), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("th", null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_ColumnVersion')), 1), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("th", null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_ColumnStatus')), 1), ManageTablevue_type_template_id_36a894b9_hoisted_7])]), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("tbody", null, [(Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(true), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])(external_commonjs_vue_commonjs2_vue_root_Vue_["Fragment"], null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["renderList"])(_ctx.groups, group => {
     return Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])(external_commonjs_vue_commonjs2_vue_root_Vue_["Fragment"], {
       key: group.key
-    }, [group.heading ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("tr", ManageTablevue_type_template_id_3a06ba2c_hoisted_8, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("th", {
+    }, [group.heading ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("tr", ManageTablevue_type_template_id_36a894b9_hoisted_8, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("th", {
       colspan: _ctx.columnCount,
       scope: "rowgroup"
-    }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(group.heading), 9, ManageTablevue_type_template_id_3a06ba2c_hoisted_9)])) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true), (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(true), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])(external_commonjs_vue_commonjs2_vue_root_Vue_["Fragment"], null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["renderList"])(group.rows, row => {
+    }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(group.heading), 9, ManageTablevue_type_template_id_36a894b9_hoisted_9)])) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true), (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(true), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])(external_commonjs_vue_commonjs2_vue_root_Vue_["Fragment"], null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["renderList"])(group.rows, row => {
       return Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("tr", {
         key: row.slug
-      }, [_ctx.batchCandidates.length > 1 ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("td", ManageTablevue_type_template_id_3a06ba2c_hoisted_10, [_ctx.canBatch(row) ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("label", ManageTablevue_type_template_id_3a06ba2c_hoisted_11, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["withDirectives"])(Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("input", {
+      }, [_ctx.batchCandidates.length > 1 ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("td", ManageTablevue_type_template_id_36a894b9_hoisted_10, [_ctx.canBatch(row) ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("label", ManageTablevue_type_template_id_36a894b9_hoisted_11, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["withDirectives"])(Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("input", {
         "onUpdate:modelValue": _cache[1] || (_cache[1] = $event => _ctx.selected = $event),
         type: "checkbox",
         value: row.slug,
         "aria-label": _ctx.translate('FeinwerkMarketplaceConnector_BatchSelect', row.displayName)
-      }, null, 8, ManageTablevue_type_template_id_3a06ba2c_hoisted_12), [[external_commonjs_vue_commonjs2_vue_root_Vue_["vModelCheckbox"], _ctx.selected]]), ManageTablevue_type_template_id_3a06ba2c_hoisted_13])) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)])) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("td", ManageTablevue_type_template_id_3a06ba2c_hoisted_14, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("div", ManageTablevue_type_template_id_3a06ba2c_hoisted_15, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("span", ManageTablevue_type_template_id_3a06ba2c_hoisted_16, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.monogram(row.displayName)), 1), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("div", null, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("div", ManageTablevue_type_template_id_3a06ba2c_hoisted_17, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(row.displayName), 1), row.description ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("div", {
+      }, null, 8, ManageTablevue_type_template_id_36a894b9_hoisted_12), [[external_commonjs_vue_commonjs2_vue_root_Vue_["vModelCheckbox"], _ctx.selected]]), ManageTablevue_type_template_id_36a894b9_hoisted_13])) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)])) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("td", ManageTablevue_type_template_id_36a894b9_hoisted_14, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("div", ManageTablevue_type_template_id_36a894b9_hoisted_15, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("span", ManageTablevue_type_template_id_36a894b9_hoisted_16, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.monogram(row.displayName)), 1), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("div", null, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("div", ManageTablevue_type_template_id_36a894b9_hoisted_17, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(row.displayName), 1), row.description ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("div", {
         key: 0,
         class: "fwmc-desc",
         title: row.description
-      }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(row.description), 9, ManageTablevue_type_template_id_3a06ba2c_hoisted_18)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true), row.url ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("a", {
+      }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(row.description), 9, ManageTablevue_type_template_id_36a894b9_hoisted_18)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true), row.url ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("a", {
         key: 1,
         href: row.url,
         target: "_blank",
         rel: "noreferrer noopener",
         class: "fwmc-learn"
-      }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_LearnMore')) + " ↗ ", 9, ManageTablevue_type_template_id_3a06ba2c_hoisted_19)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)])])]), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("td", null, [row.license && _ctx.trialText(row) ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", ManageTablevue_type_template_id_3a06ba2c_hoisted_20, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.trialText(row)), 1)) : row.license ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", ManageTablevue_type_template_id_3a06ba2c_hoisted_21, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createTextVNode"])(Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_LicenseActive')) + " ", 1), row.license.valid_until ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])(external_commonjs_vue_commonjs2_vue_root_Vue_["Fragment"], {
+      }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_LearnMore')) + " ↗ ", 9, ManageTablevue_type_template_id_36a894b9_hoisted_19)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)])])]), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("td", null, [row.license && _ctx.trialText(row) ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", ManageTablevue_type_template_id_36a894b9_hoisted_20, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.trialText(row)), 1)) : row.license ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", ManageTablevue_type_template_id_36a894b9_hoisted_21, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createTextVNode"])(Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_LicenseActive')) + " ", 1), row.license.valid_until ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])(external_commonjs_vue_commonjs2_vue_root_Vue_["Fragment"], {
         key: 0
-      }, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createTextVNode"])(" · " + Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_LicenseUntil', _ctx.formatDay(row.license.valid_until))), 1)], 64)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)])) : row.needsLicense && row.trialEndedOn ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", ManageTablevue_type_template_id_3a06ba2c_hoisted_22, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_TrialEnded', _ctx.formatDay(row.trialEndedOn))), 1)) : row.needsLicense ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", ManageTablevue_type_template_id_3a06ba2c_hoisted_23, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_NoLicense')), 1)) : row.tier !== 'paid' ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", ManageTablevue_type_template_id_3a06ba2c_hoisted_24, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.tierLabel(row.tier)), 1)) : (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", ManageTablevue_type_template_id_3a06ba2c_hoisted_25, "-"))]), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("td", ManageTablevue_type_template_id_3a06ba2c_hoisted_26, [row.installedVersion ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])(external_commonjs_vue_commonjs2_vue_root_Vue_["Fragment"], {
+      }, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createTextVNode"])(" · " + Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_LicenseUntil', _ctx.formatDay(row.license.valid_until))), 1)], 64)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)])) : row.trial && row.trial.state === 'paused' ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", ManageTablevue_type_template_id_36a894b9_hoisted_22, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_TrialPaused')), 1)) : row.needsLicense && row.trialEndedOn ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", ManageTablevue_type_template_id_36a894b9_hoisted_23, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_TrialEnded', _ctx.formatDay(row.trialEndedOn))), 1)) : row.needsLicense ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", ManageTablevue_type_template_id_36a894b9_hoisted_24, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_NoLicense')), 1)) : row.tier !== 'paid' ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", ManageTablevue_type_template_id_36a894b9_hoisted_25, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.tierLabel(row.tier)), 1)) : (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", ManageTablevue_type_template_id_36a894b9_hoisted_26, "-"))]), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("td", ManageTablevue_type_template_id_36a894b9_hoisted_27, [row.installedVersion ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])(external_commonjs_vue_commonjs2_vue_root_Vue_["Fragment"], {
         key: 0
       }, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createTextVNode"])(Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(row.installedVersion), 1)], 64)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true), row.installedVersion && row.status === 'update_available' ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])(external_commonjs_vue_commonjs2_vue_root_Vue_["Fragment"], {
         key: 1
@@ -627,18 +692,18 @@ function ManageTablevue_type_template_id_3a06ba2c_render(_ctx, _cache, $props, $
         key: 3,
         class: "fwmc-badge fwmc-badge--beta",
         title: _ctx.translate('FeinwerkMarketplaceConnector_BetaHint')
-      }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_Beta')), 9, ManageTablevue_type_template_id_3a06ba2c_hoisted_27)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)]), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("td", null, [row.switching ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", {
+      }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_Beta')), 9, ManageTablevue_type_template_id_36a894b9_hoisted_28)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)]), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("td", null, [row.switching ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", {
         key: 0,
         class: "fwmc-badge fwmc-status--not_installed",
         title: _ctx.translate('FeinwerkMarketplaceConnector_SwitchingHint')
-      }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_Switching')), 9, ManageTablevue_type_template_id_3a06ba2c_hoisted_28)) : (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", {
+      }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_Switching')), 9, ManageTablevue_type_template_id_36a894b9_hoisted_29)) : (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", {
         key: 1,
         class: Object(external_commonjs_vue_commonjs2_vue_root_Vue_["normalizeClass"])(["fwmc-badge", 'fwmc-status--' + row.status])
       }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.statusLabel(row.status)), 3)), row.inactive ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", {
         key: 2,
         class: "fwmc-badge fwmc-status--inactive",
         title: _ctx.translate('FeinwerkMarketplaceConnector_StatusInactiveHint')
-      }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_StatusInactive')), 9, ManageTablevue_type_template_id_3a06ba2c_hoisted_29)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)]), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("td", null, [_ctx.actionFor(row) ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createBlock"])(_component_InstallForm, {
+      }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_StatusInactive')), 9, ManageTablevue_type_template_id_36a894b9_hoisted_30)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)]), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("td", null, [_ctx.actionFor(row) ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createBlock"])(_component_InstallForm, {
         key: 0,
         "action-url": _ctx.actionUrl(row),
         nonce: _ctx.nonce,
@@ -656,7 +721,7 @@ function ManageTablevue_type_template_id_3a06ba2c_render(_ctx, _cache, $props, $
         url: _ctx.claimUrl,
         nonce: _ctx.nonce,
         slug: row.slug
-      }, null, 8, ["url", "nonce", "slug"])) : _ctx.canBuy(row) ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("div", ManageTablevue_type_template_id_3a06ba2c_hoisted_30, [row.trialAvailable && _ctx.trialUrl ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createBlock"])(_component_LicenseActions, {
+      }, null, 8, ["url", "nonce", "slug"])) : _ctx.canBuy(row) ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("div", ManageTablevue_type_template_id_36a894b9_hoisted_31, [row.trialAvailable && _ctx.trialUrl ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createBlock"])(_component_LicenseActions, {
         key: 0,
         kind: "trial",
         url: _ctx.trialUrl,
@@ -667,21 +732,21 @@ function ManageTablevue_type_template_id_3a06ba2c_render(_ctx, _cache, $props, $
         url: _ctx.buyUrl,
         nonce: _ctx.nonce,
         slug: row.slug,
-        quiet: !!(row.trialAvailable && _ctx.trialUrl)
+        quiet: _ctx.quietBuy(row, !!_ctx.trialUrl)
       }, null, 8, ["url", "nonce", "slug", "quiet"])])) : row.inactive && _ctx.activateUrl ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("a", {
         key: 3,
         class: "btn fwmc-primary",
         href: _ctx.activateLink(_ctx.activateUrl, row.slug),
         title: _ctx.translate('FeinwerkMarketplaceConnector_StatusInactiveHint')
-      }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_Activate')), 9, ManageTablevue_type_template_id_3a06ba2c_hoisted_31)) : row.devCheckout && row.status === 'update_available' ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", {
+      }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_Activate')), 9, ManageTablevue_type_template_id_36a894b9_hoisted_32)) : row.devCheckout && row.status === 'update_available' ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", {
         key: 4,
         class: "fwmc-badge fwmc-status--not_installed",
         title: _ctx.translate('FeinwerkMarketplaceConnector_DevCheckoutHint')
-      }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_DevCheckout')), 9, ManageTablevue_type_template_id_3a06ba2c_hoisted_32)) : !row.latestVersion ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", ManageTablevue_type_template_id_3a06ba2c_hoisted_33, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_NoVersionYet')), 1)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)])]);
+      }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_DevCheckout')), 9, ManageTablevue_type_template_id_36a894b9_hoisted_33)) : !row.latestVersion ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", ManageTablevue_type_template_id_36a894b9_hoisted_34, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_NoVersionYet')), 1)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)])]);
     }), 128))], 64);
   }), 128))])])])]);
 }
-// CONCATENATED MODULE: ./plugins/FeinwerkMarketplaceConnector/vue/src/ManageTable/ManageTable.vue?vue&type=template&id=3a06ba2c
+// CONCATENATED MODULE: ./plugins/FeinwerkMarketplaceConnector/vue/src/ManageTable/ManageTable.vue?vue&type=template&id=36a894b9
 
 // CONCATENATED MODULE: ./node_modules/@vue/cli-plugin-babel/node_modules/cache-loader/dist/cjs.js??ref--13-0!./node_modules/@vue/cli-plugin-babel/node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib!./node_modules/@vue/cli-service/node_modules/vue-loader-v16/dist/templateLoader.js??ref--6!./node_modules/@vue/cli-service/node_modules/cache-loader/dist/cjs.js??ref--1-0!./node_modules/@vue/cli-service/node_modules/vue-loader-v16/dist??ref--1-1!./plugins/FeinwerkMarketplaceConnector/vue/src/InstallForm/InstallForm.vue?vue&type=template&id=3ad33a5e
 
@@ -1185,14 +1250,14 @@ class DialogFocus {
 InstallFormvue_type_script_lang_ts.render = InstallFormvue_type_template_id_3ad33a5e_render
 
 /* harmony default export */ var InstallForm = (InstallFormvue_type_script_lang_ts);
-// CONCATENATED MODULE: ./node_modules/@vue/cli-plugin-babel/node_modules/cache-loader/dist/cjs.js??ref--13-0!./node_modules/@vue/cli-plugin-babel/node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib!./node_modules/@vue/cli-service/node_modules/vue-loader-v16/dist/templateLoader.js??ref--6!./node_modules/@vue/cli-service/node_modules/cache-loader/dist/cjs.js??ref--1-0!./node_modules/@vue/cli-service/node_modules/vue-loader-v16/dist??ref--1-1!./plugins/FeinwerkMarketplaceConnector/vue/src/LicenseActions/LicenseActions.vue?vue&type=template&id=da59d016
+// CONCATENATED MODULE: ./node_modules/@vue/cli-plugin-babel/node_modules/cache-loader/dist/cjs.js??ref--13-0!./node_modules/@vue/cli-plugin-babel/node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib!./node_modules/@vue/cli-service/node_modules/vue-loader-v16/dist/templateLoader.js??ref--6!./node_modules/@vue/cli-service/node_modules/cache-loader/dist/cjs.js??ref--1-0!./node_modules/@vue/cli-service/node_modules/vue-loader-v16/dist??ref--1-1!./plugins/FeinwerkMarketplaceConnector/vue/src/LicenseActions/LicenseActions.vue?vue&type=template&id=fd9d099c
 
-const LicenseActionsvue_type_template_id_da59d016_hoisted_1 = ["action"];
-const LicenseActionsvue_type_template_id_da59d016_hoisted_2 = ["value"];
-const LicenseActionsvue_type_template_id_da59d016_hoisted_3 = ["value"];
-const LicenseActionsvue_type_template_id_da59d016_hoisted_4 = ["title", "disabled", "aria-busy"];
-const LicenseActionsvue_type_template_id_da59d016_hoisted_5 = ["title"];
-function LicenseActionsvue_type_template_id_da59d016_render(_ctx, _cache, $props, $setup, $data, $options) {
+const LicenseActionsvue_type_template_id_fd9d099c_hoisted_1 = ["action"];
+const LicenseActionsvue_type_template_id_fd9d099c_hoisted_2 = ["value"];
+const LicenseActionsvue_type_template_id_fd9d099c_hoisted_3 = ["value"];
+const LicenseActionsvue_type_template_id_fd9d099c_hoisted_4 = ["title", "disabled", "aria-busy"];
+const LicenseActionsvue_type_template_id_fd9d099c_hoisted_5 = ["title"];
+function LicenseActionsvue_type_template_id_fd9d099c_render(_ctx, _cache, $props, $setup, $data, $options) {
   return !_ctx.hiddenInWordPress ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("form", {
     key: 0,
     method: "post",
@@ -1203,23 +1268,23 @@ function LicenseActionsvue_type_template_id_da59d016_render(_ctx, _cache, $props
     type: "hidden",
     name: "nonce",
     value: _ctx.nonce
-  }, null, 8, LicenseActionsvue_type_template_id_da59d016_hoisted_2), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("input", {
+  }, null, 8, LicenseActionsvue_type_template_id_fd9d099c_hoisted_2), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("input", {
     type: "hidden",
     name: "slug",
     value: _ctx.slug
-  }, null, 8, LicenseActionsvue_type_template_id_da59d016_hoisted_3), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("button", {
+  }, null, 8, LicenseActionsvue_type_template_id_fd9d099c_hoisted_3), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("button", {
     type: "submit",
     class: Object(external_commonjs_vue_commonjs2_vue_root_Vue_["normalizeClass"])(_ctx.quiet ? 'btn btn-outline' : 'btn fwmc-primary'),
     title: _ctx.hint,
     disabled: _ctx.busy,
     "aria-busy": _ctx.busy
-  }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.busy ? _ctx.translate('FeinwerkMarketplaceConnector_Working') : _ctx.label), 11, LicenseActionsvue_type_template_id_da59d016_hoisted_4)], 40, LicenseActionsvue_type_template_id_da59d016_hoisted_1)) : _ctx.kind === 'buy' ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", {
+  }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.busy ? _ctx.translate('FeinwerkMarketplaceConnector_Working') : _ctx.label), 11, LicenseActionsvue_type_template_id_fd9d099c_hoisted_4)], 40, LicenseActionsvue_type_template_id_fd9d099c_hoisted_1)) : _ctx.kind === 'buy' ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", {
     key: 1,
     class: "fwmc-badge fwmc-status--not_installed fwmc-wp-action",
     title: _ctx.translate(_ctx.never ? 'FeinwerkMarketplaceConnector_WordPressNeverHint' : 'FeinwerkMarketplaceConnector_WordPressNotYetHint')
-  }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate(_ctx.never ? 'FeinwerkMarketplaceConnector_WordPressNever' : 'FeinwerkMarketplaceConnector_WordPressNotYet')), 9, LicenseActionsvue_type_template_id_da59d016_hoisted_5)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true);
+  }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate(_ctx.never ? 'FeinwerkMarketplaceConnector_WordPressNever' : 'FeinwerkMarketplaceConnector_WordPressNotYet')), 9, LicenseActionsvue_type_template_id_fd9d099c_hoisted_5)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true);
 }
-// CONCATENATED MODULE: ./plugins/FeinwerkMarketplaceConnector/vue/src/LicenseActions/LicenseActions.vue?vue&type=template&id=da59d016
+// CONCATENATED MODULE: ./plugins/FeinwerkMarketplaceConnector/vue/src/LicenseActions/LicenseActions.vue?vue&type=template&id=fd9d099c
 
 // CONCATENATED MODULE: ./node_modules/@vue/cli-plugin-typescript/node_modules/cache-loader/dist/cjs.js??ref--15-0!./node_modules/babel-loader/lib!./node_modules/@vue/cli-plugin-typescript/node_modules/ts-loader??ref--15-2!./node_modules/@vue/cli-service/node_modules/cache-loader/dist/cjs.js??ref--1-0!./node_modules/@vue/cli-service/node_modules/vue-loader-v16/dist??ref--1-1!./plugins/FeinwerkMarketplaceConnector/vue/src/LicenseActions/LicenseActions.vue?vue&type=script&lang=ts
 
@@ -1250,6 +1315,11 @@ function LicenseActionsvue_type_template_id_da59d016_render(_ctx, _cache, $props
     quiet: {
       type: Boolean,
       default: false
+    },
+    // How long the free trial lasts, when the store says so.
+    days: {
+      type: Number,
+      default: 0
     }
   },
   inject: {
@@ -1301,6 +1371,9 @@ function LicenseActionsvue_type_template_id_da59d016_render(_ctx, _cache, $props
       return this.wordpressNever.includes(this.slug);
     },
     label() {
+      if (this.kind === 'trial' && this.days) {
+        return Object(external_CoreHome_["translate"])('FeinwerkMarketplaceConnector_TrialStartDays', String(this.days));
+      }
       return Object(external_CoreHome_["translate"])({
         claim: 'FeinwerkMarketplaceConnector_ClaimLicense',
         buy: 'FeinwerkMarketplaceConnector_BuyLicense',
@@ -1322,7 +1395,7 @@ function LicenseActionsvue_type_template_id_da59d016_render(_ctx, _cache, $props
 
 
 
-LicenseActionsvue_type_script_lang_ts.render = LicenseActionsvue_type_template_id_da59d016_render
+LicenseActionsvue_type_script_lang_ts.render = LicenseActionsvue_type_template_id_fd9d099c_render
 
 /* harmony default export */ var LicenseActions = (LicenseActionsvue_type_script_lang_ts);
 // CONCATENATED MODULE: ./node_modules/@vue/cli-plugin-babel/node_modules/cache-loader/dist/cjs.js??ref--13-0!./node_modules/@vue/cli-plugin-babel/node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib!./node_modules/@vue/cli-service/node_modules/vue-loader-v16/dist/templateLoader.js??ref--6!./node_modules/@vue/cli-service/node_modules/cache-loader/dist/cjs.js??ref--1-0!./node_modules/@vue/cli-service/node_modules/vue-loader-v16/dist??ref--1-1!./plugins/FeinwerkMarketplaceConnector/vue/src/BatchUpdate/BatchUpdate.vue?vue&type=template&id=62d62040
@@ -1778,10 +1851,11 @@ function activateLink(base, slug) {
 // CONCATENATED MODULE: ./plugins/FeinwerkMarketplaceConnector/vue/src/trial.ts
 
 function trialLabel(license, formatDate) {
-  if (!license || license.trial !== true || !license.valid_until) {
+  const until = license && (license.ends_at || license.valid_until);
+  if (!license || license.trial !== true || !until) {
     return '';
   }
-  const value = String(license.valid_until);
+  const value = String(until);
   const day = value.slice(0, 10);
   // A full timestamp counts to its time of day, a bare date (older stores) to 00:00 UTC.
   const end = Date.parse(/^\d{4}-\d{2}-\d{2}T/.test(value) ? value : `${day}T00:00:00Z`);
@@ -1795,6 +1869,12 @@ function trialLabel(license, formatDate) {
 // never for a bought licence.
 function trialRunning(license) {
   return !!license && license.trial === true;
+}
+// Buying is the quiet second button while something free is at hand: a trial to start, one that
+// runs, or one that goes on once the account's address is confirmed.
+function quietBuy(row, trialPossible) {
+  var _row$trial;
+  return !!row.trialAvailable && trialPossible || trialRunning(row.license) || ((_row$trial = row.trial) === null || _row$trial === void 0 ? void 0 : _row$trial.state) === 'paused';
 }
 // CONCATENATED MODULE: ./plugins/FeinwerkMarketplaceConnector/vue/src/labels.ts
 
@@ -1988,6 +2068,7 @@ function formatDay(value) {
     }
   },
   methods: {
+    quietBuy: quietBuy,
     translate: external_CoreHome_["translate"],
     tierLabel: tierLabel,
     formatDay: formatDay,
@@ -2043,177 +2124,180 @@ function formatDay(value) {
 
 
 
-ManageTablevue_type_script_lang_ts.render = ManageTablevue_type_template_id_3a06ba2c_render
+ManageTablevue_type_script_lang_ts.render = ManageTablevue_type_template_id_36a894b9_render
 
 /* harmony default export */ var ManageTable = (ManageTablevue_type_script_lang_ts);
-// CONCATENATED MODULE: ./node_modules/@vue/cli-plugin-babel/node_modules/cache-loader/dist/cjs.js??ref--13-0!./node_modules/@vue/cli-plugin-babel/node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib!./node_modules/@vue/cli-service/node_modules/vue-loader-v16/dist/templateLoader.js??ref--6!./node_modules/@vue/cli-service/node_modules/cache-loader/dist/cjs.js??ref--1-0!./node_modules/@vue/cli-service/node_modules/vue-loader-v16/dist??ref--1-1!./plugins/FeinwerkMarketplaceConnector/vue/src/BrowseGrid/BrowseGrid.vue?vue&type=template&id=5debce36
+// CONCATENATED MODULE: ./node_modules/@vue/cli-plugin-babel/node_modules/cache-loader/dist/cjs.js??ref--13-0!./node_modules/@vue/cli-plugin-babel/node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib!./node_modules/@vue/cli-service/node_modules/vue-loader-v16/dist/templateLoader.js??ref--6!./node_modules/@vue/cli-service/node_modules/cache-loader/dist/cjs.js??ref--1-0!./node_modules/@vue/cli-service/node_modules/vue-loader-v16/dist??ref--1-1!./plugins/FeinwerkMarketplaceConnector/vue/src/BrowseGrid/BrowseGrid.vue?vue&type=template&id=64982770
 
-const BrowseGridvue_type_template_id_5debce36_hoisted_1 = {
+const BrowseGridvue_type_template_id_64982770_hoisted_1 = {
   class: "fwmc-browse"
 };
-const BrowseGridvue_type_template_id_5debce36_hoisted_2 = {
+const BrowseGridvue_type_template_id_64982770_hoisted_2 = {
   class: "fwmc-filters"
 };
-const BrowseGridvue_type_template_id_5debce36_hoisted_3 = ["placeholder", "aria-label"];
-const BrowseGridvue_type_template_id_5debce36_hoisted_4 = ["aria-label"];
-const BrowseGridvue_type_template_id_5debce36_hoisted_5 = {
+const BrowseGridvue_type_template_id_64982770_hoisted_3 = ["placeholder", "aria-label"];
+const BrowseGridvue_type_template_id_64982770_hoisted_4 = ["aria-label"];
+const BrowseGridvue_type_template_id_64982770_hoisted_5 = {
   value: ""
 };
-const BrowseGridvue_type_template_id_5debce36_hoisted_6 = ["value"];
-const BrowseGridvue_type_template_id_5debce36_hoisted_7 = ["aria-label"];
-const BrowseGridvue_type_template_id_5debce36_hoisted_8 = {
+const BrowseGridvue_type_template_id_64982770_hoisted_6 = ["value"];
+const BrowseGridvue_type_template_id_64982770_hoisted_7 = ["aria-label"];
+const BrowseGridvue_type_template_id_64982770_hoisted_8 = {
   value: ""
 };
-const BrowseGridvue_type_template_id_5debce36_hoisted_9 = {
+const BrowseGridvue_type_template_id_64982770_hoisted_9 = {
   value: "free"
 };
-const BrowseGridvue_type_template_id_5debce36_hoisted_10 = {
+const BrowseGridvue_type_template_id_64982770_hoisted_10 = {
   value: "paid"
 };
-const BrowseGridvue_type_template_id_5debce36_hoisted_11 = ["aria-label"];
-const BrowseGridvue_type_template_id_5debce36_hoisted_12 = {
+const BrowseGridvue_type_template_id_64982770_hoisted_11 = ["aria-label"];
+const BrowseGridvue_type_template_id_64982770_hoisted_12 = {
   value: ""
 };
-const BrowseGridvue_type_template_id_5debce36_hoisted_13 = {
+const BrowseGridvue_type_template_id_64982770_hoisted_13 = {
   value: "name"
 };
-const BrowseGridvue_type_template_id_5debce36_hoisted_14 = {
+const BrowseGridvue_type_template_id_64982770_hoisted_14 = {
   value: "recent"
 };
-const BrowseGridvue_type_template_id_5debce36_hoisted_15 = {
-  class: "fwmc-count",
+const BrowseGridvue_type_template_id_64982770_hoisted_15 = {
+  class: "fwmc-count"
+};
+const BrowseGridvue_type_template_id_64982770_hoisted_16 = {
   "aria-live": "polite"
 };
-const BrowseGridvue_type_template_id_5debce36_hoisted_16 = {
+const BrowseGridvue_type_template_id_64982770_hoisted_17 = {
   key: 0,
   class: "fwmc-grid"
 };
-const BrowseGridvue_type_template_id_5debce36_hoisted_17 = {
+const BrowseGridvue_type_template_id_64982770_hoisted_18 = {
   key: 1,
   class: "fwmc-empty"
 };
-function BrowseGridvue_type_template_id_5debce36_render(_ctx, _cache, $props, $setup, $data, $options) {
+function BrowseGridvue_type_template_id_64982770_render(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_PluginCard = Object(external_commonjs_vue_commonjs2_vue_root_Vue_["resolveComponent"])("PluginCard");
-  return Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("div", BrowseGridvue_type_template_id_5debce36_hoisted_1, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("div", BrowseGridvue_type_template_id_5debce36_hoisted_2, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["withDirectives"])(Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("input", {
+  return Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("div", BrowseGridvue_type_template_id_64982770_hoisted_1, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("div", BrowseGridvue_type_template_id_64982770_hoisted_2, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["withDirectives"])(Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("input", {
     type: "search",
     "onUpdate:modelValue": _cache[0] || (_cache[0] = $event => _ctx.search = $event),
     placeholder: _ctx.translate('FeinwerkMarketplaceConnector_SearchPlaceholder'),
     "aria-label": _ctx.translate('FeinwerkMarketplaceConnector_SearchPlaceholder'),
     class: "fwmc-search"
-  }, null, 8, BrowseGridvue_type_template_id_5debce36_hoisted_3), [[external_commonjs_vue_commonjs2_vue_root_Vue_["vModelText"], _ctx.search]]), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["withDirectives"])(Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("select", {
+  }, null, 8, BrowseGridvue_type_template_id_64982770_hoisted_3), [[external_commonjs_vue_commonjs2_vue_root_Vue_["vModelText"], _ctx.search]]), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["withDirectives"])(Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("select", {
     "onUpdate:modelValue": _cache[1] || (_cache[1] = $event => _ctx.category = $event),
     class: "fwmc-filter",
     "aria-label": _ctx.translate('FeinwerkMarketplaceConnector_FilterCategory')
-  }, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("option", BrowseGridvue_type_template_id_5debce36_hoisted_5, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_AllCategories')), 1), (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(true), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])(external_commonjs_vue_commonjs2_vue_root_Vue_["Fragment"], null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["renderList"])(_ctx.categories, c => {
+  }, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("option", BrowseGridvue_type_template_id_64982770_hoisted_5, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_AllCategories')), 1), (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(true), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])(external_commonjs_vue_commonjs2_vue_root_Vue_["Fragment"], null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["renderList"])(_ctx.categories, c => {
     return Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("option", {
       key: c,
       value: c
-    }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.categoryLabel(c)), 9, BrowseGridvue_type_template_id_5debce36_hoisted_6);
-  }), 128))], 8, BrowseGridvue_type_template_id_5debce36_hoisted_4), [[external_commonjs_vue_commonjs2_vue_root_Vue_["vModelSelect"], _ctx.category]]), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["withDirectives"])(Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("select", {
+    }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.categoryLabel(c)), 9, BrowseGridvue_type_template_id_64982770_hoisted_6);
+  }), 128))], 8, BrowseGridvue_type_template_id_64982770_hoisted_4), [[external_commonjs_vue_commonjs2_vue_root_Vue_["vModelSelect"], _ctx.category]]), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["withDirectives"])(Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("select", {
     "onUpdate:modelValue": _cache[2] || (_cache[2] = $event => _ctx.tier = $event),
     class: "fwmc-filter",
     "aria-label": _ctx.translate('FeinwerkMarketplaceConnector_FilterTier')
-  }, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("option", BrowseGridvue_type_template_id_5debce36_hoisted_8, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_AllTiers')), 1), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("option", BrowseGridvue_type_template_id_5debce36_hoisted_9, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_TierFree')), 1), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("option", BrowseGridvue_type_template_id_5debce36_hoisted_10, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_TierPaid')), 1)], 8, BrowseGridvue_type_template_id_5debce36_hoisted_7), [[external_commonjs_vue_commonjs2_vue_root_Vue_["vModelSelect"], _ctx.tier]]), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["withDirectives"])(Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("select", {
+  }, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("option", BrowseGridvue_type_template_id_64982770_hoisted_8, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_AllTiers')), 1), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("option", BrowseGridvue_type_template_id_64982770_hoisted_9, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_TierFree')), 1), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("option", BrowseGridvue_type_template_id_64982770_hoisted_10, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_TierPaid')), 1)], 8, BrowseGridvue_type_template_id_64982770_hoisted_7), [[external_commonjs_vue_commonjs2_vue_root_Vue_["vModelSelect"], _ctx.tier]]), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["withDirectives"])(Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("select", {
     "onUpdate:modelValue": _cache[3] || (_cache[3] = $event => _ctx.sort = $event),
     class: "fwmc-filter",
     "aria-label": _ctx.translate('FeinwerkMarketplaceConnector_SortLabel')
-  }, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("option", BrowseGridvue_type_template_id_5debce36_hoisted_12, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_SortRecommended')), 1), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("option", BrowseGridvue_type_template_id_5debce36_hoisted_13, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_SortName')), 1), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("option", BrowseGridvue_type_template_id_5debce36_hoisted_14, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_SortRecent')), 1)], 8, BrowseGridvue_type_template_id_5debce36_hoisted_11), [[external_commonjs_vue_commonjs2_vue_root_Vue_["vModelSelect"], _ctx.sort]])]), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("p", BrowseGridvue_type_template_id_5debce36_hoisted_15, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.countText), 1), _ctx.filtered.length ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("div", BrowseGridvue_type_template_id_5debce36_hoisted_16, [(Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(true), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])(external_commonjs_vue_commonjs2_vue_root_Vue_["Fragment"], null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["renderList"])(_ctx.filtered, row => {
+  }, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("option", BrowseGridvue_type_template_id_64982770_hoisted_12, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_SortRecommended')), 1), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("option", BrowseGridvue_type_template_id_64982770_hoisted_13, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_SortName')), 1), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("option", BrowseGridvue_type_template_id_64982770_hoisted_14, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_SortRecent')), 1)], 8, BrowseGridvue_type_template_id_64982770_hoisted_11), [[external_commonjs_vue_commonjs2_vue_root_Vue_["vModelSelect"], _ctx.sort]])]), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("div", BrowseGridvue_type_template_id_64982770_hoisted_15, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("span", BrowseGridvue_type_template_id_64982770_hoisted_16, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.countText), 1), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["renderSlot"])(_ctx.$slots, "count")]), _ctx.filtered.length ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("div", BrowseGridvue_type_template_id_64982770_hoisted_17, [(Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(true), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])(external_commonjs_vue_commonjs2_vue_root_Vue_["Fragment"], null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["renderList"])(_ctx.filtered, row => {
     return Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createBlock"])(_component_PluginCard, {
       key: row.slug,
       row: row,
       "category-label": _ctx.categoryLabel(row.category),
+      browsing: _ctx.browsing,
       onOpen: $event => _ctx.$emit('open', row.slug)
-    }, null, 8, ["row", "category-label", "onOpen"]);
-  }), 128))])) : (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("div", BrowseGridvue_type_template_id_5debce36_hoisted_17, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("p", null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_NoResults')), 1), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("button", {
+    }, null, 8, ["row", "category-label", "browsing", "onOpen"]);
+  }), 128))])) : (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("div", BrowseGridvue_type_template_id_64982770_hoisted_18, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("p", null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_NoResults')), 1), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("button", {
     type: "button",
     class: "btn btn-outline",
     onClick: _cache[4] || (_cache[4] = (...args) => _ctx.reset && _ctx.reset(...args))
   }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_ResetFilters')), 1)]))]);
 }
-// CONCATENATED MODULE: ./plugins/FeinwerkMarketplaceConnector/vue/src/BrowseGrid/BrowseGrid.vue?vue&type=template&id=5debce36
+// CONCATENATED MODULE: ./plugins/FeinwerkMarketplaceConnector/vue/src/BrowseGrid/BrowseGrid.vue?vue&type=template&id=64982770
 
-// CONCATENATED MODULE: ./node_modules/@vue/cli-plugin-babel/node_modules/cache-loader/dist/cjs.js??ref--13-0!./node_modules/@vue/cli-plugin-babel/node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib!./node_modules/@vue/cli-service/node_modules/vue-loader-v16/dist/templateLoader.js??ref--6!./node_modules/@vue/cli-service/node_modules/cache-loader/dist/cjs.js??ref--1-0!./node_modules/@vue/cli-service/node_modules/vue-loader-v16/dist??ref--1-1!./plugins/FeinwerkMarketplaceConnector/vue/src/PluginCard/PluginCard.vue?vue&type=template&id=5c1e631c
+// CONCATENATED MODULE: ./node_modules/@vue/cli-plugin-babel/node_modules/cache-loader/dist/cjs.js??ref--13-0!./node_modules/@vue/cli-plugin-babel/node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib!./node_modules/@vue/cli-service/node_modules/vue-loader-v16/dist/templateLoader.js??ref--6!./node_modules/@vue/cli-service/node_modules/cache-loader/dist/cjs.js??ref--1-0!./node_modules/@vue/cli-service/node_modules/vue-loader-v16/dist??ref--1-1!./plugins/FeinwerkMarketplaceConnector/vue/src/PluginCard/PluginCard.vue?vue&type=template&id=7fa826da
 
-const PluginCardvue_type_template_id_5c1e631c_hoisted_1 = {
+const PluginCardvue_type_template_id_7fa826da_hoisted_1 = {
   class: "fwmc-card"
 };
-const PluginCardvue_type_template_id_5c1e631c_hoisted_2 = {
+const PluginCardvue_type_template_id_7fa826da_hoisted_2 = {
   class: "fwmc-card-media"
 };
-const PluginCardvue_type_template_id_5c1e631c_hoisted_3 = ["src"];
-const PluginCardvue_type_template_id_5c1e631c_hoisted_4 = {
+const PluginCardvue_type_template_id_7fa826da_hoisted_3 = ["src"];
+const PluginCardvue_type_template_id_7fa826da_hoisted_4 = {
   key: 1,
   class: "fwmc-avatar fwmc-avatar--lg",
   "aria-hidden": "true"
 };
-const PluginCardvue_type_template_id_5c1e631c_hoisted_5 = {
+const PluginCardvue_type_template_id_7fa826da_hoisted_5 = {
   class: "fwmc-card-body"
 };
-const PluginCardvue_type_template_id_5c1e631c_hoisted_6 = {
+const PluginCardvue_type_template_id_7fa826da_hoisted_6 = {
   class: "fwmc-card-title"
 };
-const PluginCardvue_type_template_id_5c1e631c_hoisted_7 = {
+const PluginCardvue_type_template_id_7fa826da_hoisted_7 = {
   key: 0,
   class: "fwmc-card-desc"
 };
-const PluginCardvue_type_template_id_5c1e631c_hoisted_8 = {
+const PluginCardvue_type_template_id_7fa826da_hoisted_8 = {
   class: "fwmc-card-foot"
 };
-const PluginCardvue_type_template_id_5c1e631c_hoisted_9 = {
+const PluginCardvue_type_template_id_7fa826da_hoisted_9 = {
   key: 0,
   class: "fwmc-meta"
 };
-const PluginCardvue_type_template_id_5c1e631c_hoisted_10 = {
+const PluginCardvue_type_template_id_7fa826da_hoisted_10 = {
   key: 1,
   class: "fwmc-badge fwmc-badge--license-ok"
 };
-const PluginCardvue_type_template_id_5c1e631c_hoisted_11 = {
+const PluginCardvue_type_template_id_7fa826da_hoisted_11 = {
   key: 2,
   class: "fwmc-price"
 };
-const PluginCardvue_type_template_id_5c1e631c_hoisted_12 = {
+const PluginCardvue_type_template_id_7fa826da_hoisted_12 = {
   key: 3,
   class: "fwmc-meta fwmc-card-na"
 };
-const PluginCardvue_type_template_id_5c1e631c_hoisted_13 = {
+const PluginCardvue_type_template_id_7fa826da_hoisted_13 = {
   key: 4,
   class: "fwmc-badge fwmc-status--installed"
 };
-const PluginCardvue_type_template_id_5c1e631c_hoisted_14 = ["title"];
-const PluginCardvue_type_template_id_5c1e631c_hoisted_15 = {
+const PluginCardvue_type_template_id_7fa826da_hoisted_14 = ["title"];
+const PluginCardvue_type_template_id_7fa826da_hoisted_15 = {
   key: 6,
   class: "fwmc-badge fwmc-status--update_available"
 };
-const PluginCardvue_type_template_id_5c1e631c_hoisted_16 = ["title"];
-const PluginCardvue_type_template_id_5c1e631c_hoisted_17 = ["title"];
-function PluginCardvue_type_template_id_5c1e631c_render(_ctx, _cache, $props, $setup, $data, $options) {
-  return Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("div", PluginCardvue_type_template_id_5c1e631c_hoisted_1, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("div", PluginCardvue_type_template_id_5c1e631c_hoisted_2, [_ctx.row.artworkUrl && !_ctx.artworkFailed ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("img", {
+const PluginCardvue_type_template_id_7fa826da_hoisted_16 = ["title"];
+const PluginCardvue_type_template_id_7fa826da_hoisted_17 = ["title"];
+function PluginCardvue_type_template_id_7fa826da_render(_ctx, _cache, $props, $setup, $data, $options) {
+  return Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("div", PluginCardvue_type_template_id_7fa826da_hoisted_1, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("div", PluginCardvue_type_template_id_7fa826da_hoisted_2, [_ctx.row.artworkUrl && !_ctx.artworkFailed ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("img", {
     key: 0,
     src: _ctx.proxied(_ctx.row.artworkUrl),
     alt: "",
     loading: "lazy",
     onError: _cache[0] || (_cache[0] = $event => _ctx.artworkFailed = true)
-  }, null, 40, PluginCardvue_type_template_id_5c1e631c_hoisted_3)) : (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", PluginCardvue_type_template_id_5c1e631c_hoisted_4, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.monogram), 1))]), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("div", PluginCardvue_type_template_id_5c1e631c_hoisted_5, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("h3", PluginCardvue_type_template_id_5c1e631c_hoisted_6, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("button", {
+  }, null, 40, PluginCardvue_type_template_id_7fa826da_hoisted_3)) : (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", PluginCardvue_type_template_id_7fa826da_hoisted_4, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.monogram), 1))]), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("div", PluginCardvue_type_template_id_7fa826da_hoisted_5, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("h3", PluginCardvue_type_template_id_7fa826da_hoisted_6, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("button", {
     type: "button",
     class: "fwmc-card-link",
     onClick: _cache[1] || (_cache[1] = $event => _ctx.$emit('open'))
   }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.row.displayName), 1), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("span", {
     class: Object(external_commonjs_vue_commonjs2_vue_root_Vue_["normalizeClass"])(["fwmc-badge", 'fwmc-badge--' + _ctx.row.tier])
-  }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.tierLabel), 3)]), _ctx.row.description ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("p", PluginCardvue_type_template_id_5c1e631c_hoisted_7, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.row.description), 1)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("div", PluginCardvue_type_template_id_5c1e631c_hoisted_8, [_ctx.row.category ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", PluginCardvue_type_template_id_5c1e631c_hoisted_9, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.categoryLabel || _ctx.row.category), 1)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true), _ctx.licensed ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", PluginCardvue_type_template_id_5c1e631c_hoisted_10, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_LicenseActive')), 1)) : _ctx.row.priceFrom ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", PluginCardvue_type_template_id_5c1e631c_hoisted_11, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.priceFromText(_ctx.row.priceFrom)), 1)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true), _ctx.row.availableHere === false ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", PluginCardvue_type_template_id_5c1e631c_hoisted_12, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_NotAvailableHere')), 1)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true), _ctx.row.status === 'installed' ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", PluginCardvue_type_template_id_5c1e631c_hoisted_13, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_StatusInstalled')), 1)) : _ctx.row.switching ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", {
+  }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.tierLabel), 3)]), _ctx.row.description ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("p", PluginCardvue_type_template_id_7fa826da_hoisted_7, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.row.description), 1)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("div", PluginCardvue_type_template_id_7fa826da_hoisted_8, [_ctx.row.category ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", PluginCardvue_type_template_id_7fa826da_hoisted_9, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.categoryLabel || _ctx.row.category), 1)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true), _ctx.licensed ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", PluginCardvue_type_template_id_7fa826da_hoisted_10, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_LicenseActive')), 1)) : _ctx.row.priceFrom ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", PluginCardvue_type_template_id_7fa826da_hoisted_11, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.priceFromText(_ctx.row.priceFrom)), 1)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true), _ctx.row.availableHere === false ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", PluginCardvue_type_template_id_7fa826da_hoisted_12, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_NotAvailableHere')), 1)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true), _ctx.row.status === 'installed' ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", PluginCardvue_type_template_id_7fa826da_hoisted_13, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_StatusInstalled')), 1)) : _ctx.row.switching ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", {
     key: 5,
     class: "fwmc-badge fwmc-status--not_installed",
     title: _ctx.translate('FeinwerkMarketplaceConnector_SwitchingHint')
-  }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_Switching')), 9, PluginCardvue_type_template_id_5c1e631c_hoisted_14)) : _ctx.row.status === 'update_available' ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", PluginCardvue_type_template_id_5c1e631c_hoisted_15, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_StatusUpdate')), 1)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true), _ctx.row.trialAvailable && _ctx.row.status === 'not_installed' ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", {
+  }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_Switching')), 9, PluginCardvue_type_template_id_7fa826da_hoisted_14)) : _ctx.row.status === 'update_available' ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", PluginCardvue_type_template_id_7fa826da_hoisted_15, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_StatusUpdate')), 1)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true), _ctx.trialText ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", {
     key: 7,
     class: "fwmc-badge fwmc-badge--trial",
-    title: _ctx.translate('FeinwerkMarketplaceConnector_TrialStartHint')
-  }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_CardTrial')), 9, PluginCardvue_type_template_id_5c1e631c_hoisted_16)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true), _ctx.row.beta && _ctx.row.status !== 'installed' ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", {
+    title: _ctx.translate('FeinwerkMarketplaceConnector_TrialPitch')
+  }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.trialText), 9, PluginCardvue_type_template_id_7fa826da_hoisted_16)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true), _ctx.row.beta && _ctx.row.status !== 'installed' ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", {
     key: 8,
     class: "fwmc-badge fwmc-badge--beta",
     title: _ctx.translate('FeinwerkMarketplaceConnector_BetaHint')
-  }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_Beta')), 9, PluginCardvue_type_template_id_5c1e631c_hoisted_17)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)])])]);
+  }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_Beta')), 9, PluginCardvue_type_template_id_7fa826da_hoisted_17)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)])])]);
 }
-// CONCATENATED MODULE: ./plugins/FeinwerkMarketplaceConnector/vue/src/PluginCard/PluginCard.vue?vue&type=template&id=5c1e631c
+// CONCATENATED MODULE: ./plugins/FeinwerkMarketplaceConnector/vue/src/PluginCard/PluginCard.vue?vue&type=template&id=7fa826da
 
 // CONCATENATED MODULE: ./plugins/FeinwerkMarketplaceConnector/vue/src/proxied.ts
 /** Rewrite a marketplace image URL through the CSP-safe connector proxy. */
@@ -2320,6 +2404,11 @@ function priceFromText(price) {
     categoryLabel: {
       type: String,
       default: ''
+    },
+    // The public list of a Matomo without a connection.
+    browsing: {
+      type: Boolean,
+      default: false
     }
   },
   data() {
@@ -2333,6 +2422,16 @@ function priceFromText(price) {
     },
     licensed() {
       return !!this.row.license && this.row.license.trial !== true;
+    },
+    // Offered to this Matomo, or, without a connection, named by the public list for its version.
+    trialText() {
+      const {
+        row
+      } = this;
+      if (row.status !== 'not_installed' || !(row.trialAvailable || this.browsing && row.trialDays)) {
+        return '';
+      }
+      return row.trialDays ? Object(external_CoreHome_["translate"])('FeinwerkMarketplaceConnector_CardTrialDays', String(row.trialDays)) : Object(external_CoreHome_["translate"])('FeinwerkMarketplaceConnector_CardTrial');
     },
     tierLabel() {
       return Object(external_CoreHome_["translate"])(this.row.tier === 'paid' ? 'FeinwerkMarketplaceConnector_TierPaid' : 'FeinwerkMarketplaceConnector_TierFree');
@@ -2350,7 +2449,7 @@ function priceFromText(price) {
 
 
 
-PluginCardvue_type_script_lang_ts.render = PluginCardvue_type_template_id_5c1e631c_render
+PluginCardvue_type_script_lang_ts.render = PluginCardvue_type_template_id_7fa826da_render
 
 /* harmony default export */ var PluginCard = (PluginCardvue_type_script_lang_ts);
 // CONCATENATED MODULE: ./node_modules/@vue/cli-plugin-typescript/node_modules/cache-loader/dist/cjs.js??ref--15-0!./node_modules/babel-loader/lib!./node_modules/@vue/cli-plugin-typescript/node_modules/ts-loader??ref--15-2!./node_modules/@vue/cli-service/node_modules/cache-loader/dist/cjs.js??ref--1-0!./node_modules/@vue/cli-service/node_modules/vue-loader-v16/dist??ref--1-1!./plugins/FeinwerkMarketplaceConnector/vue/src/BrowseGrid/BrowseGrid.vue?vue&type=script&lang=ts
@@ -2367,6 +2466,10 @@ PluginCardvue_type_script_lang_ts.render = PluginCardvue_type_template_id_5c1e63
     rows: {
       type: Array,
       required: true
+    },
+    browsing: {
+      type: Boolean,
+      default: false
     }
   },
   data() {
@@ -2420,72 +2523,78 @@ PluginCardvue_type_script_lang_ts.render = PluginCardvue_type_template_id_5c1e63
 
 
 
-BrowseGridvue_type_script_lang_ts.render = BrowseGridvue_type_template_id_5debce36_render
+BrowseGridvue_type_script_lang_ts.render = BrowseGridvue_type_template_id_64982770_render
 
 /* harmony default export */ var BrowseGrid = (BrowseGridvue_type_script_lang_ts);
-// CONCATENATED MODULE: ./node_modules/@vue/cli-plugin-babel/node_modules/cache-loader/dist/cjs.js??ref--13-0!./node_modules/@vue/cli-plugin-babel/node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib!./node_modules/@vue/cli-service/node_modules/vue-loader-v16/dist/templateLoader.js??ref--6!./node_modules/@vue/cli-service/node_modules/cache-loader/dist/cjs.js??ref--1-0!./node_modules/@vue/cli-service/node_modules/vue-loader-v16/dist??ref--1-1!./plugins/FeinwerkMarketplaceConnector/vue/src/TaskList/TaskList.vue?vue&type=template&id=75af81f8
+// CONCATENATED MODULE: ./node_modules/@vue/cli-plugin-babel/node_modules/cache-loader/dist/cjs.js??ref--13-0!./node_modules/@vue/cli-plugin-babel/node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib!./node_modules/@vue/cli-service/node_modules/vue-loader-v16/dist/templateLoader.js??ref--6!./node_modules/@vue/cli-service/node_modules/cache-loader/dist/cjs.js??ref--1-0!./node_modules/@vue/cli-service/node_modules/vue-loader-v16/dist??ref--1-1!./plugins/FeinwerkMarketplaceConnector/vue/src/TaskList/TaskList.vue?vue&type=template&id=1399a65a
 
-const TaskListvue_type_template_id_75af81f8_hoisted_1 = {
+const TaskListvue_type_template_id_1399a65a_hoisted_1 = {
   class: "fwmc-tasks"
 };
-const TaskListvue_type_template_id_75af81f8_hoisted_2 = {
+const TaskListvue_type_template_id_1399a65a_hoisted_2 = {
   key: 1,
   class: "fwmc-empty"
 };
-const TaskListvue_type_template_id_75af81f8_hoisted_3 = {
+const TaskListvue_type_template_id_1399a65a_hoisted_3 = {
   key: 2,
   class: "fwmc-task-list"
 };
-const TaskListvue_type_template_id_75af81f8_hoisted_4 = {
+const TaskListvue_type_template_id_1399a65a_hoisted_4 = {
   class: "fwmc-task-text"
 };
-const TaskListvue_type_template_id_75af81f8_hoisted_5 = ["title"];
-const TaskListvue_type_template_id_75af81f8_hoisted_6 = {
+const TaskListvue_type_template_id_1399a65a_hoisted_5 = ["title"];
+const TaskListvue_type_template_id_1399a65a_hoisted_6 = {
   key: 1,
   class: "fwmc-task-code"
 };
-const TaskListvue_type_template_id_75af81f8_hoisted_7 = {
+const TaskListvue_type_template_id_1399a65a_hoisted_7 = {
   class: "fwmc-task-action"
 };
-const TaskListvue_type_template_id_75af81f8_hoisted_8 = ["action"];
-const TaskListvue_type_template_id_75af81f8_hoisted_9 = ["value"];
-const TaskListvue_type_template_id_75af81f8_hoisted_10 = {
+const TaskListvue_type_template_id_1399a65a_hoisted_8 = ["action"];
+const TaskListvue_type_template_id_1399a65a_hoisted_9 = ["value"];
+const TaskListvue_type_template_id_1399a65a_hoisted_10 = {
   type: "submit",
   class: "btn fwmc-primary"
 };
-const TaskListvue_type_template_id_75af81f8_hoisted_11 = ["href"];
-const TaskListvue_type_template_id_75af81f8_hoisted_12 = {
+const TaskListvue_type_template_id_1399a65a_hoisted_11 = ["href"];
+const TaskListvue_type_template_id_1399a65a_hoisted_12 = {
   key: 2,
   class: "btn fwmc-primary",
   href: "index.php?module=CoreUpdater"
 };
-const TaskListvue_type_template_id_75af81f8_hoisted_13 = ["href", "aria-disabled"];
-const TaskListvue_type_template_id_75af81f8_hoisted_14 = ["href"];
-const TaskListvue_type_template_id_75af81f8_hoisted_15 = ["href"];
-const TaskListvue_type_template_id_75af81f8_hoisted_16 = ["onClick"];
-const TaskListvue_type_template_id_75af81f8_hoisted_17 = ["onClick"];
-function TaskListvue_type_template_id_75af81f8_render(_ctx, _cache, $props, $setup, $data, $options) {
+const TaskListvue_type_template_id_1399a65a_hoisted_13 = ["href", "aria-disabled"];
+const TaskListvue_type_template_id_1399a65a_hoisted_14 = ["href"];
+const TaskListvue_type_template_id_1399a65a_hoisted_15 = ["href"];
+const TaskListvue_type_template_id_1399a65a_hoisted_16 = ["href"];
+const TaskListvue_type_template_id_1399a65a_hoisted_17 = ["onClick"];
+function TaskListvue_type_template_id_1399a65a_render(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_BatchUpdate = Object(external_commonjs_vue_commonjs2_vue_root_Vue_["resolveComponent"])("BatchUpdate");
+  const _component_TrialNote = Object(external_commonjs_vue_commonjs2_vue_root_Vue_["resolveComponent"])("TrialNote");
   const _component_InstallForm = Object(external_commonjs_vue_commonjs2_vue_root_Vue_["resolveComponent"])("InstallForm");
   const _component_LicenseActions = Object(external_commonjs_vue_commonjs2_vue_root_Vue_["resolveComponent"])("LicenseActions");
-  return Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("div", TaskListvue_type_template_id_75af81f8_hoisted_1, [_ctx.batchCandidates.length > 1 && _ctx.batchNonce ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createBlock"])(_component_BatchUpdate, {
+  return Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("div", TaskListvue_type_template_id_1399a65a_hoisted_1, [_ctx.batchCandidates.length > 1 && _ctx.batchNonce ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createBlock"])(_component_BatchUpdate, {
     key: 0,
     candidates: _ctx.batchCandidates,
     nonce: _ctx.batchNonce,
     "update-url": _ctx.batchUpdateUrl,
     "finish-url": _ctx.batchFinishUrl
-  }, null, 8, ["candidates", "nonce", "update-url", "finish-url"])) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true), !_ctx.items.length ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("p", TaskListvue_type_template_id_75af81f8_hoisted_2, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.tr('TasksEmpty')), 1)) : (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("ul", TaskListvue_type_template_id_75af81f8_hoisted_3, [(Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(true), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])(external_commonjs_vue_commonjs2_vue_root_Vue_["Fragment"], null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["renderList"])(_ctx.entries, ({
+  }, null, 8, ["candidates", "nonce", "update-url", "finish-url"])) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true), !_ctx.items.length ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("p", TaskListvue_type_template_id_1399a65a_hoisted_2, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.tr('TasksEmpty')), 1)) : (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("ul", TaskListvue_type_template_id_1399a65a_hoisted_3, [(Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(true), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])(external_commonjs_vue_commonjs2_vue_root_Vue_["Fragment"], null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["renderList"])(_ctx.entries, ({
     item,
     plugin
   }) => {
     return Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("li", {
       key: item.kind + ':' + (item.slug || ''),
       class: Object(external_commonjs_vue_commonjs2_vue_root_Vue_["normalizeClass"])(["fwmc-task", 'fwmc-task--' + item.severity])
-    }, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("div", TaskListvue_type_template_id_75af81f8_hoisted_4, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("span", null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.text(item)), 1), item.kind === 'update' && plugin && plugin.beta ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", {
+    }, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("div", TaskListvue_type_template_id_1399a65a_hoisted_4, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("span", null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.text(item)), 1), item.kind === 'update' && plugin && plugin.beta ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", {
       key: 0,
       class: "fwmc-badge fwmc-badge--beta",
       title: _ctx.tr('BetaHint')
-    }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.tr('Beta')), 9, TaskListvue_type_template_id_75af81f8_hoisted_5)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true), item.kind === 'db_update' ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("code", TaskListvue_type_template_id_75af81f8_hoisted_6, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.consoleCommand), 1)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)]), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("div", TaskListvue_type_template_id_75af81f8_hoisted_7, [item.kind === 'connection_auth' ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("form", {
+    }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.tr('Beta')), 9, TaskListvue_type_template_id_1399a65a_hoisted_5)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true), item.kind === 'db_update' ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("code", TaskListvue_type_template_id_1399a65a_hoisted_6, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.consoleCommand), 1)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true), plugin && plugin.trial && item.kind.startsWith('trial_') ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createBlock"])(_component_TrialNote, {
+      key: 2,
+      brief: "",
+      row: plugin,
+      trial: plugin.trial
+    }, null, 8, ["row", "trial"])) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)]), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("div", TaskListvue_type_template_id_1399a65a_hoisted_7, [item.kind === 'connection_auth' ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("form", {
       key: 0,
       method: "post",
       action: _ctx.connectUrl
@@ -2493,18 +2602,18 @@ function TaskListvue_type_template_id_75af81f8_render(_ctx, _cache, $props, $set
       type: "hidden",
       name: "nonce",
       value: _ctx.nonce
-    }, null, 8, TaskListvue_type_template_id_75af81f8_hoisted_9), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("button", TaskListvue_type_template_id_75af81f8_hoisted_10, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.tr('ConnectAgain')), 1)], 8, TaskListvue_type_template_id_75af81f8_hoisted_8)) : item.kind === 'connection_offline' && _ctx.safe(_ctx.offlineDocsUrl) ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("a", {
+    }, null, 8, TaskListvue_type_template_id_1399a65a_hoisted_9), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("button", TaskListvue_type_template_id_1399a65a_hoisted_10, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.tr('ConnectAgain')), 1)], 8, TaskListvue_type_template_id_1399a65a_hoisted_8)) : item.kind === 'connection_offline' && _ctx.safe(_ctx.offlineDocsUrl) ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("a", {
       key: 1,
       href: _ctx.offlineDocsUrl,
       target: "_blank",
       rel: "noreferrer noopener"
-    }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.tr('OfflineLink')) + " ↗", 9, TaskListvue_type_template_id_75af81f8_hoisted_11)) : item.kind === 'db_update' ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("a", TaskListvue_type_template_id_75af81f8_hoisted_12, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.tr('Task_db_update_page')), 1)) : item.kind === 'switch_pending' ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("a", {
+    }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.tr('OfflineLink')) + " ↗", 9, TaskListvue_type_template_id_1399a65a_hoisted_11)) : item.kind === 'db_update' ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("a", TaskListvue_type_template_id_1399a65a_hoisted_12, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.tr('Task_db_update_page')), 1)) : item.kind === 'switch_pending' ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("a", {
       key: 3,
       class: "btn fwmc-primary",
       href: _ctx.switchNowUrl,
       "aria-disabled": _ctx.switching,
       onClick: _cache[0] || (_cache[0] = (...args) => _ctx.onSwitchNow && _ctx.onSwitchNow(...args))
-    }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.switching ? _ctx.tr('Working') : _ctx.tr('SwapNow')), 9, TaskListvue_type_template_id_75af81f8_hoisted_13)) : ['update', 'self_update', 'db_held'].includes(item.kind) && plugin ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createBlock"])(_component_InstallForm, {
+    }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.switching ? _ctx.tr('Working') : _ctx.tr('SwapNow')), 9, TaskListvue_type_template_id_1399a65a_hoisted_13)) : ['update', 'self_update', 'db_held'].includes(item.kind) && plugin ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createBlock"])(_component_InstallForm, {
       key: 4,
       "action-url": _ctx.updateUrl,
       nonce: _ctx.nonce,
@@ -2515,8 +2624,14 @@ function TaskListvue_type_template_id_75af81f8_render(_ctx, _cache, $props, $set
       "is-update": true,
       "db-change": plugin.dbChange || null,
       held: item.kind === 'db_held'
-    }, null, 8, ["action-url", "nonce", "slug", "version", "label", "plugin-name", "db-change", "held"])) : item.kind === 'license_missing' && plugin ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])(external_commonjs_vue_commonjs2_vue_root_Vue_["Fragment"], {
-      key: 5
+    }, null, 8, ["action-url", "nonce", "slug", "version", "label", "plugin-name", "db-change", "held"])) : ['trial_confirm', 'trial_paused'].includes(item.kind) && _ctx.safe(_ctx.accountUrl) ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("a", {
+      key: 5,
+      class: "btn fwmc-primary",
+      href: _ctx.accountUrl,
+      target: "_blank",
+      rel: "noreferrer noopener"
+    }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.tr('Task_confirm_address')) + " ↗", 9, TaskListvue_type_template_id_1399a65a_hoisted_14)) : _ctx.buyKinds.includes(item.kind) && plugin ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])(external_commonjs_vue_commonjs2_vue_root_Vue_["Fragment"], {
+      key: 6
     }, [_ctx.licensingAvailable && plugin.licenseClaimable ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createBlock"])(_component_LicenseActions, {
       key: 0,
       kind: "claim",
@@ -2528,33 +2643,122 @@ function TaskListvue_type_template_id_75af81f8_render(_ctx, _cache, $props, $set
       kind: "buy",
       url: _ctx.buyUrl,
       nonce: _ctx.nonce,
-      slug: plugin.slug
-    }, null, 8, ["url", "nonce", "slug"])) : plugin.url && _ctx.safe(plugin.url) ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("a", {
+      slug: plugin.slug,
+      quiet: item.kind === 'trial_ending'
+    }, null, 8, ["url", "nonce", "slug", "quiet"])) : plugin.url && _ctx.safe(plugin.url) ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("a", {
       key: 2,
       href: plugin.url,
       target: "_blank",
       rel: "noreferrer noopener"
-    }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.tr('LearnMore')) + " ↗ ", 9, TaskListvue_type_template_id_75af81f8_hoisted_14)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)], 64)) : item.kind === 'license_expiring' && _ctx.safe(_ctx.accountUrl) ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("a", {
-      key: 6,
+    }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.tr('LearnMore')) + " ↗ ", 9, TaskListvue_type_template_id_1399a65a_hoisted_15)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)], 64)) : item.kind === 'license_expiring' && _ctx.safe(_ctx.accountUrl) ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("a", {
+      key: 7,
       href: _ctx.accountUrl,
       target: "_blank",
       rel: "noreferrer noopener"
-    }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.tr('Task_renew')) + " ↗", 9, TaskListvue_type_template_id_75af81f8_hoisted_15)) : item.kind === 'trial_ending' ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("button", {
-      key: 7,
-      type: "button",
-      class: "btn btn-outline",
-      onClick: $event => _ctx.$emit('open', item.slug)
-    }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.tr('Task_view')), 9, TaskListvue_type_template_id_75af81f8_hoisted_16)) : item.kind === 'license_claimable' ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("button", {
+    }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.tr('Task_renew')) + " ↗", 9, TaskListvue_type_template_id_1399a65a_hoisted_16)) : item.kind === 'license_claimable' ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("button", {
       key: 8,
       type: "button",
       class: "btn btn-outline",
       onClick: $event => _ctx.$emit('open', item.slug)
-    }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.tr('Task_view')), 9, TaskListvue_type_template_id_75af81f8_hoisted_17)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)])], 2);
+    }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.tr('Task_view')), 9, TaskListvue_type_template_id_1399a65a_hoisted_17)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)])], 2);
   }), 128))]))]);
 }
-// CONCATENATED MODULE: ./plugins/FeinwerkMarketplaceConnector/vue/src/TaskList/TaskList.vue?vue&type=template&id=75af81f8
+// CONCATENATED MODULE: ./plugins/FeinwerkMarketplaceConnector/vue/src/TaskList/TaskList.vue?vue&type=template&id=1399a65a
 
+// CONCATENATED MODULE: ./node_modules/@vue/cli-plugin-babel/node_modules/cache-loader/dist/cjs.js??ref--13-0!./node_modules/@vue/cli-plugin-babel/node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib!./node_modules/@vue/cli-service/node_modules/vue-loader-v16/dist/templateLoader.js??ref--6!./node_modules/@vue/cli-service/node_modules/cache-loader/dist/cjs.js??ref--1-0!./node_modules/@vue/cli-service/node_modules/vue-loader-v16/dist??ref--1-1!./plugins/FeinwerkMarketplaceConnector/vue/src/TrialNote/TrialNote.vue?vue&type=template&id=a3f4ee02
+
+const TrialNotevue_type_template_id_a3f4ee02_hoisted_1 = {
+  key: 0,
+  class: "fwmc-trial-note"
+};
+const TrialNotevue_type_template_id_a3f4ee02_hoisted_2 = {
+  key: 0
+};
+const TrialNotevue_type_template_id_a3f4ee02_hoisted_3 = ["href"];
+function TrialNotevue_type_template_id_a3f4ee02_render(_ctx, _cache, $props, $setup, $data, $options) {
+  return _ctx.lines.length ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("div", TrialNotevue_type_template_id_a3f4ee02_hoisted_1, [_ctx.brief ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("p", TrialNotevue_type_template_id_a3f4ee02_hoisted_2, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.lines.join(' ')), 1)) : (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(true), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])(external_commonjs_vue_commonjs2_vue_root_Vue_["Fragment"], {
+    key: 1
+  }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["renderList"])(_ctx.lines, line => {
+    return Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("p", {
+      key: line
+    }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(line), 1);
+  }), 128)), _ctx.needsConfirmation && _ctx.safeAccountUrl ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("a", {
+    key: 2,
+    href: _ctx.safeAccountUrl,
+    target: "_blank",
+    rel: "noreferrer noopener"
+  }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_Task_confirm_address')) + " ↗ ", 9, TrialNotevue_type_template_id_a3f4ee02_hoisted_3)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)])) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true);
+}
+// CONCATENATED MODULE: ./plugins/FeinwerkMarketplaceConnector/vue/src/TrialNote/TrialNote.vue?vue&type=template&id=a3f4ee02
+
+// CONCATENATED MODULE: ./node_modules/@vue/cli-plugin-typescript/node_modules/cache-loader/dist/cjs.js??ref--15-0!./node_modules/babel-loader/lib!./node_modules/@vue/cli-plugin-typescript/node_modules/ts-loader??ref--15-2!./node_modules/@vue/cli-service/node_modules/cache-loader/dist/cjs.js??ref--1-0!./node_modules/@vue/cli-service/node_modules/vue-loader-v16/dist??ref--1-1!./plugins/FeinwerkMarketplaceConnector/vue/src/TrialNote/TrialNote.vue?vue&type=script&lang=ts
+
+
+
+
+/* harmony default export */ var TrialNotevue_type_script_lang_ts = (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["defineComponent"])({
+  props: {
+    row: {
+      type: Object,
+      required: true
+    },
+    // The trial as it is now (the window may know more than the page's row).
+    trial: {
+      type: Object,
+      required: true
+    },
+    accountUrl: {
+      type: String,
+      default: ''
+    },
+    // The task's sentence above says already that the trial ends, paused or has to be confirmed.
+    brief: {
+      type: Boolean,
+      default: false
+    }
+  },
+  computed: {
+    // Paused: the window's button leads there already.
+    needsConfirmation() {
+      return !!this.trial.confirmBy && this.trial.state !== 'paused';
+    },
+    safeAccountUrl() {
+      return /^https?:\/\//i.test(this.accountUrl) ? this.accountUrl : '';
+    },
+    lines() {
+      const {
+        state,
+        ends,
+        confirmBy
+      } = this.trial;
+      const tr = (key, ...args) => Object(external_CoreHome_["translate"])(`FeinwerkMarketplaceConnector_${key}`, ...args);
+      if (state === 'paused') {
+        return this.brief ? [] : [tr('TrialPausedNote', formatDay(ends))];
+      }
+      if (state === 'running' && confirmBy) {
+        return this.brief ? [] : [tr('TrialConfirmBy', formatDay(confirmBy))];
+      }
+      const pauses = this.row.trialPauses || '';
+      const key = state === 'ended' ? 'TrialEndedNote' : 'TrialEndNote';
+      const price = priceFromText(this.row.priceFrom);
+      return [pauses ? tr(key, pauses) : tr(`${key}General`), tr('TrialKeeps'), ...(price ? [tr('TrialPrice', price)] : [])];
+    }
+  },
+  methods: {
+    translate: external_CoreHome_["translate"]
+  }
+}));
+// CONCATENATED MODULE: ./plugins/FeinwerkMarketplaceConnector/vue/src/TrialNote/TrialNote.vue?vue&type=script&lang=ts
+ 
+// CONCATENATED MODULE: ./plugins/FeinwerkMarketplaceConnector/vue/src/TrialNote/TrialNote.vue
+
+
+
+TrialNotevue_type_script_lang_ts.render = TrialNotevue_type_template_id_a3f4ee02_render
+
+/* harmony default export */ var TrialNote = (TrialNotevue_type_script_lang_ts);
 // CONCATENATED MODULE: ./node_modules/@vue/cli-plugin-typescript/node_modules/cache-loader/dist/cjs.js??ref--15-0!./node_modules/babel-loader/lib!./node_modules/@vue/cli-plugin-typescript/node_modules/ts-loader??ref--15-2!./node_modules/@vue/cli-service/node_modules/cache-loader/dist/cjs.js??ref--1-0!./node_modules/@vue/cli-service/node_modules/vue-loader-v16/dist??ref--1-1!./plugins/FeinwerkMarketplaceConnector/vue/src/TaskList/TaskList.vue?vue&type=script&lang=ts
+
 
 
 
@@ -2568,7 +2772,8 @@ const PREFIX = 'FeinwerkMarketplaceConnector_';
   components: {
     InstallForm: InstallForm,
     LicenseActions: LicenseActions,
-    BatchUpdate: BatchUpdate
+    BatchUpdate: BatchUpdate,
+    TrialNote: TrialNote
   },
   emits: ['open'],
   props: {
@@ -2639,7 +2844,9 @@ const PREFIX = 'FeinwerkMarketplaceConnector_';
   },
   data() {
     return {
-      switching: false
+      switching: false,
+      // Tasks a licence solves: claim a free seat, else buy.
+      buyKinds: ['license_missing', 'trial_ended', 'trial_ending']
     };
   },
   computed: {
@@ -2704,7 +2911,10 @@ const PREFIX = 'FeinwerkMarketplaceConnector_';
         case 'license_expiring':
           return this.tr('Task_license_expiring', this.name(item), this.date(item.date || ''));
         case 'trial_ending':
-          return this.tr('Task_trial_ending', this.name(item), this.date(item.date || ''));
+        case 'trial_ended':
+        case 'trial_paused':
+        case 'trial_confirm':
+          return this.tr(`Task_${item.kind}`, this.name(item), this.date(item.date || ''));
         default:
           return this.tr(`Task_${item.kind}`, this.name(item));
       }
@@ -2717,88 +2927,92 @@ const PREFIX = 'FeinwerkMarketplaceConnector_';
 
 
 
-TaskListvue_type_script_lang_ts.render = TaskListvue_type_template_id_75af81f8_render
+TaskListvue_type_script_lang_ts.render = TaskListvue_type_template_id_1399a65a_render
 
 /* harmony default export */ var TaskList = (TaskListvue_type_script_lang_ts);
-// CONCATENATED MODULE: ./node_modules/@vue/cli-plugin-babel/node_modules/cache-loader/dist/cjs.js??ref--13-0!./node_modules/@vue/cli-plugin-babel/node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib!./node_modules/@vue/cli-service/node_modules/vue-loader-v16/dist/templateLoader.js??ref--6!./node_modules/@vue/cli-service/node_modules/cache-loader/dist/cjs.js??ref--1-0!./node_modules/@vue/cli-service/node_modules/vue-loader-v16/dist??ref--1-1!./plugins/FeinwerkMarketplaceConnector/vue/src/LicenseTable/LicenseTable.vue?vue&type=template&id=21f684e4
+// CONCATENATED MODULE: ./node_modules/@vue/cli-plugin-babel/node_modules/cache-loader/dist/cjs.js??ref--13-0!./node_modules/@vue/cli-plugin-babel/node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib!./node_modules/@vue/cli-service/node_modules/vue-loader-v16/dist/templateLoader.js??ref--6!./node_modules/@vue/cli-service/node_modules/cache-loader/dist/cjs.js??ref--1-0!./node_modules/@vue/cli-service/node_modules/vue-loader-v16/dist??ref--1-1!./plugins/FeinwerkMarketplaceConnector/vue/src/LicenseTable/LicenseTable.vue?vue&type=template&id=35284c59
 
-const LicenseTablevue_type_template_id_21f684e4_hoisted_1 = {
+const LicenseTablevue_type_template_id_35284c59_hoisted_1 = {
   class: "fwmc-licenses"
 };
-const LicenseTablevue_type_template_id_21f684e4_hoisted_2 = {
+const LicenseTablevue_type_template_id_35284c59_hoisted_2 = {
   class: "fwmc-licenses-intro"
 };
-const LicenseTablevue_type_template_id_21f684e4_hoisted_3 = ["href"];
-const LicenseTablevue_type_template_id_21f684e4_hoisted_4 = {
+const LicenseTablevue_type_template_id_35284c59_hoisted_3 = ["href"];
+const LicenseTablevue_type_template_id_35284c59_hoisted_4 = {
   key: 0,
   class: "fwmc-empty"
 };
-const LicenseTablevue_type_template_id_21f684e4_hoisted_5 = {
+const LicenseTablevue_type_template_id_35284c59_hoisted_5 = {
   key: 1,
   class: "fwmc-tablewrap"
 };
-const LicenseTablevue_type_template_id_21f684e4_hoisted_6 = {
+const LicenseTablevue_type_template_id_35284c59_hoisted_6 = {
   class: "fwmc-table entityTable"
 };
-const LicenseTablevue_type_template_id_21f684e4_hoisted_7 = {
+const LicenseTablevue_type_template_id_35284c59_hoisted_7 = {
   key: 0
 };
-const LicenseTablevue_type_template_id_21f684e4_hoisted_8 = ["onClick"];
-const LicenseTablevue_type_template_id_21f684e4_hoisted_9 = {
+const LicenseTablevue_type_template_id_35284c59_hoisted_8 = ["onClick"];
+const LicenseTablevue_type_template_id_35284c59_hoisted_9 = {
   key: 0,
   class: "fwmc-badge fwmc-badge--trial"
 };
-const LicenseTablevue_type_template_id_21f684e4_hoisted_10 = {
+const LicenseTablevue_type_template_id_35284c59_hoisted_10 = {
   key: 1,
   class: "fwmc-badge fwmc-badge--license-ok"
 };
-const LicenseTablevue_type_template_id_21f684e4_hoisted_11 = {
+const LicenseTablevue_type_template_id_35284c59_hoisted_11 = {
   key: 2,
   class: "fwmc-badge fwmc-badge--license-missing"
 };
-const LicenseTablevue_type_template_id_21f684e4_hoisted_12 = {
+const LicenseTablevue_type_template_id_35284c59_hoisted_12 = {
   key: 3,
   class: "fwmc-badge fwmc-badge--license-missing"
 };
-const LicenseTablevue_type_template_id_21f684e4_hoisted_13 = {
-  key: 4
+const LicenseTablevue_type_template_id_35284c59_hoisted_13 = {
+  key: 4,
+  class: "fwmc-badge fwmc-badge--license-missing"
 };
-const LicenseTablevue_type_template_id_21f684e4_hoisted_14 = {
+const LicenseTablevue_type_template_id_35284c59_hoisted_14 = {
+  key: 5
+};
+const LicenseTablevue_type_template_id_35284c59_hoisted_15 = {
   key: 1,
   class: "fwmc-badge fwmc-status--not_installed"
 };
-const LicenseTablevue_type_template_id_21f684e4_hoisted_15 = {
+const LicenseTablevue_type_template_id_35284c59_hoisted_16 = {
   key: 0
 };
-const LicenseTablevue_type_template_id_21f684e4_hoisted_16 = {
+const LicenseTablevue_type_template_id_35284c59_hoisted_17 = {
   key: 1,
   class: "fwmc-actions"
 };
-function LicenseTablevue_type_template_id_21f684e4_render(_ctx, _cache, $props, $setup, $data, $options) {
+function LicenseTablevue_type_template_id_35284c59_render(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_LicenseActions = Object(external_commonjs_vue_commonjs2_vue_root_Vue_["resolveComponent"])("LicenseActions");
-  return Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("div", LicenseTablevue_type_template_id_21f684e4_hoisted_1, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("p", LicenseTablevue_type_template_id_21f684e4_hoisted_2, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createTextVNode"])(Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_LicensesIntro')) + " ", 1), _ctx.safeAccountUrl ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("a", {
+  return Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("div", LicenseTablevue_type_template_id_35284c59_hoisted_1, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("p", LicenseTablevue_type_template_id_35284c59_hoisted_2, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createTextVNode"])(Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_LicensesIntro')) + " ", 1), _ctx.safeAccountUrl ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("a", {
     key: 0,
     href: _ctx.safeAccountUrl,
     target: "_blank",
     rel: "noreferrer noopener"
-  }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_LicensesAccount')) + " ↗ ", 9, LicenseTablevue_type_template_id_21f684e4_hoisted_3)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)]), !_ctx.paid.length ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("p", LicenseTablevue_type_template_id_21f684e4_hoisted_4, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_LicensesEmpty')), 1)) : (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("div", LicenseTablevue_type_template_id_21f684e4_hoisted_5, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("table", LicenseTablevue_type_template_id_21f684e4_hoisted_6, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("thead", null, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("tr", null, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("th", null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_ColumnPlugin')), 1), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("th", null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_ColumnLicense')), 1), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("th", null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_ColumnInstalled')), 1), _ctx.hasActions ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("th", LicenseTablevue_type_template_id_21f684e4_hoisted_7)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)])]), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("tbody", null, [(Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(true), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])(external_commonjs_vue_commonjs2_vue_root_Vue_["Fragment"], null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["renderList"])(_ctx.paid, row => {
+  }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_LicensesAccount')) + " ↗ ", 9, LicenseTablevue_type_template_id_35284c59_hoisted_3)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)]), !_ctx.paid.length ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("p", LicenseTablevue_type_template_id_35284c59_hoisted_4, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_LicensesEmpty')), 1)) : (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("div", LicenseTablevue_type_template_id_35284c59_hoisted_5, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("table", LicenseTablevue_type_template_id_35284c59_hoisted_6, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("thead", null, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("tr", null, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("th", null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_ColumnPlugin')), 1), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("th", null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_ColumnLicense')), 1), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("th", null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_ColumnInstalled')), 1), _ctx.hasActions ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("th", LicenseTablevue_type_template_id_35284c59_hoisted_7)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)])]), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("tbody", null, [(Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(true), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])(external_commonjs_vue_commonjs2_vue_root_Vue_["Fragment"], null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["renderList"])(_ctx.paid, row => {
     return Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("tr", {
       key: row.slug
     }, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("td", null, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("button", {
       type: "button",
       class: "fwmc-link-button",
       onClick: $event => _ctx.$emit('open', row.slug)
-    }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(row.displayName), 9, LicenseTablevue_type_template_id_21f684e4_hoisted_8)]), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("td", null, [row.license && _ctx.trialText(row) ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", LicenseTablevue_type_template_id_21f684e4_hoisted_9, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.trialText(row)), 1)) : row.license ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", LicenseTablevue_type_template_id_21f684e4_hoisted_10, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createTextVNode"])(Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_LicenseActive')) + " ", 1), row.license.valid_until ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])(external_commonjs_vue_commonjs2_vue_root_Vue_["Fragment"], {
+    }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(row.displayName), 9, LicenseTablevue_type_template_id_35284c59_hoisted_8)]), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("td", null, [row.license && _ctx.trialText(row) ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", LicenseTablevue_type_template_id_35284c59_hoisted_9, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.trialText(row)), 1)) : row.license ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", LicenseTablevue_type_template_id_35284c59_hoisted_10, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createTextVNode"])(Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_LicenseActive')) + " ", 1), row.license.valid_until ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])(external_commonjs_vue_commonjs2_vue_root_Vue_["Fragment"], {
       key: 0
-    }, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createTextVNode"])(" · " + Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_LicenseUntil', _ctx.date(row.license.valid_until))), 1)], 64)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)])) : row.needsLicense && row.trialEndedOn ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", LicenseTablevue_type_template_id_21f684e4_hoisted_11, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_TrialEnded', _ctx.date(row.trialEndedOn))), 1)) : row.needsLicense ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", LicenseTablevue_type_template_id_21f684e4_hoisted_12, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_NoLicense')), 1)) : (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", LicenseTablevue_type_template_id_21f684e4_hoisted_13, "-"))]), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("td", null, [row.installedVersion ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])(external_commonjs_vue_commonjs2_vue_root_Vue_["Fragment"], {
+    }, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createTextVNode"])(" · " + Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_LicenseUntil', _ctx.date(row.license.valid_until))), 1)], 64)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)])) : row.trial && row.trial.state === 'paused' ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", LicenseTablevue_type_template_id_35284c59_hoisted_11, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_TrialPaused')), 1)) : row.needsLicense && row.trialEndedOn ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", LicenseTablevue_type_template_id_35284c59_hoisted_12, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_TrialEnded', _ctx.date(row.trialEndedOn))), 1)) : row.needsLicense ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", LicenseTablevue_type_template_id_35284c59_hoisted_13, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_NoLicense')), 1)) : (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", LicenseTablevue_type_template_id_35284c59_hoisted_14, "-"))]), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("td", null, [row.installedVersion ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])(external_commonjs_vue_commonjs2_vue_root_Vue_["Fragment"], {
       key: 0
-    }, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createTextVNode"])(Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(row.installedVersion), 1)], 64)) : (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", LicenseTablevue_type_template_id_21f684e4_hoisted_14, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_StatusNotInstalled')), 1))]), _ctx.hasActions ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("td", LicenseTablevue_type_template_id_21f684e4_hoisted_15, [_ctx.licensingAvailable && row.needsLicense && row.licenseClaimable ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createBlock"])(_component_LicenseActions, {
+    }, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createTextVNode"])(Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(row.installedVersion), 1)], 64)) : (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", LicenseTablevue_type_template_id_35284c59_hoisted_15, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_StatusNotInstalled')), 1))]), _ctx.hasActions ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("td", LicenseTablevue_type_template_id_35284c59_hoisted_16, [_ctx.licensingAvailable && row.needsLicense && row.licenseClaimable ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createBlock"])(_component_LicenseActions, {
       key: 0,
       kind: "claim",
       url: _ctx.claimUrl,
       nonce: _ctx.nonce,
       slug: row.slug
-    }, null, 8, ["url", "nonce", "slug"])) : _ctx.licensingAvailable && (row.needsLicense || _ctx.trialRunning(row.license)) ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("div", LicenseTablevue_type_template_id_21f684e4_hoisted_16, [row.trialAvailable && _ctx.trialUrl ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createBlock"])(_component_LicenseActions, {
+    }, null, 8, ["url", "nonce", "slug"])) : _ctx.licensingAvailable && (row.needsLicense || _ctx.trialRunning(row.license)) ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("div", LicenseTablevue_type_template_id_35284c59_hoisted_17, [row.trialAvailable && _ctx.trialUrl ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createBlock"])(_component_LicenseActions, {
       key: 0,
       kind: "trial",
       url: _ctx.trialUrl,
@@ -2809,11 +3023,11 @@ function LicenseTablevue_type_template_id_21f684e4_render(_ctx, _cache, $props, 
       url: _ctx.buyUrl,
       nonce: _ctx.nonce,
       slug: row.slug,
-      quiet: !!(row.trialAvailable && _ctx.trialUrl)
+      quiet: _ctx.quietBuy(row, !!_ctx.trialUrl)
     }, null, 8, ["url", "nonce", "slug", "quiet"])])) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)])) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)]);
   }), 128))])])]))]);
 }
-// CONCATENATED MODULE: ./plugins/FeinwerkMarketplaceConnector/vue/src/LicenseTable/LicenseTable.vue?vue&type=template&id=21f684e4
+// CONCATENATED MODULE: ./plugins/FeinwerkMarketplaceConnector/vue/src/LicenseTable/LicenseTable.vue?vue&type=template&id=35284c59
 
 // CONCATENATED MODULE: ./node_modules/@vue/cli-plugin-typescript/node_modules/cache-loader/dist/cjs.js??ref--15-0!./node_modules/babel-loader/lib!./node_modules/@vue/cli-plugin-typescript/node_modules/ts-loader??ref--15-2!./node_modules/@vue/cli-service/node_modules/cache-loader/dist/cjs.js??ref--1-0!./node_modules/@vue/cli-service/node_modules/vue-loader-v16/dist??ref--1-1!./plugins/FeinwerkMarketplaceConnector/vue/src/LicenseTable/LicenseTable.vue?vue&type=script&lang=ts
 
@@ -2868,6 +3082,7 @@ function LicenseTablevue_type_template_id_21f684e4_render(_ctx, _cache, $props, 
     }
   },
   methods: {
+    quietBuy: quietBuy,
     trialRunning: trialRunning,
     translate: external_CoreHome_["translate"],
     trialText(row) {
@@ -2884,7 +3099,7 @@ function LicenseTablevue_type_template_id_21f684e4_render(_ctx, _cache, $props, 
 
 
 
-LicenseTablevue_type_script_lang_ts.render = LicenseTablevue_type_template_id_21f684e4_render
+LicenseTablevue_type_script_lang_ts.render = LicenseTablevue_type_template_id_35284c59_render
 
 /* harmony default export */ var LicenseTable = (LicenseTablevue_type_script_lang_ts);
 // CONCATENATED MODULE: ./node_modules/@vue/cli-plugin-babel/node_modules/cache-loader/dist/cjs.js??ref--13-0!./node_modules/@vue/cli-plugin-babel/node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib!./node_modules/@vue/cli-service/node_modules/vue-loader-v16/dist/templateLoader.js??ref--6!./node_modules/@vue/cli-service/node_modules/cache-loader/dist/cjs.js??ref--1-0!./node_modules/@vue/cli-service/node_modules/vue-loader-v16/dist??ref--1-1!./plugins/FeinwerkMarketplaceConnector/vue/src/PromoBanner/PromoBanner.vue?vue&type=template&id=54f8c8f6
@@ -3353,178 +3568,196 @@ function StarterCardvue_type_template_id_6c8ff8aa_render(_ctx, _cache, $props, $
 StarterCardvue_type_script_lang_ts.render = StarterCardvue_type_template_id_6c8ff8aa_render
 
 /* harmony default export */ var StarterCard = (StarterCardvue_type_script_lang_ts);
-// CONCATENATED MODULE: ./node_modules/@vue/cli-plugin-babel/node_modules/cache-loader/dist/cjs.js??ref--13-0!./node_modules/@vue/cli-plugin-babel/node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib!./node_modules/@vue/cli-service/node_modules/vue-loader-v16/dist/templateLoader.js??ref--6!./node_modules/@vue/cli-service/node_modules/cache-loader/dist/cjs.js??ref--1-0!./node_modules/@vue/cli-service/node_modules/vue-loader-v16/dist??ref--1-1!./plugins/FeinwerkMarketplaceConnector/vue/src/DetailModal/DetailModal.vue?vue&type=template&id=269a2133
+// CONCATENATED MODULE: ./node_modules/@vue/cli-plugin-babel/node_modules/cache-loader/dist/cjs.js??ref--13-0!./node_modules/@vue/cli-plugin-babel/node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib!./node_modules/@vue/cli-service/node_modules/vue-loader-v16/dist/templateLoader.js??ref--6!./node_modules/@vue/cli-service/node_modules/cache-loader/dist/cjs.js??ref--1-0!./node_modules/@vue/cli-service/node_modules/vue-loader-v16/dist??ref--1-1!./plugins/FeinwerkMarketplaceConnector/vue/src/DetailModal/DetailModal.vue?vue&type=template&id=79de5670
 
-const DetailModalvue_type_template_id_269a2133_hoisted_1 = {
+const DetailModalvue_type_template_id_79de5670_hoisted_1 = {
   class: "fwmc fwmc-modal uiControl"
 };
-const DetailModalvue_type_template_id_269a2133_hoisted_2 = {
+const DetailModalvue_type_template_id_79de5670_hoisted_2 = {
   key: 0
 };
-const DetailModalvue_type_template_id_269a2133_hoisted_3 = ["action"];
-const DetailModalvue_type_template_id_269a2133_hoisted_4 = ["value"];
-const DetailModalvue_type_template_id_269a2133_hoisted_5 = {
+const DetailModalvue_type_template_id_79de5670_hoisted_3 = ["action"];
+const DetailModalvue_type_template_id_79de5670_hoisted_4 = ["value"];
+const DetailModalvue_type_template_id_79de5670_hoisted_5 = {
   type: "submit",
   class: "btn fwmc-primary"
 };
-const DetailModalvue_type_template_id_269a2133_hoisted_6 = {
+const DetailModalvue_type_template_id_79de5670_hoisted_6 = {
   key: 1,
   class: "loadingPiwik"
 };
-const DetailModalvue_type_template_id_269a2133_hoisted_7 = /*#__PURE__*/Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("img", {
+const DetailModalvue_type_template_id_79de5670_hoisted_7 = /*#__PURE__*/Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("img", {
   src: "plugins/Morpheus/images/loading-blue.gif",
   alt: ""
 }, null, -1);
-const DetailModalvue_type_template_id_269a2133_hoisted_8 = {
+const DetailModalvue_type_template_id_79de5670_hoisted_8 = {
   key: 2,
   class: "alert alert-warning"
 };
-const DetailModalvue_type_template_id_269a2133_hoisted_9 = {
+const DetailModalvue_type_template_id_79de5670_hoisted_9 = {
   key: 0,
   class: "fwmc-note"
 };
-const DetailModalvue_type_template_id_269a2133_hoisted_10 = {
+const DetailModalvue_type_template_id_79de5670_hoisted_10 = {
   class: "fwmc-modal-head"
 };
-const DetailModalvue_type_template_id_269a2133_hoisted_11 = {
+const DetailModalvue_type_template_id_79de5670_hoisted_11 = {
   class: "fwmc-card-media fwmc-card-media--modal"
 };
-const DetailModalvue_type_template_id_269a2133_hoisted_12 = ["src", "alt"];
-const DetailModalvue_type_template_id_269a2133_hoisted_13 = {
+const DetailModalvue_type_template_id_79de5670_hoisted_12 = ["src", "alt"];
+const DetailModalvue_type_template_id_79de5670_hoisted_13 = {
   key: 1,
   class: "fwmc-avatar fwmc-avatar--lg"
 };
-const DetailModalvue_type_template_id_269a2133_hoisted_14 = {
+const DetailModalvue_type_template_id_79de5670_hoisted_14 = {
   class: "fwmc-modal-headtext"
 };
-const DetailModalvue_type_template_id_269a2133_hoisted_15 = {
+const DetailModalvue_type_template_id_79de5670_hoisted_15 = {
   tabindex: "-1",
   class: "fwmc-modal-title"
 };
-const DetailModalvue_type_template_id_269a2133_hoisted_16 = {
+const DetailModalvue_type_template_id_79de5670_hoisted_16 = {
   key: 0,
   class: "fwmc-sub"
 };
-const DetailModalvue_type_template_id_269a2133_hoisted_17 = {
+const DetailModalvue_type_template_id_79de5670_hoisted_17 = {
   class: "fwmc-meta"
 };
-const DetailModalvue_type_template_id_269a2133_hoisted_18 = {
+const DetailModalvue_type_template_id_79de5670_hoisted_18 = {
   key: 0,
   class: "fwmc-badge fwmc-badge--category"
 };
-const DetailModalvue_type_template_id_269a2133_hoisted_19 = {
+const DetailModalvue_type_template_id_79de5670_hoisted_19 = {
   class: "fwmc-cta fwmc-cta--top"
 };
-const DetailModalvue_type_template_id_269a2133_hoisted_20 = ["href"];
-const DetailModalvue_type_template_id_269a2133_hoisted_21 = ["title"];
-const DetailModalvue_type_template_id_269a2133_hoisted_22 = ["title"];
-const DetailModalvue_type_template_id_269a2133_hoisted_23 = ["href", "title"];
-const DetailModalvue_type_template_id_269a2133_hoisted_24 = {
-  key: 7,
+const DetailModalvue_type_template_id_79de5670_hoisted_20 = ["href"];
+const DetailModalvue_type_template_id_79de5670_hoisted_21 = ["href"];
+const DetailModalvue_type_template_id_79de5670_hoisted_22 = ["title"];
+const DetailModalvue_type_template_id_79de5670_hoisted_23 = ["title"];
+const DetailModalvue_type_template_id_79de5670_hoisted_24 = ["href", "title"];
+const DetailModalvue_type_template_id_79de5670_hoisted_25 = ["href"];
+const DetailModalvue_type_template_id_79de5670_hoisted_26 = {
+  key: 9,
   class: "fwmc-badge fwmc-status--installed"
 };
-const DetailModalvue_type_template_id_269a2133_hoisted_25 = {
-  key: 8,
+const DetailModalvue_type_template_id_79de5670_hoisted_27 = {
+  key: 10,
   class: "fwmc-meta"
 };
-const DetailModalvue_type_template_id_269a2133_hoisted_26 = {
-  key: 10,
+const DetailModalvue_type_template_id_79de5670_hoisted_28 = {
+  key: 12,
   class: "fwmc-license-state"
 };
-const DetailModalvue_type_template_id_269a2133_hoisted_27 = {
+const DetailModalvue_type_template_id_79de5670_hoisted_29 = {
   key: 0,
   class: "fwmc-badge fwmc-badge--trial"
 };
-const DetailModalvue_type_template_id_269a2133_hoisted_28 = {
+const DetailModalvue_type_template_id_79de5670_hoisted_30 = {
   key: 1,
   class: "fwmc-badge fwmc-badge--license-ok"
 };
-const DetailModalvue_type_template_id_269a2133_hoisted_29 = {
+const DetailModalvue_type_template_id_79de5670_hoisted_31 = {
   key: 2,
   class: "fwmc-badge fwmc-badge--license-missing"
 };
-const DetailModalvue_type_template_id_269a2133_hoisted_30 = {
+const DetailModalvue_type_template_id_79de5670_hoisted_32 = {
   key: 3,
   class: "fwmc-badge fwmc-badge--license-missing"
 };
-const DetailModalvue_type_template_id_269a2133_hoisted_31 = {
-  key: 1,
-  class: "fwmc-trial-pitch"
+const DetailModalvue_type_template_id_79de5670_hoisted_33 = {
+  key: 4,
+  class: "fwmc-badge fwmc-badge--license-missing"
 };
-const DetailModalvue_type_template_id_269a2133_hoisted_32 = {
+const DetailModalvue_type_template_id_79de5670_hoisted_34 = {
   key: 2,
   class: "fwmc-trial-pitch"
 };
-const DetailModalvue_type_template_id_269a2133_hoisted_33 = ["href"];
-const DetailModalvue_type_template_id_269a2133_hoisted_34 = {
+const DetailModalvue_type_template_id_79de5670_hoisted_35 = {
+  key: 0
+};
+const DetailModalvue_type_template_id_79de5670_hoisted_36 = ["href"];
+const DetailModalvue_type_template_id_79de5670_hoisted_37 = {
+  key: 3,
+  class: "fwmc-trial-pitch"
+};
+const DetailModalvue_type_template_id_79de5670_hoisted_38 = {
+  key: 4,
+  class: "fwmc-trial-pitch"
+};
+const DetailModalvue_type_template_id_79de5670_hoisted_39 = ["href"];
+const DetailModalvue_type_template_id_79de5670_hoisted_40 = {
   class: "fwmc-modal-columns"
 };
-const DetailModalvue_type_template_id_269a2133_hoisted_35 = {
+const DetailModalvue_type_template_id_79de5670_hoisted_41 = {
   class: "fwmc-modal-main"
 };
-const DetailModalvue_type_template_id_269a2133_hoisted_36 = ["innerHTML"];
-const DetailModalvue_type_template_id_269a2133_hoisted_37 = {
+const DetailModalvue_type_template_id_79de5670_hoisted_42 = ["innerHTML"];
+const DetailModalvue_type_template_id_79de5670_hoisted_43 = {
   class: "fwmc-shots"
 };
-const DetailModalvue_type_template_id_269a2133_hoisted_38 = ["onClick"];
-const DetailModalvue_type_template_id_269a2133_hoisted_39 = ["src", "alt"];
-const DetailModalvue_type_template_id_269a2133_hoisted_40 = {
+const DetailModalvue_type_template_id_79de5670_hoisted_44 = ["onClick"];
+const DetailModalvue_type_template_id_79de5670_hoisted_45 = ["src", "alt"];
+const DetailModalvue_type_template_id_79de5670_hoisted_46 = {
   key: 0,
   class: "fwmc-modal-side"
 };
-const DetailModalvue_type_template_id_269a2133_hoisted_41 = {
+const DetailModalvue_type_template_id_79de5670_hoisted_47 = {
   class: "fwmc-features"
 };
-const DetailModalvue_type_template_id_269a2133_hoisted_42 = ["action", "onSubmit"];
-const DetailModalvue_type_template_id_269a2133_hoisted_43 = ["value"];
-const _hoisted_44 = ["value"];
-const _hoisted_45 = ["value"];
-const _hoisted_46 = ["disabled", "aria-busy"];
-const _hoisted_47 = ["href"];
-const _hoisted_48 = {
+const DetailModalvue_type_template_id_79de5670_hoisted_48 = ["action", "onSubmit"];
+const DetailModalvue_type_template_id_79de5670_hoisted_49 = ["value"];
+const DetailModalvue_type_template_id_79de5670_hoisted_50 = ["value"];
+const DetailModalvue_type_template_id_79de5670_hoisted_51 = ["value"];
+const DetailModalvue_type_template_id_79de5670_hoisted_52 = ["disabled", "aria-busy"];
+const DetailModalvue_type_template_id_79de5670_hoisted_53 = ["href"];
+const _hoisted_54 = {
   class: "fwmc-modal-foot"
 };
-const _hoisted_49 = {
+const _hoisted_55 = {
   key: 0,
   class: "fwmc-versions fwmc-plans-fold"
 };
-const _hoisted_50 = {
+const _hoisted_56 = {
   class: "fwmc-plans-folded"
 };
-const _hoisted_51 = {
+const _hoisted_57 = {
   key: 1,
   class: "fwmc-versions"
 };
-const _hoisted_52 = {
+const _hoisted_58 = {
   class: "fwmc-tablewrap"
 };
-const _hoisted_53 = {
+const _hoisted_59 = {
   class: "fwmc-table entityTable"
 };
-const _hoisted_54 = {
+const _hoisted_60 = {
   key: 0,
   class: "fwmc-badge fwmc-badge--dbwarn"
 };
-const _hoisted_55 = {
+const _hoisted_61 = {
   class: "fwmc-cta"
 };
-const _hoisted_56 = ["href"];
-const _hoisted_57 = ["title"];
-const _hoisted_58 = ["title"];
-const _hoisted_59 = ["href", "title"];
-const _hoisted_60 = {
-  key: 7,
+const _hoisted_62 = ["href"];
+const _hoisted_63 = ["href"];
+const _hoisted_64 = ["title"];
+const _hoisted_65 = ["title"];
+const _hoisted_66 = ["href", "title"];
+const _hoisted_67 = ["href"];
+const _hoisted_68 = {
+  key: 9,
   class: "fwmc-badge fwmc-status--installed"
 };
-const _hoisted_61 = {
-  key: 8,
+const _hoisted_69 = {
+  key: 10,
   class: "fwmc-meta"
 };
-const _hoisted_62 = ["aria-label"];
-const _hoisted_63 = ["src", "alt"];
-function DetailModalvue_type_template_id_269a2133_render(_ctx, _cache, $props, $setup, $data, $options) {
+const _hoisted_70 = ["aria-label"];
+const _hoisted_71 = ["src", "alt"];
+function DetailModalvue_type_template_id_79de5670_render(_ctx, _cache, $props, $setup, $data, $options) {
+  const _component_ConnectActions = Object(external_commonjs_vue_commonjs2_vue_root_Vue_["resolveComponent"])("ConnectActions");
   const _component_InstallForm = Object(external_commonjs_vue_commonjs2_vue_root_Vue_["resolveComponent"])("InstallForm");
   const _component_LicenseActions = Object(external_commonjs_vue_commonjs2_vue_root_Vue_["resolveComponent"])("LicenseActions");
+  const _component_TrialNote = Object(external_commonjs_vue_commonjs2_vue_root_Vue_["resolveComponent"])("TrialNote");
   const _component_PlanCard = Object(external_commonjs_vue_commonjs2_vue_root_Vue_["resolveComponent"])("PlanCard");
   const _component_BugReportForm = Object(external_commonjs_vue_commonjs2_vue_root_Vue_["resolveComponent"])("BugReportForm");
   const _component_MatomoDialog = Object(external_commonjs_vue_commonjs2_vue_root_Vue_["resolveComponent"])("MatomoDialog");
@@ -3533,10 +3766,10 @@ function DetailModalvue_type_template_id_269a2133_render(_ctx, _cache, $props, $
     "onUpdate:modelValue": _cache[6] || (_cache[6] = $event => _ctx.opened = $event),
     onClose: _cache[7] || (_cache[7] = $event => _ctx.$emit('close'))
   }, {
-    default: Object(external_commonjs_vue_commonjs2_vue_root_Vue_["withCtx"])(() => [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("div", DetailModalvue_type_template_id_269a2133_hoisted_1, [_ctx.notice && _ctx.notice.message ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("div", {
+    default: Object(external_commonjs_vue_commonjs2_vue_root_Vue_["withCtx"])(() => [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("div", DetailModalvue_type_template_id_79de5670_hoisted_1, [_ctx.notice && _ctx.notice.message ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("div", {
       key: 0,
       class: Object(external_commonjs_vue_commonjs2_vue_root_Vue_["normalizeClass"])(["alert fwmc-window-notice", _ctx.noticeClass])
-    }, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("p", null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.notice.message), 1), _ctx.notice.connect ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("p", DetailModalvue_type_template_id_269a2133_hoisted_2, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_NoAccountNext')), 1)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true), _ctx.notice.connect && _ctx.connectUrl ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("form", {
+    }, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("p", null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.notice.message), 1), _ctx.notice.connect ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("p", DetailModalvue_type_template_id_79de5670_hoisted_2, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_NoAccountNext')), 1)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true), _ctx.notice.connect && _ctx.connectUrl ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("form", {
       key: 1,
       method: "post",
       action: _ctx.connectUrl,
@@ -3545,28 +3778,33 @@ function DetailModalvue_type_template_id_269a2133_render(_ctx, _cache, $props, $
       type: "hidden",
       name: "nonce",
       value: _ctx.nonce
-    }, null, 8, DetailModalvue_type_template_id_269a2133_hoisted_4), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("button", DetailModalvue_type_template_id_269a2133_hoisted_5, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_ConnectButton')), 1)], 40, DetailModalvue_type_template_id_269a2133_hoisted_3)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)], 2)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true), _ctx.loading ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("div", DetailModalvue_type_template_id_269a2133_hoisted_6, [DetailModalvue_type_template_id_269a2133_hoisted_7, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createTextVNode"])(" " + Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('General_Loading')), 1)])) : _ctx.errorMessage !== null ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("div", DetailModalvue_type_template_id_269a2133_hoisted_8, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createTextVNode"])(Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_DetailError')) + " " + Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.errorMessage) + " ", 1), _ctx.slug ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("button", {
+    }, null, 8, DetailModalvue_type_template_id_79de5670_hoisted_4), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("button", DetailModalvue_type_template_id_79de5670_hoisted_5, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_ConnectButton')), 1)], 40, DetailModalvue_type_template_id_79de5670_hoisted_3)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)], 2)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true), _ctx.loading ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("div", DetailModalvue_type_template_id_79de5670_hoisted_6, [DetailModalvue_type_template_id_79de5670_hoisted_7, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createTextVNode"])(" " + Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('General_Loading')), 1)])) : _ctx.errorMessage !== null ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("div", DetailModalvue_type_template_id_79de5670_hoisted_8, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createTextVNode"])(Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_DetailError')) + " " + Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.errorMessage) + " ", 1), _ctx.slug ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("button", {
       key: 0,
       type: "button",
       class: "btn btn-outline fwmc-retry",
       onClick: _cache[1] || (_cache[1] = $event => _ctx.open(_ctx.slug))
     }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_TryAgain')), 1)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)])) : _ctx.detail ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])(external_commonjs_vue_commonjs2_vue_root_Vue_["Fragment"], {
       key: 3
-    }, [_ctx.stale ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("div", DetailModalvue_type_template_id_269a2133_hoisted_9, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate(_ctx.errorKind === 'auth' ? 'FeinwerkMarketplaceConnector_AuthErrorNote' : 'FeinwerkMarketplaceConnector_CachedNote')), 1)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("div", DetailModalvue_type_template_id_269a2133_hoisted_10, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("div", DetailModalvue_type_template_id_269a2133_hoisted_11, [_ctx.detail.artwork_url && !_ctx.artworkFailed ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("img", {
+    }, [_ctx.stale ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("div", DetailModalvue_type_template_id_79de5670_hoisted_9, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate(_ctx.errorKind === 'auth' ? 'FeinwerkMarketplaceConnector_AuthErrorNote' : 'FeinwerkMarketplaceConnector_CachedNote')), 1)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("div", DetailModalvue_type_template_id_79de5670_hoisted_10, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("div", DetailModalvue_type_template_id_79de5670_hoisted_11, [_ctx.detail.artwork_url && !_ctx.artworkFailed ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("img", {
       key: 0,
       src: _ctx.proxied(_ctx.detail.artwork_url),
       alt: _ctx.detail.display_name,
       onError: _cache[2] || (_cache[2] = $event => _ctx.artworkFailed = true)
-    }, null, 40, DetailModalvue_type_template_id_269a2133_hoisted_12)) : (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", DetailModalvue_type_template_id_269a2133_hoisted_13, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.monogram), 1))]), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("div", DetailModalvue_type_template_id_269a2133_hoisted_14, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("h2", DetailModalvue_type_template_id_269a2133_hoisted_15, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.detail.display_name), 1), _ctx.description ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("p", DetailModalvue_type_template_id_269a2133_hoisted_16, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.description), 1)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("p", DetailModalvue_type_template_id_269a2133_hoisted_17, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("span", {
+    }, null, 40, DetailModalvue_type_template_id_79de5670_hoisted_12)) : (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", DetailModalvue_type_template_id_79de5670_hoisted_13, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.monogram), 1))]), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("div", DetailModalvue_type_template_id_79de5670_hoisted_14, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("h2", DetailModalvue_type_template_id_79de5670_hoisted_15, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.detail.display_name), 1), _ctx.description ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("p", DetailModalvue_type_template_id_79de5670_hoisted_16, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.description), 1)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("p", DetailModalvue_type_template_id_79de5670_hoisted_17, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("span", {
       class: Object(external_commonjs_vue_commonjs2_vue_root_Vue_["normalizeClass"])(["fwmc-badge", 'fwmc-badge--' + _ctx.detail.tier])
-    }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.tierLabel(_ctx.detail.tier)), 3), _ctx.detail.category ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", DetailModalvue_type_template_id_269a2133_hoisted_18, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.categoryLabel(_ctx.detail.category)), 1)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true), _ctx.latestVersionInfo ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])(external_commonjs_vue_commonjs2_vue_root_Vue_["Fragment"], {
+    }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.tierLabel(_ctx.detail.tier)), 3), _ctx.detail.category ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", DetailModalvue_type_template_id_79de5670_hoisted_18, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.categoryLabel(_ctx.detail.category)), 1)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true), _ctx.latestVersionInfo ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])(external_commonjs_vue_commonjs2_vue_root_Vue_["Fragment"], {
       key: 1
     }, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createTextVNode"])(" · v" + Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.latestVersionInfo.version) + " ", 1), _ctx.latestVersionInfo.matomo_min ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])(external_commonjs_vue_commonjs2_vue_root_Vue_["Fragment"], {
       key: 0
     }, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createTextVNode"])(" · Matomo ≥ " + Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.latestVersionInfo.matomo_min), 1)], 64)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true), _ctx.latestVersionInfo.php_min ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])(external_commonjs_vue_commonjs2_vue_root_Vue_["Fragment"], {
       key: 1
-    }, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createTextVNode"])(" · PHP ≥ " + Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.latestVersionInfo.php_min), 1)], 64)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)], 64)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)]), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("div", DetailModalvue_type_template_id_269a2133_hoisted_19, [_ctx.cta === 'install' || _ctx.cta === 'update' ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createBlock"])(_component_InstallForm, {
+    }, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createTextVNode"])(" · PHP ≥ " + Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.latestVersionInfo.php_min), 1)], 64)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)], 64)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)]), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("div", DetailModalvue_type_template_id_79de5670_hoisted_19, [_ctx.cta === 'connect' ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createBlock"])(_component_ConnectActions, {
       key: 0,
+      "connect-url": _ctx.connectUrl,
+      nonce: _ctx.nonce,
+      row: _ctx.row
+    }, null, 8, ["connect-url", "nonce", "row"])) : _ctx.cta === 'install' || _ctx.cta === 'update' ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createBlock"])(_component_InstallForm, {
+      key: 1,
       "action-url": _ctx.actionUrl,
       nonce: _ctx.nonce,
       slug: _ctx.slug,
@@ -3577,63 +3815,85 @@ function DetailModalvue_type_template_id_269a2133_render(_ctx, _cache, $props, $
       "db-change": _ctx.row.dbChange || null,
       held: _ctx.cta === 'update' && _ctx.targetHasDbWarning
     }, null, 8, ["action-url", "nonce", "slug", "version", "label", "plugin-name", "is-update", "db-change", "held"])) : _ctx.cta === 'claim' ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createBlock"])(_component_LicenseActions, {
-      key: 1,
+      key: 2,
       kind: "claim",
       url: _ctx.claimUrl,
       nonce: _ctx.nonce,
       slug: _ctx.slug
     }, null, 8, ["url", "nonce", "slug"])) : _ctx.cta === 'buyhere' ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])(external_commonjs_vue_commonjs2_vue_root_Vue_["Fragment"], {
-      key: 2
+      key: 3
     }, [_ctx.trialOffered ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createBlock"])(_component_LicenseActions, {
       key: 0,
       kind: "trial",
       url: _ctx.trialUrl,
       nonce: _ctx.nonce,
-      slug: _ctx.slug
-    }, null, 8, ["url", "nonce", "slug"])) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createVNode"])(_component_LicenseActions, {
+      slug: _ctx.slug,
+      days: _ctx.row.trialDays || 0
+    }, null, 8, ["url", "nonce", "slug", "days"])) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true), _ctx.paused ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("a", {
+      key: 1,
+      class: "btn fwmc-primary",
+      href: _ctx.safeAccountUrl,
+      target: "_blank",
+      rel: "noreferrer noopener"
+    }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_Task_confirm_address')) + " ↗ ", 9, DetailModalvue_type_template_id_79de5670_hoisted_20)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createVNode"])(_component_LicenseActions, {
       kind: "buy",
       url: _ctx.buyUrl,
       nonce: _ctx.nonce,
       slug: _ctx.slug,
-      quiet: _ctx.trialOffered
+      quiet: _ctx.trialOffered || _ctx.paused
     }, null, 8, ["url", "nonce", "slug", "quiet"])], 64)) : _ctx.cta === 'buy' && _ctx.safeStorefrontUrl ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("a", {
-      key: 3,
+      key: 4,
       href: _ctx.safeStorefrontUrl,
       target: "_blank",
       rel: "noreferrer noopener",
       class: "fwmc-buy-link"
-    }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_BuyOnMarketplace')) + " ↗ ", 9, DetailModalvue_type_template_id_269a2133_hoisted_20)) : _ctx.cta === 'dev' ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", {
-      key: 4,
-      class: "fwmc-badge fwmc-status--not_installed",
-      title: _ctx.translate('FeinwerkMarketplaceConnector_DevCheckoutHint')
-    }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_DevCheckout')), 9, DetailModalvue_type_template_id_269a2133_hoisted_21)) : _ctx.cta === 'switching' ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", {
+    }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_BuyOnMarketplace')) + " ↗ ", 9, DetailModalvue_type_template_id_79de5670_hoisted_21)) : _ctx.cta === 'dev' ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", {
       key: 5,
       class: "fwmc-badge fwmc-status--not_installed",
-      title: _ctx.translate('FeinwerkMarketplaceConnector_SwitchingHint')
-    }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_Switching')), 9, DetailModalvue_type_template_id_269a2133_hoisted_22)) : _ctx.cta === 'activate' ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("a", {
+      title: _ctx.translate('FeinwerkMarketplaceConnector_DevCheckoutHint')
+    }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_DevCheckout')), 9, DetailModalvue_type_template_id_79de5670_hoisted_22)) : _ctx.cta === 'switching' ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", {
       key: 6,
+      class: "fwmc-badge fwmc-status--not_installed",
+      title: _ctx.translate('FeinwerkMarketplaceConnector_SwitchingHint')
+    }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_Switching')), 9, DetailModalvue_type_template_id_79de5670_hoisted_23)) : _ctx.cta === 'activate' ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("a", {
+      key: 7,
       class: "btn fwmc-primary",
       href: _ctx.activateHref,
       title: _ctx.translate('FeinwerkMarketplaceConnector_StatusInactiveHint')
-    }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_Activate')), 9, DetailModalvue_type_template_id_269a2133_hoisted_23)) : _ctx.cta === 'current' ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", DetailModalvue_type_template_id_269a2133_hoisted_24, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_StatusCurrent')), 1)) : (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", DetailModalvue_type_template_id_269a2133_hoisted_25, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_NoVersionYet')), 1)), _ctx.buyDuringTrial ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createBlock"])(_component_LicenseActions, {
-      key: 9,
+    }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_Activate')), 9, DetailModalvue_type_template_id_79de5670_hoisted_24)) : _ctx.cta === 'current' && _ctx.row.openUrl ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("a", {
+      key: 8,
+      class: "btn fwmc-primary",
+      href: _ctx.row.openUrl
+    }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_OpenPlugin')), 9, DetailModalvue_type_template_id_79de5670_hoisted_25)) : _ctx.cta === 'current' ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", DetailModalvue_type_template_id_79de5670_hoisted_26, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_StatusCurrent')), 1)) : (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", DetailModalvue_type_template_id_79de5670_hoisted_27, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.noVersionText), 1)), _ctx.buyDuringTrial ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createBlock"])(_component_LicenseActions, {
+      key: 11,
       kind: "buy",
+      quiet: "",
       url: _ctx.buyUrl,
       nonce: _ctx.nonce,
       slug: _ctx.slug
-    }, null, 8, ["url", "nonce", "slug"])) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true), _ctx.licenseState ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("div", DetailModalvue_type_template_id_269a2133_hoisted_26, [_ctx.row && _ctx.row.license && _ctx.trialText ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", DetailModalvue_type_template_id_269a2133_hoisted_27, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.trialText), 1)) : _ctx.row && _ctx.row.license ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", DetailModalvue_type_template_id_269a2133_hoisted_28, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createTextVNode"])(Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_LicenseActive')) + " ", 1), _ctx.row.license.valid_until ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])(external_commonjs_vue_commonjs2_vue_root_Vue_["Fragment"], {
+    }, null, 8, ["url", "nonce", "slug"])) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true), _ctx.licenseState ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("div", DetailModalvue_type_template_id_79de5670_hoisted_28, [_ctx.row && _ctx.row.license && _ctx.trialText ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", DetailModalvue_type_template_id_79de5670_hoisted_29, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.trialText), 1)) : _ctx.row && _ctx.row.license ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", DetailModalvue_type_template_id_79de5670_hoisted_30, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createTextVNode"])(Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_LicenseActive')) + " ", 1), _ctx.row.license.valid_until ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])(external_commonjs_vue_commonjs2_vue_root_Vue_["Fragment"], {
       key: 0
-    }, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createTextVNode"])(" · " + Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_LicenseUntil', _ctx.formatDay(_ctx.row.license.valid_until))), 1)], 64)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)])) : _ctx.row && _ctx.row.needsLicense && _ctx.row.trialEndedOn ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", DetailModalvue_type_template_id_269a2133_hoisted_29, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_TrialEnded', _ctx.formatDay(_ctx.row.trialEndedOn))), 1)) : _ctx.row && _ctx.row.needsLicense ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", DetailModalvue_type_template_id_269a2133_hoisted_30, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_NoLicense')), 1)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)])) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)]), _ctx.cta === 'buyhere' && _ctx.trialOffered ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("p", DetailModalvue_type_template_id_269a2133_hoisted_31, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_TrialPitch')), 1)) : _ctx.cta === 'buyhere' && _ctx.trialReasonText ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("p", DetailModalvue_type_template_id_269a2133_hoisted_32, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createTextVNode"])(Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.trialReasonText) + " ", 1), _ctx.trialReasonAccount ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("a", {
+    }, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createTextVNode"])(" · " + Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_LicenseUntil', _ctx.formatDay(_ctx.row.license.valid_until))), 1)], 64)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)])) : _ctx.trial && _ctx.trial.state === 'paused' ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", DetailModalvue_type_template_id_79de5670_hoisted_31, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_TrialPaused')), 1)) : _ctx.row && _ctx.row.needsLicense && _ctx.row.trialEndedOn ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", DetailModalvue_type_template_id_79de5670_hoisted_32, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_TrialEnded', _ctx.formatDay(_ctx.row.trialEndedOn))), 1)) : _ctx.row && _ctx.row.needsLicense ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", DetailModalvue_type_template_id_79de5670_hoisted_33, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_NoLicense')), 1)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)])) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)]), _ctx.trial && _ctx.trialNote ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createBlock"])(_component_TrialNote, {
+      key: 1,
+      row: _ctx.row,
+      trial: _ctx.trial,
+      "account-url": _ctx.accountUrl
+    }, null, 8, ["row", "trial", "account-url"])) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true), _ctx.cta === 'connect' ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("div", DetailModalvue_type_template_id_79de5670_hoisted_34, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("p", null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.connectPitch), 1), _ctx.priceLine ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("p", DetailModalvue_type_template_id_79de5670_hoisted_35, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.priceLine), 1)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true), _ctx.safeStorefrontUrl ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("a", {
+      key: 1,
+      href: _ctx.safeStorefrontUrl,
+      target: "_blank",
+      rel: "noreferrer noopener"
+    }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_ViewInStore')) + " ↗ ", 9, DetailModalvue_type_template_id_79de5670_hoisted_36)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)])) : _ctx.cta === 'buyhere' && _ctx.trialOffered ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("p", DetailModalvue_type_template_id_79de5670_hoisted_37, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_TrialPitch')), 1)) : _ctx.cta === 'buyhere' && _ctx.trialReasonText ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("p", DetailModalvue_type_template_id_79de5670_hoisted_38, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createTextVNode"])(Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.trialReasonText) + " ", 1), _ctx.trialReasonAccount ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("a", {
       key: 0,
       href: _ctx.trialReasonAccount,
       target: "_blank",
       rel: "noreferrer noopener"
-    }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_LicensesAccount')) + " ↗ ", 9, DetailModalvue_type_template_id_269a2133_hoisted_33)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)])) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)])]), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("div", DetailModalvue_type_template_id_269a2133_hoisted_34, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("div", DetailModalvue_type_template_id_269a2133_hoisted_35, [_ctx.longDescription ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("div", {
+    }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_LicensesAccount')) + " ↗ ", 9, DetailModalvue_type_template_id_79de5670_hoisted_39)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)])) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)])]), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("div", DetailModalvue_type_template_id_79de5670_hoisted_40, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("div", DetailModalvue_type_template_id_79de5670_hoisted_41, [_ctx.longDescription ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("div", {
       key: 0,
       innerHTML: _ctx.longDescription
-    }, null, 8, DetailModalvue_type_template_id_269a2133_hoisted_36)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true), _ctx.screenshots.length ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])(external_commonjs_vue_commonjs2_vue_root_Vue_["Fragment"], {
+    }, null, 8, DetailModalvue_type_template_id_79de5670_hoisted_42)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true), _ctx.screenshots.length ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])(external_commonjs_vue_commonjs2_vue_root_Vue_["Fragment"], {
       key: 1
-    }, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("h3", null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_Screenshots')), 1), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("div", DetailModalvue_type_template_id_269a2133_hoisted_37, [(Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(true), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])(external_commonjs_vue_commonjs2_vue_root_Vue_["Fragment"], null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["renderList"])(_ctx.screenshots, (shot, i) => {
+    }, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("h3", null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_Screenshots')), 1), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("div", DetailModalvue_type_template_id_79de5670_hoisted_43, [(Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(true), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])(external_commonjs_vue_commonjs2_vue_root_Vue_["Fragment"], null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["renderList"])(_ctx.screenshots, (shot, i) => {
       return Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("button", {
         key: shot,
         type: "button",
@@ -3643,10 +3903,10 @@ function DetailModalvue_type_template_id_269a2133_render(_ctx, _cache, $props, $
         src: _ctx.proxied(shot),
         onError: _cache[3] || (_cache[3] = (...args) => _ctx.hideImage && _ctx.hideImage(...args)),
         alt: `${_ctx.translate('FeinwerkMarketplaceConnector_Screenshots')} ${i + 1}`
-      }, null, 40, DetailModalvue_type_template_id_269a2133_hoisted_39)], 8, DetailModalvue_type_template_id_269a2133_hoisted_38);
-    }), 128))])], 64)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)]), _ctx.features.length || _ctx.plans.length && !_ctx.ownsLicense ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("div", DetailModalvue_type_template_id_269a2133_hoisted_40, [_ctx.features.length ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])(external_commonjs_vue_commonjs2_vue_root_Vue_["Fragment"], {
+      }, null, 40, DetailModalvue_type_template_id_79de5670_hoisted_45)], 8, DetailModalvue_type_template_id_79de5670_hoisted_44);
+    }), 128))])], 64)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)]), _ctx.features.length || _ctx.plans.length && !_ctx.ownsLicense ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("div", DetailModalvue_type_template_id_79de5670_hoisted_46, [_ctx.features.length ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])(external_commonjs_vue_commonjs2_vue_root_Vue_["Fragment"], {
       key: 0
-    }, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("h3", null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_Features')), 1), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("ul", DetailModalvue_type_template_id_269a2133_hoisted_41, [(Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(true), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])(external_commonjs_vue_commonjs2_vue_root_Vue_["Fragment"], null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["renderList"])(_ctx.features, f => {
+    }, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("h3", null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_Features')), 1), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("ul", DetailModalvue_type_template_id_79de5670_hoisted_47, [(Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(true), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])(external_commonjs_vue_commonjs2_vue_root_Vue_["Fragment"], null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["renderList"])(_ctx.features, f => {
       return Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("li", {
         key: f
       }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(f), 1);
@@ -3665,15 +3925,15 @@ function DetailModalvue_type_template_id_269a2133_render(_ctx, _cache, $props, $
         type: "hidden",
         name: "nonce",
         value: _ctx.nonce
-      }, null, 8, DetailModalvue_type_template_id_269a2133_hoisted_43), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("input", {
+      }, null, 8, DetailModalvue_type_template_id_79de5670_hoisted_49), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("input", {
         type: "hidden",
         name: "slug",
         value: _ctx.slug
-      }, null, 8, _hoisted_44), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("input", {
+      }, null, 8, DetailModalvue_type_template_id_79de5670_hoisted_50), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("input", {
         type: "hidden",
         name: "plan",
         value: plan.id
-      }, null, 8, _hoisted_45), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("button", {
+      }, null, 8, DetailModalvue_type_template_id_79de5670_hoisted_51), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("button", {
         type: "submit",
         class: "fwmc-plan-link fwmc-plan-button",
         disabled: _ctx.planBusy !== null,
@@ -3682,7 +3942,7 @@ function DetailModalvue_type_template_id_269a2133_render(_ctx, _cache, $props, $
         plan: plan,
         buy: "",
         busy: _ctx.planBusy === plan.id
-      }, null, 8, ["plan", "busy"])], 8, _hoisted_46)], 40, DetailModalvue_type_template_id_269a2133_hoisted_42)) : _ctx.safeStorefrontUrl ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("a", {
+      }, null, 8, ["plan", "busy"])], 8, DetailModalvue_type_template_id_79de5670_hoisted_52)], 40, DetailModalvue_type_template_id_79de5670_hoisted_48)) : _ctx.safeStorefrontUrl ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("a", {
         key: 1,
         href: _ctx.safeStorefrontUrl,
         target: "_blank",
@@ -3690,25 +3950,30 @@ function DetailModalvue_type_template_id_269a2133_render(_ctx, _cache, $props, $
         class: "fwmc-plan-link"
       }, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createVNode"])(_component_PlanCard, {
         plan: plan
-      }, null, 8, ["plan"])], 8, _hoisted_47)) : (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createBlock"])(_component_PlanCard, {
+      }, null, 8, ["plan"])], 8, DetailModalvue_type_template_id_79de5670_hoisted_53)) : (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createBlock"])(_component_PlanCard, {
         key: 2,
         plan: plan
       }, null, 8, ["plan"]))], 64);
-    }), 128))], 64)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)])) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)]), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("div", _hoisted_48, [_ctx.plans.length && _ctx.ownsLicense ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("details", _hoisted_49, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("summary", null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_Plans')), 1), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("div", _hoisted_50, [(Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(true), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])(external_commonjs_vue_commonjs2_vue_root_Vue_["Fragment"], null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["renderList"])(_ctx.plans, plan => {
+    }), 128))], 64)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)])) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)]), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("div", _hoisted_54, [_ctx.plans.length && _ctx.ownsLicense ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("details", _hoisted_55, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("summary", null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_Plans')), 1), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("div", _hoisted_56, [(Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(true), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])(external_commonjs_vue_commonjs2_vue_root_Vue_["Fragment"], null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["renderList"])(_ctx.plans, plan => {
       return Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createBlock"])(_component_PlanCard, {
         key: plan.name_en,
         plan: plan
       }, null, 8, ["plan"]);
-    }), 128))])])) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true), _ctx.detail.versions && _ctx.detail.versions.length ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("details", _hoisted_51, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("summary", null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_Versions')), 1), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("div", _hoisted_52, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("table", _hoisted_53, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("tbody", null, [(Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(true), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])(external_commonjs_vue_commonjs2_vue_root_Vue_["Fragment"], null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["renderList"])(_ctx.detail.versions, v => {
+    }), 128))])])) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true), _ctx.connected && _ctx.detail.versions && _ctx.detail.versions.length ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("details", _hoisted_57, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("summary", null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_Versions')), 1), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("div", _hoisted_58, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("table", _hoisted_59, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("tbody", null, [(Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(true), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])(external_commonjs_vue_commonjs2_vue_root_Vue_["Fragment"], null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["renderList"])(_ctx.detail.versions, v => {
       return Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("tr", {
         key: v.version
       }, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("td", null, "v" + Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(v.version), 1), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("td", null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.formatDay(v.released_at)), 1), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("td", null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.channelLabel(v.channel)), 1), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("td", null, [v.matomo_min ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])(external_commonjs_vue_commonjs2_vue_root_Vue_["Fragment"], {
         key: 0
       }, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createTextVNode"])("Matomo ≥ " + Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(v.matomo_min), 1)], 64)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true), v.php_min ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])(external_commonjs_vue_commonjs2_vue_root_Vue_["Fragment"], {
         key: 1
-      }, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createTextVNode"])(" · PHP ≥ " + Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(v.php_min), 1)], 64)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)]), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("td", null, [v.db_warning ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", _hoisted_54, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_DbWarning')), 1)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)])]);
-    }), 128))])])])])) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("div", _hoisted_55, [_ctx.cta === 'install' || _ctx.cta === 'update' ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createBlock"])(_component_InstallForm, {
+      }, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createTextVNode"])(" · PHP ≥ " + Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(v.php_min), 1)], 64)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)]), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("td", null, [v.db_warning ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", _hoisted_60, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_DbWarning')), 1)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)])]);
+    }), 128))])])])])) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("div", _hoisted_61, [_ctx.cta === 'connect' ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createBlock"])(_component_ConnectActions, {
       key: 0,
+      "connect-url": _ctx.connectUrl,
+      nonce: _ctx.nonce,
+      row: _ctx.row
+    }, null, 8, ["connect-url", "nonce", "row"])) : _ctx.cta === 'install' || _ctx.cta === 'update' ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createBlock"])(_component_InstallForm, {
+      key: 1,
       "action-url": _ctx.actionUrl,
       nonce: _ctx.nonce,
       slug: _ctx.slug,
@@ -3719,51 +3984,63 @@ function DetailModalvue_type_template_id_269a2133_render(_ctx, _cache, $props, $
       "db-change": _ctx.row.dbChange || null,
       held: _ctx.cta === 'update' && _ctx.targetHasDbWarning
     }, null, 8, ["action-url", "nonce", "slug", "version", "label", "plugin-name", "is-update", "db-change", "held"])) : _ctx.cta === 'claim' ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createBlock"])(_component_LicenseActions, {
-      key: 1,
+      key: 2,
       kind: "claim",
       url: _ctx.claimUrl,
       nonce: _ctx.nonce,
       slug: _ctx.slug
     }, null, 8, ["url", "nonce", "slug"])) : _ctx.cta === 'buyhere' ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])(external_commonjs_vue_commonjs2_vue_root_Vue_["Fragment"], {
-      key: 2
+      key: 3
     }, [_ctx.trialOffered ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createBlock"])(_component_LicenseActions, {
       key: 0,
       kind: "trial",
       url: _ctx.trialUrl,
       nonce: _ctx.nonce,
-      slug: _ctx.slug
-    }, null, 8, ["url", "nonce", "slug"])) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createVNode"])(_component_LicenseActions, {
+      slug: _ctx.slug,
+      days: _ctx.row.trialDays || 0
+    }, null, 8, ["url", "nonce", "slug", "days"])) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true), _ctx.paused ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("a", {
+      key: 1,
+      class: "btn fwmc-primary",
+      href: _ctx.safeAccountUrl,
+      target: "_blank",
+      rel: "noreferrer noopener"
+    }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_Task_confirm_address')) + " ↗ ", 9, _hoisted_62)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createVNode"])(_component_LicenseActions, {
       kind: "buy",
       url: _ctx.buyUrl,
       nonce: _ctx.nonce,
       slug: _ctx.slug,
-      quiet: _ctx.trialOffered
+      quiet: _ctx.trialOffered || _ctx.paused
     }, null, 8, ["url", "nonce", "slug", "quiet"])], 64)) : _ctx.cta === 'buy' && _ctx.safeStorefrontUrl ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("a", {
-      key: 3,
+      key: 4,
       href: _ctx.safeStorefrontUrl,
       target: "_blank",
       rel: "noreferrer noopener",
       class: "fwmc-buy-link"
-    }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_BuyOnMarketplace')) + " ↗ ", 9, _hoisted_56)) : _ctx.cta === 'dev' ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", {
-      key: 4,
-      class: "fwmc-badge fwmc-status--not_installed",
-      title: _ctx.translate('FeinwerkMarketplaceConnector_DevCheckoutHint')
-    }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_DevCheckout')), 9, _hoisted_57)) : _ctx.cta === 'switching' ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", {
+    }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_BuyOnMarketplace')) + " ↗ ", 9, _hoisted_63)) : _ctx.cta === 'dev' ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", {
       key: 5,
       class: "fwmc-badge fwmc-status--not_installed",
-      title: _ctx.translate('FeinwerkMarketplaceConnector_SwitchingHint')
-    }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_Switching')), 9, _hoisted_58)) : _ctx.cta === 'activate' ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("a", {
+      title: _ctx.translate('FeinwerkMarketplaceConnector_DevCheckoutHint')
+    }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_DevCheckout')), 9, _hoisted_64)) : _ctx.cta === 'switching' ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", {
       key: 6,
+      class: "fwmc-badge fwmc-status--not_installed",
+      title: _ctx.translate('FeinwerkMarketplaceConnector_SwitchingHint')
+    }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_Switching')), 9, _hoisted_65)) : _ctx.cta === 'activate' ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("a", {
+      key: 7,
       class: "btn fwmc-primary",
       href: _ctx.activateHref,
       title: _ctx.translate('FeinwerkMarketplaceConnector_StatusInactiveHint')
-    }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_Activate')), 9, _hoisted_59)) : _ctx.cta === 'current' ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", _hoisted_60, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_StatusCurrent')), 1)) : (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", _hoisted_61, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_NoVersionYet')), 1)), _ctx.buyDuringTrial ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createBlock"])(_component_LicenseActions, {
-      key: 9,
+    }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_Activate')), 9, _hoisted_66)) : _ctx.cta === 'current' && _ctx.row.openUrl ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("a", {
+      key: 8,
+      class: "btn fwmc-primary",
+      href: _ctx.row.openUrl
+    }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_OpenPlugin')), 9, _hoisted_67)) : _ctx.cta === 'current' ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", _hoisted_68, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.translate('FeinwerkMarketplaceConnector_StatusCurrent')), 1)) : (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("span", _hoisted_69, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.noVersionText), 1)), _ctx.buyDuringTrial ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createBlock"])(_component_LicenseActions, {
+      key: 11,
       kind: "buy",
+      quiet: "",
       url: _ctx.buyUrl,
       nonce: _ctx.nonce,
       slug: _ctx.slug
-    }, null, 8, ["url", "nonce", "slug"])) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)]), _ctx.slug ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createBlock"])(_component_BugReportForm, {
+    }, null, 8, ["url", "nonce", "slug"])) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)]), _ctx.slug && _ctx.connected ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createBlock"])(_component_BugReportForm, {
       key: 2,
       slug: _ctx.slug,
       nonce: _ctx.nonce
@@ -3781,11 +4058,11 @@ function DetailModalvue_type_template_id_269a2133_render(_ctx, _cache, $props, $
     }, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("img", {
       src: _ctx.proxied(_ctx.lightbox),
       alt: _ctx.translate('FeinwerkMarketplaceConnector_Screenshots')
-    }, null, 8, _hoisted_63)], 40, _hoisted_62)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)]))], 64)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)])]),
+    }, null, 8, _hoisted_71)], 40, _hoisted_70)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)]))], 64)) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)])]),
     _: 1
   }, 8, ["modelValue"]);
 }
-// CONCATENATED MODULE: ./plugins/FeinwerkMarketplaceConnector/vue/src/DetailModal/DetailModal.vue?vue&type=template&id=269a2133
+// CONCATENATED MODULE: ./plugins/FeinwerkMarketplaceConnector/vue/src/DetailModal/DetailModal.vue?vue&type=template&id=79de5670
 
 // CONCATENATED MODULE: ./node_modules/@vue/cli-plugin-babel/node_modules/cache-loader/dist/cjs.js??ref--13-0!./node_modules/@vue/cli-plugin-babel/node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib!./node_modules/@vue/cli-service/node_modules/vue-loader-v16/dist/templateLoader.js??ref--6!./node_modules/@vue/cli-service/node_modules/cache-loader/dist/cjs.js??ref--1-0!./node_modules/@vue/cli-service/node_modules/vue-loader-v16/dist??ref--1-1!./plugins/FeinwerkMarketplaceConnector/vue/src/BugReportForm/BugReportForm.vue?vue&type=template&id=f4751b58
 
@@ -3979,6 +4256,96 @@ const TYPES = ['image/png', 'image/jpeg', 'image/webp'];
 BugReportFormvue_type_script_lang_ts.render = BugReportFormvue_type_template_id_f4751b58_render
 
 /* harmony default export */ var BugReportForm = (BugReportFormvue_type_script_lang_ts);
+// CONCATENATED MODULE: ./node_modules/@vue/cli-plugin-babel/node_modules/cache-loader/dist/cjs.js??ref--13-0!./node_modules/@vue/cli-plugin-babel/node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib!./node_modules/@vue/cli-service/node_modules/vue-loader-v16/dist/templateLoader.js??ref--6!./node_modules/@vue/cli-service/node_modules/cache-loader/dist/cjs.js??ref--1-0!./node_modules/@vue/cli-service/node_modules/vue-loader-v16/dist??ref--1-1!./plugins/FeinwerkMarketplaceConnector/vue/src/ConnectActions/ConnectActions.vue?vue&type=template&id=e874275a
+
+const ConnectActionsvue_type_template_id_e874275a_hoisted_1 = ["action"];
+const ConnectActionsvue_type_template_id_e874275a_hoisted_2 = ["value"];
+const ConnectActionsvue_type_template_id_e874275a_hoisted_3 = ["value"];
+const ConnectActionsvue_type_template_id_e874275a_hoisted_4 = ["value"];
+const ConnectActionsvue_type_template_id_e874275a_hoisted_5 = ["disabled", "aria-busy"];
+function ConnectActionsvue_type_template_id_e874275a_render(_ctx, _cache, $props, $setup, $data, $options) {
+  return Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("form", {
+    method: "post",
+    action: _ctx.connectUrl,
+    class: "fwmc-license-action",
+    onSubmit: _cache[0] || (_cache[0] = (...args) => _ctx.onSubmit && _ctx.onSubmit(...args))
+  }, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("input", {
+    type: "hidden",
+    name: "nonce",
+    value: _ctx.nonce
+  }, null, 8, ConnectActionsvue_type_template_id_e874275a_hoisted_2), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("input", {
+    type: "hidden",
+    name: "intent",
+    value: _ctx.trial ? 'trial' : 'open'
+  }, null, 8, ConnectActionsvue_type_template_id_e874275a_hoisted_3), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("input", {
+    type: "hidden",
+    name: "plugin",
+    value: _ctx.row.slug
+  }, null, 8, ConnectActionsvue_type_template_id_e874275a_hoisted_4), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("button", {
+    type: "submit",
+    class: "btn fwmc-primary",
+    disabled: _ctx.busy,
+    "aria-busy": _ctx.busy
+  }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.busy ? _ctx.translate('FeinwerkMarketplaceConnector_Working') : _ctx.label), 9, ConnectActionsvue_type_template_id_e874275a_hoisted_5)], 40, ConnectActionsvue_type_template_id_e874275a_hoisted_1);
+}
+// CONCATENATED MODULE: ./plugins/FeinwerkMarketplaceConnector/vue/src/ConnectActions/ConnectActions.vue?vue&type=template&id=e874275a
+
+// CONCATENATED MODULE: ./node_modules/@vue/cli-plugin-typescript/node_modules/cache-loader/dist/cjs.js??ref--15-0!./node_modules/babel-loader/lib!./node_modules/@vue/cli-plugin-typescript/node_modules/ts-loader??ref--15-2!./node_modules/@vue/cli-service/node_modules/cache-loader/dist/cjs.js??ref--1-0!./node_modules/@vue/cli-service/node_modules/vue-loader-v16/dist??ref--1-1!./plugins/FeinwerkMarketplaceConnector/vue/src/ConnectActions/ConnectActions.vue?vue&type=script&lang=ts
+
+
+
+/* harmony default export */ var ConnectActionsvue_type_script_lang_ts = (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["defineComponent"])({
+  props: {
+    connectUrl: {
+      type: String,
+      required: true
+    },
+    nonce: {
+      type: String,
+      required: true
+    },
+    row: {
+      type: Object,
+      required: true
+    }
+  },
+  data() {
+    return {
+      busy: false
+    };
+  },
+  computed: {
+    // Installed already: connecting is all there is to do, the window then knows its licence.
+    trial() {
+      return !!this.row.trialDays && this.row.status === 'not_installed';
+    },
+    label() {
+      if (this.trial) {
+        return Object(external_CoreHome_["translate"])('FeinwerkMarketplaceConnector_TrialStartDays', String(this.row.trialDays));
+      }
+      return Object(external_CoreHome_["translate"])('FeinwerkMarketplaceConnector_ConnectButton');
+    }
+  },
+  methods: {
+    translate: external_CoreHome_["translate"],
+    onSubmit(event) {
+      if (this.busy || !claimSubmit()) {
+        event.preventDefault();
+        return;
+      }
+      this.busy = true;
+    }
+  }
+}));
+// CONCATENATED MODULE: ./plugins/FeinwerkMarketplaceConnector/vue/src/ConnectActions/ConnectActions.vue?vue&type=script&lang=ts
+ 
+// CONCATENATED MODULE: ./plugins/FeinwerkMarketplaceConnector/vue/src/ConnectActions/ConnectActions.vue
+
+
+
+ConnectActionsvue_type_script_lang_ts.render = ConnectActionsvue_type_template_id_e874275a_render
+
+/* harmony default export */ var ConnectActions = (ConnectActionsvue_type_script_lang_ts);
 // CONCATENATED MODULE: ./node_modules/@vue/cli-plugin-babel/node_modules/cache-loader/dist/cjs.js??ref--13-0!./node_modules/@vue/cli-plugin-babel/node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib!./node_modules/@vue/cli-service/node_modules/vue-loader-v16/dist/templateLoader.js??ref--6!./node_modules/@vue/cli-service/node_modules/cache-loader/dist/cjs.js??ref--1-0!./node_modules/@vue/cli-service/node_modules/vue-loader-v16/dist??ref--1-1!./plugins/FeinwerkMarketplaceConnector/vue/src/PlanCard/PlanCard.vue?vue&type=template&id=e0a948f8
 
 const PlanCardvue_type_template_id_e0a948f8_hoisted_1 = {
@@ -4090,13 +4457,18 @@ PlanCardvue_type_script_lang_ts.render = PlanCardvue_type_template_id_e0a948f8_r
 
 
 
+
+
+
 /* harmony default export */ var DetailModalvue_type_script_lang_ts = (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["defineComponent"])({
   components: {
     MatomoDialog: external_CoreHome_["MatomoDialog"],
     BugReportForm: BugReportForm,
+    ConnectActions: ConnectActions,
     InstallForm: InstallForm,
     LicenseActions: LicenseActions,
-    PlanCard: PlanCard
+    PlanCard: PlanCard,
+    TrialNote: TrialNote
   },
   // Forms in this window tell the server to reopen it after their action (actionContext.ts).
   provide: {
@@ -4113,7 +4485,7 @@ PlanCardvue_type_script_lang_ts.render = PlanCardvue_type_template_id_e0a948f8_r
       default: () => []
     }
   },
-  emits: ['close'],
+  emits: ['close', 'outdated'],
   props: {
     slug: {
       type: String,
@@ -4127,6 +4499,11 @@ PlanCardvue_type_script_lang_ts.render = PlanCardvue_type_template_id_e0a948f8_r
     connectUrl: {
       type: String,
       default: ''
+    },
+    // false: no instance token yet, the window shows the public details and connects.
+    connected: {
+      type: Boolean,
+      default: true
     },
     accountUrl: {
       type: String,
@@ -4261,8 +4638,10 @@ PlanCardvue_type_script_lang_ts.render = PlanCardvue_type_template_id_e0a948f8_r
       } = this;
       return !!row && (!!row.license || !!row.needsLicense);
     },
+    // Without a connection the store cannot know this Matomo's build: no version then.
     latestVersionInfo() {
       var _this$detail6;
+      if (!this.connected) return null;
       return (((_this$detail6 = this.detail) === null || _this$detail6 === void 0 ? void 0 : _this$detail6.versions) || [])[0] || null;
     },
     targetHasDbWarning() {
@@ -4303,29 +4682,62 @@ PlanCardvue_type_script_lang_ts.render = PlanCardvue_type_template_id_e0a948f8_r
       const key = {
         email_unverified: 'TrialReasonEmailUnverified',
         no_account: 'TrialReasonNoAccount',
-        trial_used: 'TrialReasonUsed'
+        trial_used: 'TrialReasonUsed',
+        test_instance: 'TrialReasonTestInstance'
       }[String(((_this$detail8 = this.detail) === null || _this$detail8 === void 0 ? void 0 : _this$detail8.trial_unavailable_reason) || '')];
-      return key ? Object(external_CoreHome_["translate"])(`FeinwerkMarketplaceConnector_${key}`) : '';
+      // A trial that ran here says more itself (TrialNote).
+      return key && !this.trialNote ? Object(external_CoreHome_["translate"])(`FeinwerkMarketplaceConnector_${key}`) : '';
+    },
+    // Paused until the address is confirmed: that is free, so it is the button, not buying.
+    paused() {
+      var _this$trial;
+      return ((_this$trial = this.trial) === null || _this$trial === void 0 ? void 0 : _this$trial.state) === 'paused' && this.safeAccountUrl !== '';
+    },
+    safeAccountUrl() {
+      return /^https?:\/\//i.test(this.accountUrl) ? this.accountUrl : '';
+    },
+    // Without the plan cards (a store without public details) the price of the list.
+    priceLine() {
+      var _this$row2;
+      const price = this.plans.length ? '' : priceFromText((_this$row2 = this.row) === null || _this$row2 === void 0 ? void 0 : _this$row2.priceFrom);
+      return price ? Object(external_CoreHome_["translate"])('FeinwerkMarketplaceConnector_TrialPrice', price) : '';
+    },
+    // Nothing pauses where the plugin was never installed: after such a trial the reason line
+    // says that it is over.
+    trialNote() {
+      var _this$row3;
+      return !!this.trial && (this.trial.state !== 'ended' || !!((_this$row3 = this.row) !== null && _this$row3 !== void 0 && _this$row3.installedVersion));
+    },
+    // The trial of this plugin: the page's row, or running on when the window already knows that
+    // the address is confirmed.
+    trial() {
+      var _this$row4, _this$detail9;
+      const trial = ((_this$row4 = this.row) === null || _this$row4 === void 0 ? void 0 : _this$row4.trial) || null;
+      const license = this.stale ? null : (_this$detail9 = this.detail) === null || _this$detail9 === void 0 ? void 0 : _this$detail9.license;
+      return trial && trial.confirmBy && license && license.status === 'active' && !license.confirm_by ? Object.assign(Object.assign({}, trial), {}, {
+        state: 'running',
+        confirmBy: null
+      }) : trial;
     },
     trialReasonAccount() {
-      var _this$detail9;
-      return ((_this$detail9 = this.detail) === null || _this$detail9 === void 0 ? void 0 : _this$detail9.trial_unavailable_reason) === 'email_unverified' && /^https?:\/\//i.test(this.accountUrl) ? this.accountUrl : '';
+      var _this$detail10;
+      return ((_this$detail10 = this.detail) === null || _this$detail10 === void 0 ? void 0 : _this$detail10.trial_unavailable_reason) === 'email_unverified' && /^https?:\/\//i.test(this.accountUrl) ? this.accountUrl : '';
     },
     // The store offers a free trial of this plugin here. The window's own answer may be newer than
     // the page's row (in WordPress the row decides: it knows what installs there).
     trialOffered() {
-      var _this$detail10;
+      var _this$detail11;
       const {
         wordpress
       } = this;
-      const fresh = !wordpress && !this.stale && ((_this$detail10 = this.detail) === null || _this$detail10 === void 0 ? void 0 : _this$detail10.trial_available) === true;
+      const fresh = !wordpress && !this.stale && ((_this$detail11 = this.detail) === null || _this$detail11 === void 0 ? void 0 : _this$detail11.trial_available) === true;
       return !!(this.row && this.trialUrl && (this.row.trialAvailable || fresh));
     },
     // A bought licence is active (a row carries only an active one, UpdateMapper): the plans
     // are information only.
     ownsLicense() {
-      var _this$row2;
-      const license = (_this$row2 = this.row) === null || _this$row2 === void 0 ? void 0 : _this$row2.license;
+      var _this$row5;
+      const license = (_this$row5 = this.row) === null || _this$row5 === void 0 ? void 0 : _this$row5.license;
       return !!license && !trialRunning(license);
     },
     buyDuringTrial() {
@@ -4338,7 +4750,8 @@ PlanCardvue_type_script_lang_ts.render = PlanCardvue_type_template_id_e0a948f8_r
       const {
         row
       } = this;
-      if (!row || !row.latestVersion) return 'none';
+      if (!row || !row.latestVersion || row.availableHere === false) return 'none';
+      if (!this.connected) return 'connect';
       if (row.devCheckout && row.status !== 'not_installed') return row.status === 'update_available' ? 'dev' : 'current';
       if (row.switching) return 'switching';
       if (this.licensingAvailable && row.licenseClaimable) return 'claim';
@@ -4347,6 +4760,22 @@ PlanCardvue_type_script_lang_ts.render = PlanCardvue_type_template_id_e0a948f8_r
       if (row.status === 'update_available') return 'update';
       if (row.inactive && this.activateUrl) return 'activate';
       return 'current';
+    },
+    noVersionText() {
+      return Object(external_CoreHome_["translate"])(this.row && this.row.latestVersion && this.row.availableHere === false ? 'FeinwerkMarketplaceConnector_NotAvailableHere' : 'FeinwerkMarketplaceConnector_NoVersionYet');
+    },
+    // What the connect button leads to, said before the click.
+    connectPitch() {
+      const {
+        row
+      } = this;
+      let key = (row === null || row === void 0 ? void 0 : row.tier) === 'free' ? 'ConnectPitchFree' : 'ConnectPitchPaid';
+      if (row && row.status !== 'not_installed') {
+        key = 'ConnectIntro';
+      } else if (row !== null && row !== void 0 && row.trialDays) {
+        key = 'ConnectPitchTrial';
+      }
+      return Object(external_CoreHome_["translate"])(`FeinwerkMarketplaceConnector_${key}`);
     },
     activateHref() {
       return activateLink(this.activateUrl, this.slug || '');
@@ -4357,8 +4786,8 @@ PlanCardvue_type_script_lang_ts.render = PlanCardvue_type_template_id_e0a948f8_r
     // Marketplace-controlled URL: only bind it as an href when it's http(s), so a
     // crafted storefront_url can't smuggle a javascript: URI into the DOM.
     safeStorefrontUrl() {
-      var _this$detail11;
-      const u = ((_this$detail11 = this.detail) === null || _this$detail11 === void 0 ? void 0 : _this$detail11.storefront_url) || '';
+      var _this$detail12;
+      const u = ((_this$detail12 = this.detail) === null || _this$detail12 === void 0 ? void 0 : _this$detail12.storefront_url) || '';
       return /^https?:\/\//i.test(u) ? u : null;
     }
   },
@@ -4398,6 +4827,7 @@ PlanCardvue_type_script_lang_ts.render = PlanCardvue_type_template_id_e0a948f8_r
           this.stale = !!payload.stale;
           this.errorKind = payload.errorKind || null;
           this.showTop();
+          this.checkRow();
         } else {
           this.errorMessage = payload.error || '';
         }
@@ -4409,14 +4839,23 @@ PlanCardvue_type_script_lang_ts.render = PlanCardvue_type_template_id_e0a948f8_r
         if (seq === this.requestSeq) this.loading = false;
       }
     },
+    // The store knows a licence the page's row lacks (a trial that goes on, a purchase elsewhere):
+    // the page loads again with this window, so that its buttons fit.
+    checkRow() {
+      var _this$detail13;
+      if (this.connected && !this.stale && this.row && !this.row.license && ((_this$detail13 = this.detail) === null || _this$detail13 === void 0 || (_this$detail13 = _this$detail13.license) === null || _this$detail13 === void 0 ? void 0 : _this$detail13.status) === 'active') {
+        this.$emit('outdated', this.slug);
+      }
+    },
     // Back from the customer account, where the e-mail address was to be confirmed: ask the store
     // again, so that the free trial shows without reloading the page.
     async recheckTrial() {
-      var _this$detail12;
+      var _this$detail14, _this$detail15;
       const {
         slug
       } = this;
-      if (!slug || this.loading || this.internetOff || Date.now() - this.trialCheckedAt < 10000 || ((_this$detail12 = this.detail) === null || _this$detail12 === void 0 ? void 0 : _this$detail12.trial_unavailable_reason) !== 'email_unverified') {
+      const waiting = ((_this$detail14 = this.detail) === null || _this$detail14 === void 0 ? void 0 : _this$detail14.trial_unavailable_reason) === 'email_unverified' || !!((_this$detail15 = this.detail) !== null && _this$detail15 !== void 0 && (_this$detail15 = _this$detail15.license) !== null && _this$detail15 !== void 0 && _this$detail15.confirm_by);
+      if (!slug || !waiting || this.loading || this.internetOff || Date.now() - this.trialCheckedAt < 10000) {
         return;
       }
       this.trialCheckedAt = Date.now();
@@ -4433,6 +4872,7 @@ PlanCardvue_type_script_lang_ts.render = PlanCardvue_type_template_id_e0a948f8_r
           this.detail = payload.data;
           this.stale = false;
           this.errorKind = null;
+          this.checkRow();
         }
       } catch (e) {
         // offline or logged out: the window stays as it is
@@ -4547,7 +4987,7 @@ PlanCardvue_type_script_lang_ts.render = PlanCardvue_type_template_id_e0a948f8_r
 
 
 
-DetailModalvue_type_script_lang_ts.render = DetailModalvue_type_template_id_269a2133_render
+DetailModalvue_type_script_lang_ts.render = DetailModalvue_type_template_id_79de5670_render
 
 /* harmony default export */ var DetailModal = (DetailModalvue_type_script_lang_ts);
 // CONCATENATED MODULE: ./node_modules/@vue/cli-plugin-babel/node_modules/cache-loader/dist/cjs.js??ref--13-0!./node_modules/@vue/cli-plugin-babel/node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib!./node_modules/@vue/cli-service/node_modules/vue-loader-v16/dist/templateLoader.js??ref--6!./node_modules/@vue/cli-service/node_modules/cache-loader/dist/cjs.js??ref--1-0!./node_modules/@vue/cli-service/node_modules/vue-loader-v16/dist??ref--1-1!./plugins/FeinwerkMarketplaceConnector/vue/src/FeedbackBar/FeedbackBar.vue?vue&type=template&id=293f4b0b
@@ -5090,7 +5530,7 @@ FeedbackBarvue_type_script_lang_ts.render = FeedbackBarvue_type_template_id_293f
         // no history API: the window still opens
       }
     },
-    // Without a connection the plugin window has no data: the card opens the store page.
+    // Matomo for WordPress without a connection: the card opens the store page.
     openStorePage(slug) {
       const row = this.rows.find(r => r.slug === slug);
       if (row && typeof row.url === 'string' && /^https?:\/\//.test(row.url)) {
@@ -5180,6 +5620,19 @@ FeedbackBarvue_type_script_lang_ts.render = FeedbackBarvue_type_template_id_293f
     },
     reload() {
       window.location.reload();
+    },
+    // The window learned something the page's rows do not know: load the page with it open. A
+    // form just sent brings a new page anyway; a bug report being written is never thrown away,
+    // the page's note offers to load it again then.
+    reopen(slug) {
+      if (submitted()) return;
+      if (document.querySelector('.fwmc-bugreport-form') || !this.mayReload()) {
+        this.stateChanged = true;
+        return;
+      }
+      const url = new URL(window.location.href);
+      url.searchParams.set('fwmc_open', slug);
+      window.location.replace(url.toString());
     },
     // After an action the address carries fwmc_open (and old links fwmc_tab): drop them, so a
     // reload does not reopen the window. The tab is the page's own action since 5.1.0.

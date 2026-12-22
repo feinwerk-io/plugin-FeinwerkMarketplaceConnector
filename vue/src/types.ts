@@ -12,6 +12,14 @@ export interface DbChange {
   heavy?: boolean;
 }
 
+// A free trial here (Core/TrialState): ends is the last day of the whole trial, confirmBy the day
+// the customer has to confirm the account's address by (null once done).
+export interface Trial {
+  state: string;
+  ends: string;
+  confirmBy: string|null;
+}
+
 export interface PluginRow {
   slug: string;
   displayName: string;
@@ -31,6 +39,14 @@ export interface PluginRow {
   beta?: boolean;
   trialAvailable?: boolean;
   trialEndedOn?: string|null;
+  trialDays?: number|null;
+  trial?: Trial|null;
+  trialPauses?: string|null;
+  priceFrom?: { amount_eur: string, interval: string, vat_rate?: number }|null;
+  // the plugin's first screen, when it is installed and switched on
+  openUrl?: string|null;
+  // without a connection: the store has a build for this Matomo
+  availableHere?: boolean;
 }
 
 export interface ActionItem {

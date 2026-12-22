@@ -64,17 +64,20 @@ with Feinwerk account", or the instance token under General settings) or click "
 plugins first.
 
 When you click "Show Feinwerk plugins" (no account needed): a request for the public list of Feinwerk plugins with the
-interface language, and the plugin images afterwards. No instance token and no data about your websites or users.
+interface language, and the plugin images afterwards. When you then open a plugin: a request for its public description,
+with the plugin's name and the interface language. No instance token and no data about your websites or users.
 
 When you click "Connect with Feinwerk account", your browser opens plugins.feinwerk.io with the address of this Matomo,
-the interface language and whether the connector came from the Matomo Marketplace or from the Feinwerk store.
+the interface language and whether the connector came from the Matomo Marketplace or from the Feinwerk store. When you
+click "Try it free" there, also the plugin's name and whether this is Matomo 5 or 6.
 
 Once connected, the connector talks to plugins.feinwerk.io:
 
 - **Once a day**, to check for updates and licenses: the instance token, the Matomo and PHP version, the address of this
   Matomo, the number of Matomo users (for license seats) and the installed Feinwerk plugins with their versions.
 - **Every hour for up to 30 days after a free trial ended**, to fetch the plugin list again: the instance token, the
-  Matomo and PHP version. A license bought on the store website then reaches your plugins within an hour.
+  Matomo and PHP version. A license bought on the store website then reaches your plugins within an hour. The same while
+  a free trial waits for you to confirm the e-mail address of your account, then also when you come back to the screen.
 - **When you use the Feinwerk Plugins screen or its console commands** (open it, refresh the list, open a plugin,
   install, update, use or buy a license, start a free trial): the instance token, the Matomo and PHP version and the
   plugin concerned.

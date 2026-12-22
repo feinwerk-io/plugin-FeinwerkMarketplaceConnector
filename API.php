@@ -42,7 +42,7 @@ class API extends \Piwik\Plugin\API
      * before the instance is connected. API requests cut lists at 100 rows unless they pass filter_limit (-1: all)
      * and filter_offset.
      *
-     * @return list<array{plugin: string, name: string, tier: string, installed: ?string, latest: ?string, status: string, activated: bool, developmentCheckout: bool, switchPending: bool, beta: bool, needsLicense: bool, license: ?array, trialEndedOn: ?string, licenseClaimable: bool, trialAvailable: bool, databaseUpdate: bool, databaseChange: ?array, heldBack: bool}>
+     * @return list<array{plugin: string, name: string, tier: string, installed: ?string, latest: ?string, status: string, activated: bool, developmentCheckout: bool, switchPending: bool, beta: bool, needsLicense: bool, license: ?array, trialEndedOn: ?string, trial: ?array, licenseClaimable: bool, trialAvailable: bool, databaseUpdate: bool, databaseChange: ?array, heldBack: bool}>
      *     plugin: technical name; name: display name; tier: free or paid; installed: installed version, null when not
      *     installed; latest: the newest version for this Matomo, null when there is none; status: installed,
      *     update_available or not_installed; activated: installed and switched on; developmentCheckout: a git checkout
@@ -50,8 +50,11 @@ class API extends \Piwik\Plugin\API
      *     installs this plugin's build; beta: the latest version is a beta; needsLicense: the plugin needs a licence
      *     this Matomo does not have; license: the store's licence as sent (status, valid_until as YYYY-MM-DD or ISO
      *     8601, trial), null without an active licence; trialEndedOn: the day a free trial ended (YYYY-MM-DD), else
-     *     null; licenseClaimable: a free seat of the customer's licence can be assigned; trialAvailable: a free trial
-     *     can be started; databaseUpdate: installing the latest version changes the database; databaseChange: what
+     *     null; trial: the free trial of the plugin here, null without one (state: running, paused until the
+     *     e-mail address of the customer account is confirmed, or ended; ends: the last day of the whole trial;
+     *     confirmBy: the day the address has to be confirmed by, else null; days as YYYY-MM-DD); licenseClaimable: a
+     *     free seat of the customer's licence can be assigned; trialAvailable: a free trial can be started;
+     *     databaseUpdate: installing the latest version changes the database; databaseChange: what
      *     changes, null for nothing (updateFiles: versions of the update files Matomo runs; newColumns and
      *     changedColumns: columns of Matomo's raw data tables, "log_visit.column"; rawDataTables: Matomo's raw data
      *     tables change, false when only the plugin's own tables do); heldBack: the automatic update waits for a click
@@ -74,11 +77,13 @@ class API extends \Piwik\Plugin\API
      *     kind: connection_auth (the store rejects the token), connection_offline (the store did not answer),
      *     db_update (Matomo has a database update of Feinwerk plugins pending, components names them), switch_pending
      *     (the switch after a Matomo major update is not finished), license_missing (an installed plugin has no
-     *     licence), db_held (an automatic update waits for a click because of a database change), self_update (a new
+     *     licence), trial_ended (the free trial of an installed plugin is over), trial_paused (it waits until the
+     *     e-mail address of the customer account is confirmed), trial_confirm (the address has to be confirmed by
+     *     date, else the trial pauses), db_held (an automatic update waits for a click because of a database change), self_update (a new
      *     connector version), update (a plugin update), trial_ending (a free trial ends within 7 days),
      *     license_expiring (a licence ends within 30 days), license_claimable (a licence seat can be assigned);
-     *     severity: warning or info; slug: the plugin concerned, else null; date: the end day of a trial or licence
-     *     (YYYY-MM-DD), else null; components: Matomo's pending components for db_update, else empty.
+     *     severity: warning or info; slug: the plugin concerned, else null; date: the end day of a trial or licence,
+     *     for trial_confirm the last day to confirm (YYYY-MM-DD), else null; components: Matomo's pending components for db_update, else empty.
      */
     public function getTasks(): array
     {

@@ -5,6 +5,7 @@ namespace Piwik\Plugins\FeinwerkMarketplaceConnector;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\Dto\CachedPlugins;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\Dto\PluginStatusRow;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\MarketplaceEndpoint;
+use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\TrialState;
 
 /**
  * Shared parts of the console commands in Commands/ (5.4.0): the hints, the plugin list and why a plugin cannot be
@@ -84,7 +85,7 @@ final class ConsoleSupport
             $row->switching => 'switch pending: the connector installs its build for this Matomo version itself',
             $row->status === PluginStatusRow::STATUS_INSTALLED => 'up to date ('.$row->installedVersion.')',
             $row->latestVersion === null => 'no build for this Matomo version',
-            $row->needsLicense && $row->license === null => self::needsLicense(),
+            $row->needsLicense && $row->license === null => self::needsLicense($row),
             default => null,
         };
     }
@@ -96,13 +97,17 @@ final class ConsoleSupport
             $row->status !== PluginStatusRow::STATUS_NOT_INSTALLED => 'already installed ('.$row->installedVersion.'), update it with '
                 .ConsoleCommand::of('feinwerkmarketplaceconnector:update '.$row->slug),
             $row->latestVersion === null => 'no build for this Matomo version yet',
-            $row->needsLicense && $row->license === null => self::needsLicense(),
+            $row->needsLicense && $row->license === null => self::needsLicense($row),
             default => null,
         };
     }
 
-    public static function needsLicense(): string
+    public static function needsLicense(?PluginStatusRow $row = null): string
     {
+        if (($row->trial['state'] ?? null) === TrialState::PAUSED) {
+            return 'its free trial is paused: confirm the e-mail address of your Feinwerk customer account, then it continues until '.$row->trial['ends'];
+        }
+
         return 'needs a license for this Matomo: use an existing one or buy one under Administration › Feinwerk Plugins › Licenses';
     }
 

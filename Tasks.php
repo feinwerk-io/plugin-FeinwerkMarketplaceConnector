@@ -10,7 +10,9 @@ use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\ZipFiles;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\MarketplaceCache;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\MarketplaceApiClient;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\MatomoMajor;
+use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\PluginDetailCache;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\SwapSchedule;
+use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\TrialState;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Http\OptionCacheStore;
 use Piwik\SettingsPiwik;
 use Piwik\Version;
@@ -43,16 +45,21 @@ class Tasks extends \Piwik\Plugin\Tasks
             $url = MarketplaceClientFactory::url();
             $token = (string) $settings->instanceToken->getValue();
             $now = self::$now ?? time();
-            if ($url === '' || $token === '' || ! InternetFeatures::enabled() || ! Licensing::trialEndedWithin(self::ENDED_TRIAL_WINDOW, $now)) {
+            if ($url === '' || $token === '' || ! InternetFeatures::enabled()) {
                 return;
             }
             $cache = new MarketplaceCache(MarketplaceClientFactory::make($url, $token), new OptionCacheStore());
+            // Also while a trial waits for the confirmed address of a new account: it goes on within the hour then.
+            if (! Licensing::trialEndedWithin(self::ENDED_TRIAL_WINDOW, $now) && ! TrialState::waits($cache->cached()->plugins, $now)) {
+                return;
+            }
             $fetchedAt = $cache->cached()->fetchedAt;
             if ($fetchedAt !== null && $now - $fetchedAt < 3300) {
                 return;   // fetched within the hour (daily task, Refresh or a click)
             }
             $refreshed = $cache->refresh();   // never throws; a failure stays in the cache with its kind
             if ($refreshed->error === null) {
+                self::outdateWindows($url, $token);
                 Licensing::sync($refreshed->plugins);
             } else {
                 MarketplaceLog::failure('the hourly list refresh after an ended trial', new \RuntimeException($refreshed->error));
@@ -60,6 +67,12 @@ class Tasks extends \Piwik\Plugin\Tasks
         } catch (\Throwable $e) {
             MarketplaceLog::failure('the hourly list refresh after an ended trial', $e);
         }
+    }
+
+    /** With a fresh list the plugin windows ask the store again, so that a window never knows less than its row. Never throws. */
+    private static function outdateWindows(string $url, string $token): void
+    {
+        (new PluginDetailCache(MarketplaceClientFactory::make($url, $token), new OptionCacheStore()))->invalidateAll();
     }
 
     /** Finish a Matomo major change: retry hourly for a day, then daily, until every plugin is switched. */
@@ -102,6 +115,9 @@ class Tasks extends \Piwik\Plugin\Tasks
             // Warm the persistent cache so the admin screen stays instant and current.
             $refreshed = (new MarketplaceCache($client, new OptionCacheStore()))->refresh();
             $available = $refreshed->plugins;
+            if ($refreshed->error === null) {
+                self::outdateWindows($url, $token);
+            }
             // Trial ends the paid plugins ask about (Licensing): remembered while the list still shows them.
             Licensing::sync($available);
             // Matomo for WordPress: the updates of the plugins installed in WordPress go into WordPress's own list.

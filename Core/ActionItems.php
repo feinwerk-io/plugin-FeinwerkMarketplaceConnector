@@ -57,8 +57,17 @@ final class ActionItems
             $updatable = $row->status === PluginStatusRow::STATUS_UPDATE_AVAILABLE && ! $row->devCheckout && ! $row->switching
                 && ! ($row->needsLicense && $row->license === null);
 
+            $trialState = $row->trial['state'] ?? null;
+            $confirmBy = $row->license !== null ? ($row->trial['confirmBy'] ?? null) : null;
             if ($installed && $row->needsLicense && ! $row->devCheckout) {
-                $warnings[] = self::item('license_missing', self::WARNING, $row->slug);
+                // After a trial the task says what happened instead of "no valid license".
+                $warnings[] = match ($trialState) {
+                    TrialState::PAUSED => self::item('trial_paused', self::WARNING, $row->slug, $row->trial['ends']),
+                    TrialState::ENDED => self::item('trial_ended', self::WARNING, $row->slug, $row->trial['ends']),
+                    default => self::item('license_missing', self::WARNING, $row->slug),
+                };
+            } elseif ($confirmBy !== null && $confirmBy >= $today) {
+                $warnings[] = self::item('trial_confirm', self::WARNING, $row->slug, $confirmBy);
             }
             if ($updatable && in_array($row->slug, $dbHeld, true)) {
                 $warnings[] = self::item('db_held', self::WARNING, $row->slug);
@@ -68,9 +77,9 @@ final class ActionItems
                 $updates[] = self::item('update', self::INFO, $row->slug);
             }
 
-            $until = is_array($row->license) && is_string($row->license['valid_until'] ?? null) ? substr($row->license['valid_until'], 0, 10) : null;
             $trial = is_array($row->license) && ($row->license['trial'] ?? false) === true;
-            if ($until !== null && preg_match('/^\d{4}-\d{2}-\d{2}$/', $until) === 1 && $until >= $today
+            $until = is_array($row->license) && is_string($row->license['valid_until'] ?? null) ? substr($row->license['valid_until'], 0, 10) : null;
+            if ($confirmBy === null && $until !== null && preg_match('/^\d{4}-\d{2}-\d{2}$/', $until) === 1 && $until >= $today
                 && $until <= date('Y-m-d', strtotime($today.' +'.($trial ? self::TRIAL_DAYS : self::EXPIRY_DAYS).' days'))) {
                 $hints[] = self::item($trial ? 'trial_ending' : 'license_expiring', self::INFO, $row->slug, $until);
             }

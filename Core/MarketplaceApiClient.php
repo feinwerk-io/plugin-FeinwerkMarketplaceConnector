@@ -83,6 +83,28 @@ final class MarketplaceApiClient
         return $data;
     }
 
+    /**
+     * The public details of one plugin for the window of a Matomo that is not connected (the admin opened it): like
+     * publicPlugins() no instance token and no instance headers, only the plugin and the language.
+     *
+     * @return array<mixed>
+     */
+    public function publicPlugin(string $slug, string $locale): array
+    {
+        $locale = $locale === 'de' ? 'de' : 'en';
+        $response = $this->transport->get($this->baseUrl.'/api/v1/public/plugins/'.rawurlencode($slug).'?locale='.$locale, ['Accept: application/json']);
+        if ($response->status === 404) {
+            throw new MarketplaceFeatureMissingException('The marketplace has no public details of this plugin (HTTP 404).');
+        }
+        $this->ensureOk($response);
+        $data = $response->jsonBody()['data'] ?? null;
+        if (! is_array($data) || $data === [] || array_is_list($data)) {
+            throw new MarketplaceException("Marketplace answered without plugin details (HTTP {$response->status}).");
+        }
+
+        return $data;
+    }
+
     /** The full detail payload for one plugin. @return array<mixed> */
     public function showPlugin(string $slug): array
     {
@@ -209,7 +231,8 @@ final class MarketplaceApiClient
      * Starts a free trial of a paid plugin for this instance. The store answers in the admin's
      * language ($lang de or en). A refusal throws MarketplaceTrialRefusedException with the store's own sentence.
      *
-     * @return array{valid_until: string}
+     * @return array{valid_until: string, ends_at: string, confirm_by: ?string}  confirm_by: the trial pauses then unless
+     *     the customer has confirmed the account's e-mail address; valid_until is that earlier end, ends_at the whole trial's
      */
     public function startTrial(string $slug, string $lang): array
     {
@@ -234,7 +257,14 @@ final class MarketplaceApiClient
             throw new MarketplaceException('The marketplace sent no end date for the trial.');
         }
 
-        return ['valid_until' => $validUntil];
+        $endsAt = $response->jsonBody()['ends_at'] ?? null;
+        $confirmBy = $response->jsonBody()['confirm_by'] ?? null;
+
+        return [
+            'valid_until' => $validUntil,
+            'ends_at' => TrialClock::endsAt($endsAt) !== null ? $endsAt : $validUntil,
+            'confirm_by' => TrialClock::endsAt($confirmBy) !== null ? $confirmBy : null,
+        ];
     }
 
     /**

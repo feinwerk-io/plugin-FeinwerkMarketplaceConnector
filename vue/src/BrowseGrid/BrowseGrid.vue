@@ -35,13 +35,17 @@
         <option value="recent">{{ translate('FeinwerkMarketplaceConnector_SortRecent') }}</option>
       </select>
     </div>
-    <p class="fwmc-count" aria-live="polite">{{ countText }}</p>
+    <div class="fwmc-count">
+      <span aria-live="polite">{{ countText }}</span>
+      <slot name="count" />
+    </div>
     <div v-if="filtered.length" class="fwmc-grid">
       <PluginCard
         v-for="row in filtered"
         :key="row.slug"
         :row="row"
         :category-label="categoryLabel(row.category)"
+        :browsing="browsing"
         @open="$emit('open', row.slug)"
       />
     </div>
@@ -65,6 +69,7 @@ export default defineComponent({
   emits: ['open'],
   props: {
     rows: { type: Array as () => any[], required: true },
+    browsing: { type: Boolean, default: false },
   },
   data() {
     return {

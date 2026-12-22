@@ -81,9 +81,8 @@ final class UpdateMapper
             $listed = $plugin['license'] ?? null;
             $active = is_array($listed) && ($listed['status'] ?? 'active') === 'active';
             $license = $active ? $listed : null;
-            $trialEndedOn = ! $active && is_array($listed) && ($listed['trial'] ?? false) === true && is_string($listed['valid_until'] ?? null)
-                ? substr($listed['valid_until'], 0, 10)
-                : null;
+            $trial = TrialState::of($listed, time());
+            $trialEndedOn = ($trial['state'] ?? null) === TrialState::ENDED ? $trial['ends'] : null;
             $beta = $latestVersion !== null && ($plugin['latest']['channel'] ?? null) === 'beta';
             // The swap never installs a beta: such a plugin is offered to a click instead
             // of "Switch pending".
@@ -117,6 +116,10 @@ final class UpdateMapper
                 $beta,
                 ($plugin['trial_available'] ?? false) === true,
                 $trialEndedOn,
+                is_int($plugin['trial_days'] ?? null) && $plugin['trial_days'] > 0 ? $plugin['trial_days'] : null,
+                $trial,
+                $this->trialPauses($plugin),
+                $plugin['landing'] ?? null,
             );
         }
 
@@ -135,6 +138,19 @@ final class UpdateMapper
         }
 
         return isset($plugin['description']) ? (string) $plugin['description'] : null;
+    }
+
+    /** What pauses at the end of a trial, in the admin's language: plain text of at most 160 characters, else null. */
+    private function trialPauses(array $plugin): ?string
+    {
+        foreach ($this->language === 'de' ? ['trial_pauses_de', 'trial_pauses'] : ['trial_pauses'] as $key) {
+            $text = is_string($plugin[$key] ?? null) ? trim($plugin[$key]) : '';
+            if ($text !== '' && mb_strlen($text) <= 160) {
+                return $text;
+            }
+        }
+
+        return null;
     }
 
     /**

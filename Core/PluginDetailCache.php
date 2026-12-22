@@ -41,7 +41,7 @@ final class PluginDetailCache
 
         // Waiting for the customer to confirm the e-mail address of the account: they do that in another tab and come
         // back, so the store is asked again each time.
-        $waiting = ($cached['data']['trial_unavailable_reason'] ?? null) === 'email_unverified';
+        $waiting = ($cached['data']['trial_unavailable_reason'] ?? null) === 'email_unverified' || isset($cached['data']['license']['confirm_by']);
         if ($cached !== null && ! $waiting && ($now - $cached['fetchedAt']) < $this->ttlSeconds && $cached['fetchedAt'] > $this->invalidatedAt()) {
             return ['data' => $cached['data'], 'fetchedAt' => $cached['fetchedAt'], 'stale' => false, 'error' => null, 'errorKind' => null];
         }

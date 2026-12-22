@@ -32,7 +32,7 @@ final class ScreenState
                 FeinwerkMarketplaceConnector::pendingFeinwerkComponents(),
                 HeldDbUpdates::all(),
                 UpgradeWatcher::pending() !== null,
-                $cached->fetchedAt,
+                md5((string) json_encode($cached->plugins)),   // the same list fetched again is no change
                 $cached->errorKind,
             ])), 0, 16);
         } catch (\Throwable $e) {

@@ -47,6 +47,8 @@ export default defineComponent({
     slug: { type: String, required: true },
     // The second of two actions: an outline button (the window's buy next to its trial).
     quiet: { type: Boolean, default: false },
+    // How long the free trial lasts, when the store says so.
+    days: { type: Number, default: 0 },
   },
   inject: {
     inWindow: { from: 'fwmcInWindow', default: false },
@@ -82,6 +84,9 @@ export default defineComponent({
       return (this.wordpressNever as string[]).includes(this.slug);
     },
     label(): string {
+      if (this.kind === 'trial' && this.days) {
+        return translate('FeinwerkMarketplaceConnector_TrialStartDays', String(this.days));
+      }
       return translate({
         claim: 'FeinwerkMarketplaceConnector_ClaimLicense',
         buy: 'FeinwerkMarketplaceConnector_BuyLicense',
