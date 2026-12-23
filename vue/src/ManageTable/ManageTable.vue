@@ -3,6 +3,7 @@
     <BatchUpdate
       v-if="batchShown"
       :candidates="batchCandidates"
+      :quiet="tokenRejected"
       :selected="selected"
       :nonce="batchNonce"
       :update-url="batchUpdateUrl"
@@ -71,7 +72,7 @@
                       rel="noreferrer noopener"
                       class="fwmc-learn"
                     >
-                      {{ translate('FeinwerkMarketplaceConnector_LearnMore') }} <NewTab />
+                      {{ translate('FeinwerkMarketplaceConnector_LearnMore') }}&nbsp;<NewTab />
                     </a>
                   </div>
                 </div>
@@ -152,7 +153,7 @@
                   :label="actionFor(row) || ''"
                   :plugin-name="row.displayName"
                   :is-update="row.status === 'update_available'"
-                  :quiet="batchShown || row.status !== 'update_available'"
+                  :quiet="tokenRejected || batchShown || row.status !== 'update_available'"
                   :db-change="row.dbChange || null"
                   :held="dbHeld.includes(row.slug) && row.status === 'update_available'"
                 />
@@ -162,6 +163,7 @@
                   :url="claimUrl"
                   :nonce="nonce"
                   :slug="row.slug"
+                  :quiet="tokenRejected"
                 />
                 <!-- The free trial first and filled when there is one, buying as the quiet second
                      button, as on the Licenses tab and in the plugin window. -->
@@ -236,6 +238,8 @@ export default defineComponent({
     updateUrl: { type: String, required: true },
     activateUrl: { type: String, default: '' },
     dbHeld: { type: Array as () => string[], default: () => [] },
+    // No update gets through then: "Connect again" in the note above is the filled button.
+    tokenRejected: { type: Boolean, default: false },
     claimUrl: { type: String, default: '' },
     buyUrl: { type: String, default: '' },
     trialUrl: { type: String, default: '' },

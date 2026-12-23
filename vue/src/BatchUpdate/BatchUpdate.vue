@@ -6,13 +6,13 @@
       <button
         v-if="selected.length"
         type="button"
-        class="btn fwmc-primary"
+        :class="quiet ? 'btn btn-outline' : 'btn fwmc-primary'"
         @click="start(selectedRows)"
       >{{ label('BatchUpdateSelected', selected.length) }}</button>
       <button
         v-if="candidates.length > 1"
         type="button"
-        :class="selected.length ? 'btn btn-outline' : 'btn fwmc-primary'"
+        :class="selected.length || quiet ? 'btn btn-outline' : 'btn fwmc-primary'"
         @click="start(candidates)"
       >{{ label('BatchUpdateAll', candidates.length) }}</button>
     </div>
@@ -148,6 +148,8 @@ export default defineComponent({
     candidates: { type: Array as PropType<PluginRow[]>, required: true },
     // The slugs the admin ticked on the Manage tab.
     selected: { type: Array as PropType<string[]>, default: () => [] },
+    // Another button of the page comes first ("Connect again").
+    quiet: { type: Boolean, default: false },
     nonce: { type: String, required: true },
     updateUrl: { type: String, required: true },
     finishUrl: { type: String, required: true },

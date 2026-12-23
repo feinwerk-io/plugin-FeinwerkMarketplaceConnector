@@ -1,5 +1,23 @@
 # Changelog
 
+## 5.18.0
+
+- 23 more languages: Basque, Bulgarian, Catalan, Chinese (simplified and traditional), Czech, Danish, Dutch, Finnish,
+  Greek, Hungarian, Indonesian, Japanese, Korean, Norwegian, Polish, Portuguese (Portugal and Brazil), Romanian,
+  Swedish, Turkish, Ukrainian and Vietnamese.
+- Administrators of a website who see a recommendation can copy the link for their super user: it opens the plugin's
+  window in this Matomo, where the super user can test or install it.
+- After a thumbs down in the feedback row, "Write to us" is the link to the contact form.
+- Links in the plugin descriptions open a new tab instead of leaving Matomo.
+- When the store rejects the connection or cannot be reached, the "Tasks" tab says so once instead of twice. While it
+  rejects the connection, "Connect again" stands out and the update buttons on "Tasks" and "Manage" are quiet.
+- Dates are readable in languages the browser does not know.
+- Without an installed Feinwerk plugin the "Tasks" tab says so and leads to the list of plugins.
+- The notes for a rejected connection, for a server without internet access, for preview versions and after a purchase
+  are clearer.
+- French and Spanish: shorter labels that fit their fields on small screens.
+- The keyboard focus in the feedback row and the small text in the Feinwerk logo are easier to see in dark mode.
+
 ## 5.17.0
 
 - After an update with a database change Matomo shows its database update screen reliably, also when another page was

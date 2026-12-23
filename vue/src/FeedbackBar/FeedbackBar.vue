@@ -8,11 +8,12 @@
   <!-- Footer variant A: one row after a
        hairline that never wraps: the question (cut with an ellipsis, whole in its title),
        borderless thumbs, a quiet grey "Support" with a help icon at the end. After a vote the
-       thanks takes the place of question and thumbs. -->
+       thanks takes the place of question and thumbs; after a thumb down it ends with the link to
+       the contact form, in place of the support link. -->
   <div
     v-if="feedback.enabled || feedback.supportUrl"
     class="fwmc-feedback"
-    :class="{ 'is-voted': vote !== '' }"
+    :class="{ 'is-voted': vote !== '', 'has-write-link': writeLink }"
   >
     <template v-if="feedback.enabled">
       <span class="fwmc-feedback-question" :title="question">{{ question }}</span>
@@ -37,10 +38,19 @@
           <path :d="thumbPath" />
         </svg>
       </button>
-      <span class="fwmc-feedback-thanks" role="status">{{ thanks }}</span>
+      <span class="fwmc-feedback-thanks" role="status">{{ thanks }}<template
+        v-if="writeLink"
+      >{{ ' ' }}<a
+        ref="write"
+        class="fwmc-feedback-write"
+        :href="feedback.supportUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+        :title="tr('SupportTitle')"
+      >{{ tr('FeedbackThanksDownLink') }}</a></template></span>
     </template>
     <a
-      v-if="feedback.supportUrl"
+      v-if="feedback.supportUrl && !writeLink"
       ref="support"
       class="fwmc-feedback-support"
       :href="feedback.supportUrl"
@@ -111,7 +121,11 @@ export default defineComponent({
       if (!this.vote) {
         return '';
       }
-      return this.vote === 'up' ? this.tr('FeedbackThanks') : this.tr('FeedbackThanksDown');
+      // "What is missing?" only with the link that takes the answer.
+      return this.writeLink ? this.tr('FeedbackThanksDown') : this.tr('FeedbackThanks');
+    },
+    writeLink(): boolean {
+      return this.vote === 'down' && !!this.feedback.supportUrl;
     },
   },
   methods: {
@@ -126,14 +140,14 @@ export default defineComponent({
         return;
       }
       this.vote = vote;
-      // The thumb is gone now: who voted by keyboard goes on at the support link, not at the top of
-      // the page. A click by keyboard counts no mouse clicks, one by a screen reader names no
-      // pointer.
+      // The thumb is gone now: who voted by keyboard goes on at the link to Feinwerk, not at the
+      // top of the page. A click by keyboard counts no mouse clicks, one by a screen reader names
+      // no pointer.
       if (event.detail === 0 || (event as PointerEvent).pointerType === '') {
         this.$nextTick(() => {
-          const support = this.$refs.support as HTMLElement|undefined;
-          if (support) {
-            support.focus({ preventScroll: true });
+          const link = (this.$refs.write || this.$refs.support) as HTMLElement|undefined;
+          if (link) {
+            link.focus({ preventScroll: true });
           }
         });
       }

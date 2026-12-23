@@ -4,7 +4,7 @@
     <p class="fwmc-licenses-intro">
       {{ translate('FeinwerkMarketplaceConnector_LicensesIntro') }}
       <a v-if="safeAccountUrl" :href="safeAccountUrl" target="_blank" rel="noreferrer noopener">
-        {{ translate('FeinwerkMarketplaceConnector_LicensesAccount') }} <NewTab />
+        {{ translate('FeinwerkMarketplaceConnector_LicensesAccount') }}&nbsp;<NewTab />
       </a>
     </p>
     <p v-if="!paid.length" class="fwmc-empty">

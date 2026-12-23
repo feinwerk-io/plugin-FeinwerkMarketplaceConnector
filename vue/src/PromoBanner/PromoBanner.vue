@@ -12,9 +12,10 @@
     class="fwmc-promo"
     :aria-label="tr('PromoLabel')"
   >
-    <div class="fwmc-promo-art">
+    <!-- Without a picture (admins of a site never get one) only the letter, no empty frame. -->
+    <div class="fwmc-promo-art" :class="{ 'fwmc-promo-art--none': !hasArtwork }">
       <img
-        v-if="promo.artworkUrl && !artworkFailed"
+        v-if="hasArtwork"
         :src="proxied(promo.artworkUrl)"
         alt=""
         @error="artworkFailed = true"
@@ -43,7 +44,7 @@
           :href="safeStoreUrl"
           target="_blank"
           rel="noopener noreferrer"
-        >{{ tr('PromoStoreCta') }} <NewTab /></a>
+        >{{ tr('PromoStoreCta') }}&nbsp;<NewTab /></a>
         <button
           v-else-if="inline"
           type="button"
@@ -53,6 +54,14 @@
         <a v-else class="btn fwmc-promo-cta" :href="screenUrl">
           {{ tr('PromoCta') }} <span aria-hidden="true">→</span>
         </a>
+        <!-- The way to the super user: the address of the plugin's window in this Matomo, for the
+             admin to send. Nothing leaves Matomo by itself. -->
+        <button
+          v-if="promo.forAdmin"
+          type="button"
+          class="btn btn-outline fwmc-promo-copy"
+          @click="copyLink"
+        >{{ copied ? tr('PromoLinkCopied') : tr('PromoCopyLink') }}</button>
         <span v-if="price && !promo.trialDays" class="fwmc-promo-price">{{ price }}</span>
         <span v-if="promo.forAdmin && !promo.trialDays" class="fwmc-promo-note">
           {{ tr('PromoAdminNote') }}
@@ -70,6 +79,22 @@
         <!-- The Feinwerk logo of the promo kit: banners carry it wherever possible. -->
         <FeinwerkLogo class="fwmc-promo-logo" />
       </div>
+      <span v-if="promo.forAdmin" class="fwmc-sr" role="status"><template v-if="copied">{{
+        tr('PromoLinkCopied') }}. {{ tr('PromoLinkFor') }}</template></span>
+      <!-- Stays after the first copy: whoever tries the link out meets Matomo's login page. -->
+      <div v-if="linkGiven" class="fwmc-promo-note fwmc-promo-for">{{ tr('PromoLinkFor') }}</div>
+      <!-- The browser refused: the address to copy by hand. -->
+      <label v-if="copyByHand" class="fwmc-promo-link">
+        <span>{{ tr('PromoCopyByHand') }}</span>
+        <input
+          ref="address"
+          type="text"
+          class="browser-default"
+          readonly
+          :value="windowAddress"
+          @focus="selectAll"
+        />
+      </label>
     </div>
     <button
       type="button"
@@ -86,11 +111,13 @@ import { defineComponent, PropType } from 'vue';
 import { translate } from 'CoreHome';
 import FeinwerkLogo from '../FeinwerkLogo/FeinwerkLogo.vue';
 import NewTab from '../NewTab/NewTab.vue';
+import copyText from '../copyText';
 import proxied from '../proxied';
 import { Promo } from '../types';
 import { priceFromText } from '../vat';
 
 const HIDE_DAYS = 30;
+const COPIED_MS = 4000;
 
 function storageKey(slug: string): string {
   return `fwmc.promo.hidden.${slug}`;
@@ -113,10 +140,23 @@ export default defineComponent({
       // blocked storage: the banner shows
     }
     return {
-      hidden, artworkFailed: false, switching: false, switchedOff: false,
+      hidden,
+      artworkFailed: false,
+      switching: false,
+      switchedOff: false,
+      copied: false,
+      copiedTimer: 0,
+      copyByHand: false,
+      linkGiven: false,
     };
   },
+  beforeUnmount() {
+    window.clearTimeout(this.copiedTimer);
+  },
   computed: {
+    hasArtwork(): boolean {
+      return !!this.promo?.artworkUrl && !this.artworkFailed;
+    },
     monogram(): string {
       return (this.promo?.name || '?').trim().charAt(0).toUpperCase();
     },
@@ -131,6 +171,10 @@ export default defineComponent({
     screenUrl(): string {
       const slug = encodeURIComponent(this.promo?.slug || '');
       return `index.php?module=FeinwerkMarketplaceConnector&action=index&fwmc_open=${slug}`;
+    },
+    // The same page as an absolute address: as this browser reaches Matomo, so also behind a proxy.
+    windowAddress(): string {
+      return new URL(this.screenUrl, window.location.href).href;
     },
     settingsUrl(): string {
       return 'index.php?module=CoreAdminHome&action=generalSettings#/FeinwerkMarketplaceConnector';
@@ -165,6 +209,42 @@ export default defineComponent({
         // no answer of ours: fall back to the settings page
       }
       window.location.href = this.settingsUrl;
+    },
+    async copyLink(event: MouseEvent) {
+      const button = event.currentTarget as HTMLElement;
+      window.clearTimeout(this.copiedTimer);
+      // a second click is said again
+      this.copied = false;
+      // "Link copied" is shorter, on a phone by two lines: everything keeps its place.
+      button.style.minWidth = `${button.offsetWidth}px`;
+      button.style.minHeight = `${button.offsetHeight}px`;
+      this.copied = await copyText(this.windowAddress);
+      this.copyByHand = !this.copied;
+      this.linkGiven = true;
+      if (this.copied) {
+        this.copiedTimer = window.setTimeout(() => {
+          this.copied = false;
+          button.style.minWidth = '';
+          button.style.minHeight = '';
+        }, COPIED_MS);
+        return;
+      }
+      button.style.minWidth = '';
+      button.style.minHeight = '';
+      this.$nextTick(() => {
+        const address = this.$refs.address as HTMLElement|undefined;
+        if (address) {
+          address.focus();
+        }
+      });
+    },
+    selectAll(event: FocusEvent) {
+      const field = event.target as HTMLInputElement;
+      field.select();
+      // the browser scrolls to the end of the selection: show the start of the address
+      window.requestAnimationFrame(() => {
+        field.scrollLeft = 0;
+      });
     },
     dismiss() {
       this.hidden = true;

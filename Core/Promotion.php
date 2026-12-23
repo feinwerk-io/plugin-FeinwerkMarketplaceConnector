@@ -22,7 +22,7 @@ final class Promotion
         foreach ($plugins as $plugin) {
             $slug = is_string($plugin['slug'] ?? null) ? $plugin['slug'] : '';
             // Demo mode (test instances): installed plugins and ones without a build for this Matomo count too.
-            if ($slug === '' || $slug === $selfSlug || (! $demo && (isset($installed[$slug]) || empty($plugin['latest']['version'])))) {
+            if ($slug === '' || $slug === $selfSlug || ! self::hasPage($plugin) || (! $demo && (isset($installed[$slug]) || empty($plugin['latest']['version'])))) {
                 continue;
             }
             if (($plugin['tier'] ?? 'free') === 'paid') {
@@ -48,5 +48,17 @@ final class Promotion
             'priceFrom' => is_array($plugin['price_from'] ?? null) ? $plugin['price_from'] : null,
             'trialDays' => TrialOffer::days($plugin, $demo),
         ];
+    }
+
+    /**
+     * Whether the store has a public page for the plugin: `url` is null for one that only has betas and is not public yet.
+     * Such a plugin is on no recommendation card and in no list of recommendations. A list without the field (an older
+     * store) counts as public.
+     *
+     * @param  array<string, mixed>  $plugin
+     */
+    public static function hasPage(array $plugin): bool
+    {
+        return ! array_key_exists('url', $plugin) || $plugin['url'] !== null;
     }
 }

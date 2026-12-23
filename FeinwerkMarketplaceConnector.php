@@ -16,6 +16,7 @@ use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\MatomoMajor;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\PluginName;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\MarketplaceCache;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\ReadinessSummary;
+use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\Sentence;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\SwapWaiting;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Http\OptionCacheStore;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\UnloadedNotice;
@@ -317,11 +318,7 @@ class FeinwerkMarketplaceConnector extends \Piwik\Plugin
         }
         $error = Nonce::verifyNonceWithErrorMessage(ConsoleUpdatePage::BROWSER_RUN_NONCE, $nonce);
         if ($error !== '') {
-            $reason = trim((string) preg_replace('/\s+/', ' ', strip_tags($error)));
-            if ($reason !== '' && ! preg_match('/[.!?]$/u', $reason)) {
-                $reason .= '.';
-            }
-            self::$browserRunNote = Piwik::translate('FeinwerkMarketplaceConnector_ConsoleUpdateAnywayRefused', [$reason]);
+            self::$browserRunNote = Piwik::translate('FeinwerkMarketplaceConnector_ConsoleUpdateAnywayRefused', [Sentence::closed($error)]);
 
             return false;
         }
@@ -673,7 +670,7 @@ class FeinwerkMarketplaceConnector extends \Piwik\Plugin
      * carry the same key set, so this list is exhaustive for both.
      */
     /** The texts of the recommendation card on the administration home (PromoBanner and its price line). */
-    private const CARD_TEXTS = ['OpensNewTab', 'PromoAdminNote', 'PromoClose', 'PromoCta', 'PromoLabel', 'PromoOffDone', 'PromoOffUndo',
+    private const CARD_TEXTS = ['OpensNewTab', 'PromoAdminNote', 'PromoClose', 'PromoCopyByHand', 'PromoCopyLink', 'PromoCta', 'PromoLabel', 'PromoLinkCopied', 'PromoLinkFor', 'PromoOffDone', 'PromoOffUndo',
         'PromoSettings', 'PromoStoreCta', 'PromoTrial', 'PromoTrialAdmin', 'Working', 'PriceFrom', 'PriceFromNet', 'PriceFromVat',
         'IntervalMonthly', 'IntervalYearly', 'IntervalTwoYears', 'IntervalOnce'];
 

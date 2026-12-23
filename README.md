@@ -52,7 +52,7 @@ Every step with pictures: the [connector guide](https://plugins.feinwerk.io/en/d
 - **One address for your firewall.** The connector talks only to plugins.feinwerk.io and uses Matomo's proxy settings.
 - **Works with Matomo 5 and Matomo 6.** One connector for both.
 - **Support from the people who build the plugins.** Write to support@feinwerk.io in English or German. The screen
-  speaks English, German, French, Spanish and Italian.
+  speaks 28 languages, among them English, German, French, Spanish, Italian, Dutch, Polish, Portuguese and Japanese.
 
 **Try it now:** install Feinwerk Connector and click **Show Feinwerk plugins**. Looking around needs no account and
 sends no data about your websites or users.

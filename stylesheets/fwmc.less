@@ -120,6 +120,12 @@
     }
     .fwmc-card-na { font-style: italic; }
     .fwmc-note-action { display: inline-block; margin: 0 0 0 12px; vertical-align: middle; }
+    .fwmc-note-more { margin-top: 6px; }
+    // On a phone the button stands below the text, and the note does not touch the button above it.
+    @media (max-width: 560px) {
+        .fwmc-note { margin-top: 12px; }
+        .fwmc-note-action { display: block; margin: 8px 0 0; }
+    }
     // "Use an existing license" and "Buy a license" sit in the action cell like Install/Update.
     .fwmc-license-action { display: inline-block; margin: 0; }
     // Several licence actions in one table cell (Licenses tab): one gap, also when they wrap.
@@ -252,7 +258,8 @@
 
     // A trial licence ("Trial until ...") and the card's "Free trial" (store fields license.trial, trial_available).
     .fwmc-badge--trial { .fwmc-tone-green(); text-transform: none; }
-    .fwmc-table form .fwmc-badge { margin-left: 8px; }
+    // Button and badge ("Database update") in one cell or task: the same gap beside and below each other.
+    .fwmc-table .fwmc-install, .fwmc-task .fwmc-install { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
 
     // Install-status pills (built as `fwmc-status--${status}`).
     .fwmc-status--installed { .fwmc-tone-green(); }
@@ -583,12 +590,13 @@
     text-overflow: ellipsis;
   }
 
+  // thumbs and links are 24 px high for a finger; the negative margin keeps the row as low as its text
   .fwmc-feedback-thumb {
     flex: none;
     display: inline-flex;
     align-items: center;
-    margin: 0;
-    padding: 1px 2px;
+    margin: -3px -2px;
+    padding: 4px;
     border: 1px solid transparent;
     border-radius: 3px;
     background: transparent;
@@ -596,8 +604,8 @@
     line-height: 1;
     cursor: pointer;
 
-    &:hover,
-    &:focus-visible {
+    // not while focused: the keyboard has the ring, and Matomo's brand colour is weak on a light page
+    &:hover {
       color: ~"var(--theme-color-brand, #43a047)";
     }
   }
@@ -612,9 +620,25 @@
   }
 
   .fwmc-feedback-thumb:focus-visible,
+  .fwmc-feedback-write:focus-visible,
   .fwmc-feedback-support:focus-visible {
     outline: 2px solid ~"var(--theme-color-focus-ring, #0969da)";
     outline-offset: 2px;
+    // Matomo's focus colour has about 3:1 on dark surfaces, this one more than 6:1
+    .fwmc-dark({ outline-color: #8fc0f5; });
+  }
+
+  .fwmc-feedback-write:focus-visible { outline-offset: 1px; }   // clear of the question mark before it
+
+  // after a thumb down the thanks ends with the link to the contact form; it is never cut, so neither is its ring
+  .fwmc-feedback.has-write-link .fwmc-feedback-thanks { overflow: visible; }
+
+  .fwmc-feedback-write {
+    display: inline-block;
+    margin: -4px 0;
+    padding: 4px 0;
+    color: ~"var(--theme-color-link, #1976d2)";
+    text-decoration: underline;
   }
 
   .fwmc-feedback-icon-down {
@@ -644,7 +668,8 @@
     display: inline-flex;
     align-items: center;
     gap: 3px;
-    margin-left: auto;
+    margin: -4px 0 -4px auto;
+    padding: 4px 0;
     color: ~"var(--theme-color-text-lighter, #646464)";
     text-decoration: none;
     white-space: nowrap;
@@ -687,6 +712,8 @@
     color: @text;
     font-size: 14px;
   }
+
+  .fwmc-task-more { margin-top: 4px; }
 
   .fwmc-task-code {
     display: block;
@@ -831,6 +858,16 @@
 
     img { display: block; width: 100%; height: 100%; object-fit: cover; }
   }
+  // Without a picture: the plugin's letter alone, no frame around it.
+  .fwmc-promo-art.fwmc-promo-art--none {
+    flex: 0 0 auto;
+    align-self: flex-start;
+    aspect-ratio: auto;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    .fwmc-dark({ box-shadow: none; });
+  }
 
   .fwmc-promo-body { flex: 1 1 auto; min-width: 0; }
 
@@ -868,6 +905,11 @@
     color: #fff !important;
 
     &:hover, &:focus { background-color: darken(@fwmc-petrol, 6%); }
+    &:focus-visible {
+      outline: 2px solid ~"var(--theme-color-focus-ring, #0969da)";
+      outline-offset: 2px;
+      .fwmc-dark({ outline-color: #8fc0f5; });
+    }
     .fwmc-dark({
       background-color: @fwmc-mint;
       color: @fwmc-mint-ink !important;
@@ -875,7 +917,54 @@
     });
   }
 
+  // The quiet button beside it, in the card's colour. Matomo fills an outline button on hover and focus with turquoise
+  // (white on it has about 2.5:1), and "Link copied" would stand on that.
+  .fwmc-promo .btn.fwmc-promo-copy {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-color: @fwmc-petrol;
+    background-color: transparent;
+    color: @fwmc-petrol !important;
+
+    &:hover, &:focus { background-color: fade(@fwmc-petrol, 8%); }
+    &:focus-visible {
+      outline: 2px solid ~"var(--theme-color-focus-ring, #0969da)";
+      outline-offset: 2px;
+      .fwmc-dark({ outline-color: #8fc0f5; });
+    }
+    .fwmc-dark({
+      border-color: @fwmc-mint;
+      color: @fwmc-mint !important;
+      &:hover, &:focus { background-color: fade(@fwmc-mint, 14%); }
+    });
+  }
+
   .fwmc-promo-logo { margin-left: auto; }
+
+  .fwmc-promo-for { margin: 10px 0 0; }
+
+  // Shown only when the browser refuses to copy: the address to copy by hand.
+  .fwmc-promo-link {
+    display: block;
+    margin: 12px 0 0;
+    color: @text-body;
+    font-size: 13px;
+    input {
+      display: block;
+      box-sizing: border-box;
+      width: 100%;
+      max-width: 560px;
+      height: 32px;
+      margin: 6px 0 0;
+      padding: 0 10px;
+      border: 1px solid @line;
+      border-radius: 4px;
+      background: @surface;
+      color: @text;
+      font-size: 13px;
+    }
+  }
 
   // The first-step card uses the banner's look; its install form sits where the banner's button does.
   .fwmc-starter .fwmc-promo-actions form { margin: 0; }
@@ -945,6 +1034,7 @@
   @media (max-width: 720px) {
     .fwmc-promo { flex-direction: column; align-items: stretch; }
     .fwmc-promo-art { flex-basis: auto; }
+    .fwmc-promo-art.fwmc-promo-art--none { display: none; }   // the room belongs to the text
   }
 }
 

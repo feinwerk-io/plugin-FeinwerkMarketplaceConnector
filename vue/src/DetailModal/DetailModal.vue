@@ -110,7 +110,9 @@
                 />
                 <a v-if="paused" class="btn fwmc-primary" :href="safeAccountUrl" target="_blank"
                    rel="noreferrer noopener">
-                  {{ translate('FeinwerkMarketplaceConnector_Task_confirm_address') }} <NewTab />
+                  {{
+                    translate('FeinwerkMarketplaceConnector_Task_confirm_address')
+                  }}&nbsp;<NewTab />
                 </a>
                 <LicenseActions
                   kind="buy"
@@ -127,7 +129,7 @@
                 rel="noreferrer noopener"
                 class="fwmc-buy-link"
               >
-                {{ translate('FeinwerkMarketplaceConnector_BuyOnMarketplace') }} <NewTab />
+                {{ translate('FeinwerkMarketplaceConnector_BuyOnMarketplace') }}&nbsp;<NewTab />
               </a>
               <span
                 v-else-if="cta === 'dev'"
@@ -211,7 +213,7 @@
               <p v-if="priceLine">{{ priceLine }}</p>
               <a v-if="safeStorefrontUrl" :href="safeStorefrontUrl" target="_blank"
                  rel="noreferrer noopener">
-                {{ translate('FeinwerkMarketplaceConnector_ViewInStore') }} <NewTab />
+                {{ translate('FeinwerkMarketplaceConnector_ViewInStore') }}&nbsp;<NewTab />
               </a>
             </div>
             <p v-else-if="cta === 'buyhere' && trialOffered" class="fwmc-trial-pitch">
@@ -223,7 +225,7 @@
               {{ trialReasonText }}
               <a v-if="trialReasonAccount" :href="trialReasonAccount" target="_blank"
                  rel="noreferrer noopener">
-                {{ translate('FeinwerkMarketplaceConnector_Task_confirm_address') }} <NewTab />
+                {{ translate('FeinwerkMarketplaceConnector_Task_confirm_address') }}&nbsp;<NewTab />
               </a>
             </p>
           </div>
@@ -232,7 +234,11 @@
         <div class="fwmc-modal-columns">
           <div class="fwmc-modal-main">
             <!-- The store cleans both fields already; Matomo's own filter is the second lock. -->
-            <div v-if="longDescription" v-html="$sanitize(longDescription)"></div>
+            <div
+              v-if="longDescription"
+              ref="description"
+              v-html="$sanitize(longDescription)"
+            ></div>
             <template v-if="screenshots.length">
               <h3>{{ translate('FeinwerkMarketplaceConnector_Screenshots') }}</h3>
               <div class="fwmc-shots">
@@ -371,7 +377,7 @@
               />
               <a v-if="paused" class="btn fwmc-primary" :href="safeAccountUrl" target="_blank"
                  rel="noreferrer noopener">
-                {{ translate('FeinwerkMarketplaceConnector_Task_confirm_address') }} <NewTab />
+                {{ translate('FeinwerkMarketplaceConnector_Task_confirm_address') }}&nbsp;<NewTab />
               </a>
               <LicenseActions
                 kind="buy"
@@ -388,7 +394,7 @@
               rel="noreferrer noopener"
               class="fwmc-buy-link"
             >
-              {{ translate('FeinwerkMarketplaceConnector_BuyOnMarketplace') }} <NewTab />
+              {{ translate('FeinwerkMarketplaceConnector_BuyOnMarketplace') }}&nbsp;<NewTab />
             </a>
             <span
               v-else-if="cta === 'dev'"
@@ -462,6 +468,7 @@ import TrialNote from '../TrialNote/TrialNote.vue';
 import { addActionContext, claimSubmit } from '../actionContext';
 import trialLabel, { trialRunning } from '../trial';
 import failureText from '../failure';
+import newTabLinks from '../newTabLinks';
 import { priceFromText } from '../vat';
 import {
   tierLabel, categoryLabel, channelLabel, formatDay, inAdminLanguage,
@@ -537,6 +544,9 @@ export default defineComponent({
         this.opened = false;
         this.lightbox = null;
       }
+    },
+    longDescription() {
+      this.$nextTick(() => newTabLinks(this.$refs.description as HTMLElement|undefined));
     },
     lightbox(src: string|null) {
       // Materialize closes the whole modal on Escape via a bubbling document listener;

@@ -1,6 +1,6 @@
 <template>
   <!-- After the text of a link that opens a new tab: the arrow for the eye, the words for a screen
-       reader. -->
+       reader. Put &nbsp; before it, so that the arrow never stands alone on the next line. -->
   <span class="fwmc-newtab">
     <span v-if="!wordsOnly" aria-hidden="true">↗</span>
     <span class="fwmc-sr">{{ translate('FeinwerkMarketplaceConnector_OpensNewTab') }}</span>

@@ -175,7 +175,8 @@
         {{ translate('FeinwerkMarketplaceConnector_InternetOffNote') }}
       </div>
 
-      <div class="fwmc-note" v-if="refreshError">
+      <!-- Not while the task below says the same and has the button. -->
+      <div class="fwmc-note" v-if="refreshError && !hasTask(`connection_${refreshErrorKind}`)">
         <template v-if="refreshErrorKind === 'offline'">
           {{ translate('FeinwerkMarketplaceConnector_OfflineNote') }}
           <a
@@ -184,7 +185,7 @@
             target="_blank"
             rel="noreferrer noopener"
           >
-            {{ translate('FeinwerkMarketplaceConnector_OfflineLink') }} <NewTab />
+            {{ translate('FeinwerkMarketplaceConnector_OfflineLink') }}&nbsp;<NewTab />
           </a>
         </template>
         <template v-else>
@@ -193,7 +194,7 @@
             : 'FeinwerkMarketplaceConnector_CachedNote') }}
         </template>
         <form
-          v-if="refreshErrorKind === 'auth' && !hasTask('connection_auth')"
+          v-if="refreshErrorKind === 'auth'"
           method="post"
           :action="connectUrl"
           class="fwmc-note-action"
@@ -203,6 +204,12 @@
             {{ translate('FeinwerkMarketplaceConnector_ConnectAgain') }}
           </button>
         </form>
+        <div v-if="refreshErrorKind === 'auth'" class="fwmc-note-more">
+          {{ translate('FeinwerkMarketplaceConnector_ConnectManual') }}
+          <a :href="settingsUrl">
+            {{ translate('FeinwerkMarketplaceConnector_ConnectManualLink') }}
+          </a>
+        </div>
       </div>
 
       <!-- One tab per entry of the admin section "Feinwerk Plugins" (5.1.0): plain links. -->
@@ -227,6 +234,8 @@
         :switch-now-url="switchNowUrl"
         :account-url="accountUrl"
         :offline-docs-url="safeOfflineDocsUrl"
+        :discover-url="discoverUrl"
+        :settings-url="settingsUrl"
         :console-command="consoleCommand"
         :licensing-available="licensingOn"
         :self-slug="selfSlug"
@@ -262,6 +271,7 @@
         :update-url="updateUrl"
         :activate-url="activateUrl"
         :db-held="dbHeld"
+        :token-rejected="!!refreshError && refreshErrorKind === 'auth'"
         :claim-url="claimUrl"
         :buy-url="buyUrl"
         :trial-url="trialUrl"

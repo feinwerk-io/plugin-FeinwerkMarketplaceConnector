@@ -6,7 +6,7 @@
     <template v-else><p v-for="line in lines" :key="line">{{ line }}</p></template>
     <a v-if="needsConfirmation && safeAccountUrl" :href="safeAccountUrl" target="_blank"
        rel="noreferrer noopener">
-      {{ translate('FeinwerkMarketplaceConnector_Task_confirm_address') }} <NewTab />
+      {{ translate('FeinwerkMarketplaceConnector_Task_confirm_address') }}&nbsp;<NewTab />
     </a>
   </div>
 </template>

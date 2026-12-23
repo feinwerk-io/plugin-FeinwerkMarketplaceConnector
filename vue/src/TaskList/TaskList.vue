@@ -4,11 +4,16 @@
     <BatchUpdate
       v-if="batchShown"
       :candidates="batchCandidates"
+      :quiet="tokenRejected"
       :nonce="batchNonce"
       :update-url="batchUpdateUrl"
       :finish-url="batchFinishUrl"
     />
-    <p v-if="!items.length" class="fwmc-empty">{{ tr('TasksEmpty') }}</p>
+    <p v-if="!items.length && noneInstalled" class="fwmc-empty">
+      {{ tr('TasksNone') }}
+      <a v-if="discoverUrl" :href="discoverUrl">{{ tr('BrowseButton') }}</a>
+    </p>
+    <p v-else-if="!items.length" class="fwmc-empty">{{ tr('TasksEmpty') }}</p>
     <ul v-else class="fwmc-task-list">
       <li
         v-for="{ item, plugin } in entries"
@@ -24,6 +29,13 @@
             :title="tr('BetaHint')"
           >{{ tr('Beta') }}</span>
           <code v-if="item.kind === 'db_update'" class="fwmc-task-code">{{ consoleCommand }}</code>
+          <!-- The other way, for a browser that does not reach the store. -->
+          <div
+            v-if="item.kind === 'connection_auth' && settingsUrl"
+            class="fwmc-meta fwmc-task-more"
+          >
+            {{ tr('ConnectManual') }} <a :href="settingsUrl">{{ tr('ConnectManualLink') }}</a>
+          </div>
           <TrialNote v-if="plugin && plugin.trial && item.kind.startsWith('trial_')" brief
                      :row="plugin" :trial="plugin.trial" />
         </div>
@@ -37,7 +49,7 @@
             :href="offlineDocsUrl"
             target="_blank"
             rel="noreferrer noopener"
-          >{{ tr('OfflineLink') }} <NewTab /></a>
+          >{{ tr('OfflineLink') }}&nbsp;<NewTab /></a>
           <a
             v-else-if="item.kind === 'db_update'"
             class="btn fwmc-primary"
@@ -65,7 +77,7 @@
             :is-update="true"
             :db-change="plugin.dbChange || null"
             :held="item.kind === 'db_held'"
-            :quiet="batchShown"
+            :quiet="batchShown || tokenRejected"
           />
           <a
             v-else-if="['trial_confirm', 'trial_paused'].includes(item.kind) && safe(accountUrl)"
@@ -73,7 +85,7 @@
             :href="accountUrl"
             target="_blank"
             rel="noreferrer noopener"
-          >{{ tr('Task_confirm_address') }} <NewTab /></a>
+          >{{ tr('Task_confirm_address') }}&nbsp;<NewTab /></a>
           <template v-else-if="buyKinds.includes(item.kind) && plugin">
             <LicenseActions
               v-if="licensingAvailable && plugin.licenseClaimable"
@@ -81,6 +93,7 @@
               :url="claimUrl"
               :nonce="nonce"
               :slug="plugin.slug"
+              :quiet="tokenRejected"
             />
             <LicenseActions
               v-else-if="licensingAvailable"
@@ -88,7 +101,7 @@
               :url="buyUrl"
               :nonce="nonce"
               :slug="plugin.slug"
-              :quiet="item.kind === 'trial_ending'"
+              :quiet="tokenRejected || item.kind === 'trial_ending'"
             />
             <a
               v-else-if="plugin.url && safe(plugin.url)"
@@ -96,7 +109,7 @@
               target="_blank"
               rel="noreferrer noopener"
             >
-              {{ tr('LearnMore') }} <NewTab />
+              {{ tr('LearnMore') }}&nbsp;<NewTab />
             </a>
           </template>
           <a
@@ -104,7 +117,7 @@
             :href="accountUrl"
             target="_blank"
             rel="noreferrer noopener"
-          >{{ tr('Task_renew') }} <NewTab /></a>
+          >{{ tr('Task_renew') }}&nbsp;<NewTab /></a>
           <button
             v-else-if="item.kind === 'license_claimable'"
             type="button"
@@ -149,6 +162,8 @@ export default defineComponent({
     switchNowUrl: { type: String, default: '' },
     accountUrl: { type: String, default: '' },
     offlineDocsUrl: { type: String, default: '' },
+    discoverUrl: { type: String, default: '' },
+    settingsUrl: { type: String, default: '' },
     consoleCommand: { type: String, default: '' },
     licensingAvailable: { type: Boolean, default: false },
     selfSlug: { type: String, default: 'FeinwerkMarketplaceConnector' },
@@ -167,6 +182,15 @@ export default defineComponent({
     // Each item with its plugin row (null for items without one, such as the connection).
     entries(): { item: ActionItem, plugin: PluginRow|null }[] {
       return this.items.map((item) => ({ item, plugin: this.row(item) }));
+    },
+    // The list is there and names no installed plugin but this connector.
+    noneInstalled(): boolean {
+      return this.rows.length > 0
+        && !this.rows.some((row) => row.installedVersion && row.slug !== this.selfSlug);
+    },
+    // No update, license or purchase gets through then: "Connect again" is the one filled button.
+    tokenRejected(): boolean {
+      return this.items.some((item) => item.kind === 'connection_auth');
     },
     // "Update all" is the one filled button then, the single updates are quiet.
     batchShown(): boolean {
@@ -213,8 +237,9 @@ export default defineComponent({
     text(item: ActionItem): string {
       const row = this.row(item);
       switch (item.kind) {
-        case 'connection_auth':
         case 'connection_offline':
+          return this.tr('OfflineNote');
+        case 'connection_auth':
         case 'switch_pending':
           return this.tr(`Task_${item.kind}`);
         case 'db_update':

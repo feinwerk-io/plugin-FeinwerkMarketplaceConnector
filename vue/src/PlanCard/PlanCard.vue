@@ -8,7 +8,7 @@
     <span class="fwmc-plan-name">{{ name }}</span>
     <!-- No price for a period unknown here: it would read as a one-time price. -->
     <span class="fwmc-plan-price" v-if="period">
-      {{ amount(shownPrice) }} € / {{ period }}
+      {{ translate('FeinwerkMarketplaceConnector_PlanPrice', amount(shownPrice), period) }}
     </span>
     <span class="fwmc-meta" v-if="period && vatLine">{{ vatLine }}</span>
     <span class="fwmc-meta" v-if="plan.max_users">

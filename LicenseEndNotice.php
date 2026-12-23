@@ -112,7 +112,7 @@ final class LicenseEndNotice
                 '</a>',
             ]);
         }
-        $message = Piwik::translate('FeinwerkMarketplaceConnector_LicenseEnded', [implode('; ', $items)]);
+        $message = Piwik::translate('FeinwerkMarketplaceConnector_LicenseEnded', [implode(' · ', $items)]);
 
         return $superUser ? $message : $message.' '.Piwik::translate('FeinwerkMarketplaceConnector_LicenseEndedAdminNote');
     }

@@ -4,6 +4,7 @@ namespace Piwik\Plugins\FeinwerkMarketplaceConnector;
 
 use Piwik\Container\StaticContainer;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\PluginName;
+use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\Promotion;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\PromotionSwitch;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\TrialOffer;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\UpdateMapper;
@@ -196,7 +197,7 @@ final class Promotions
         foreach ($plugins as $plugin) {
             $slug = is_array($plugin) ? (string) ($plugin['slug'] ?? '') : '';
             if (! preg_match('/^Feinwerk[A-Za-z0-9]+$/', $slug) || $slug === 'FeinwerkMarketplaceConnector'
-                || ($plugin['tier'] ?? '') !== 'paid'
+                || ($plugin['tier'] ?? '') !== 'paid' || ! Promotion::hasPage($plugin)
                 || (! $demo && (empty($plugin['latest']['version']) || isset($installed[$slug])))) {
                 continue;
             }

@@ -27,6 +27,7 @@ use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\Exceptions\MarketplaceUnreac
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\MarketplaceEndpoint;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\PluginName;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\PurchaseLink;
+use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\Sentence;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\TrialState;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\MarketplaceCache;
 use Piwik\Plugins\FeinwerkMarketplaceConnector\Core\PluginDetailCache;
@@ -606,11 +607,7 @@ class Controller extends \Piwik\Plugin\ControllerAdmin
             Nonce::discardNonce('FeinwerkMarketplaceConnector.action');   // like checkNonce: a failed attempt spends it
         }
         // Matomo's own sentence already says what failed and to reload; the connector only adds that nothing happened.
-        $reason = trim((string) preg_replace('/\s+/', ' ', strip_tags($error)));
-        if ($reason !== '' && ! preg_match('/[.!?]$/u', $reason)) {
-            $reason .= '.';
-        }
-        $this->notify(Piwik::translate('FeinwerkMarketplaceConnector_SecurityCheckFailed', [$reason]), Notification::CONTEXT_WARNING);
+        $this->notify(Piwik::translate('FeinwerkMarketplaceConnector_SecurityCheckFailed', [Sentence::closed($error)]), Notification::CONTEXT_WARNING);
 
         return false;
     }

@@ -33,8 +33,8 @@ final class MarketplaceClientFactory
 
     /**
      * Sent with every store request of a connected instance (the public list sends none): the Matomo and PHP version,
-     * and since 5.6.0 the connector's own version. The store offers Matomo 6 betas to Matomo 6 instances automatically
-     * only to connectors that label them and never apply them on their own (store gate on X-Connector-Version).
+     * and since 5.6.0 the connector's own version. The store offers betas only to connectors that label them and never
+     * apply them on their own (store gate on X-Connector-Version).
      *
      * @return list<string>
      */
